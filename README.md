@@ -6,12 +6,57 @@
 **Human initiator and curator:** Louis Desbiens.  
 **AI mathematical research contributor:** OpenAI's ChatGPT.  
 **Affiliation:** none claimed; no institutional endorsement.  
-**Original five-manuscript edition:** 31 October 2026. **Article IV revision and two companion artifacts:** 2 November 2026.  
+**Original five-manuscript edition:** 31 October 2026. **Article IV revision and two companion artifacts:** 2 November 2026. **Research supplements:** 27–28 November 2026.\
 **Reuse licenses:** CC BY 4.0 for manuscripts and documentation; MIT for the Python verification scripts.
 
 > **Verification notice.** The documents contain candidate mathematical contributions and proposed proofs generated in a human-directed, substantially AI-developed investigation. No independent specialist audit, complete proof-assistant verification, or exhaustive novelty review has been performed. Finite computational checks cover selected identities and models only. The results could be correct, partly correct, incomplete, or incorrect. Public availability is an invitation to examine, correct and develop the material, **not** a certification of the mathematics.
 
 The human curator organized and released the investigation but does not claim the expertise to independently certify the advanced proofs. The AI is identified as a mathematical contributor, not an accountable scholarly coauthor. See [PROVENANCE.md](PROVENANCE.md) for the development process, [VERIFICATION.md](VERIFICATION.md) for a claim-level coverage map, and [CITATION.md](CITATION.md) for attribution guidance. No private notes, chat transcripts or unpublished handoffs are needed as references for the manuscripts.
+
+## Current research: twist-paired moments and rational two-torsion
+
+The [28 November research note](research/2026-11-28-twist-torsion/TWIST_TORSION.md)
+combines the exact fourth-moment identity with the rational two-torsion
+extension. Read the [PDF](research/2026-11-28-twist-torsion/TWIST_TORSION.pdf)
+for the complete proposed proofs and references.
+
+For a nonsingular elliptic curve over $\mathbf F_q$, with characteristic greater
+than three, write $d=\#E[2](\mathbf F_q)\in\{1,2,4\}$ and $s=q+1-d$.
+Let $M_4(E)$ be the average of $|S_E(\psi)|^4$ over all elliptic-group characters
+for the ordinate predicate $f(P)=\chi(y(P))$, with $f(O)=0$.
+
+The unified exact identity for a nonsquare quadratic twist is
+
+$$
+M_4(E)+M_4(E^{(\delta)})
+=2d\,s(2s+d)+2d\,\mathcal Z(E).
+$$
+
+The correction $\mathcal Z(E)$ is an explicitly defined correlation of auxiliary
+elliptic traces under the two-torsion Möbius transformations. It vanishes as an
+empty sum when $d=1$, recovering **$4q^2+2q$ for odd-order groups**. With rational
+two-torsion it cannot generally be discarded.
+
+| Result in the new note | Precise scope |
+| --- | --- |
+| Exact twist-pair fourth moment | All rational two-torsion orders $d=1,2,4$, including composite and noncyclic groups |
+| Uniform fourth-moment limit | Restrict each spectrum to its allowed characters, scale by $\sqrt{d(q+1-d)}$, and mix the two curves equally: second moment is exactly $1$, fourth moment is $2+O(q^{-1/2})$ with an explicit bound |
+| Exact spectral compression | The full $N$ by $N$ convolution matrix is unitarily equivalent to $dK\oplus0$, with $K$ of size $N/d$ and off-diagonal entries $\pm1$ |
+| Exact zero-count refinement | Every allowed coefficient is nonzero if $N/d$ is even; at most one additional zero occurs if $N/d$ is odd |
+| Reproducible checks | 11,048 models, including exhaustive checks over $\mathbf F_{25}$ and $\mathbf F_{49}$ and sampled checks over $\mathbf F_{125}$ |
+
+The correction estimate uses the explicitly checked local monodromy of the
+auxiliary family and Deligne's weight theorem. It proves a paired fourth-moment
+limit, not a full semicircle law or an individual-curve moment limit. Full
+spectra with $d>1$ retain a forced atom at zero. The results remain proposed
+AI-developed deductions awaiting independent specialist review.
+
+See the [verification results](research/2026-11-28-twist-torsion/twist_torsion_results.json)
+and [claim-level register](VERIFICATION.md). Run the new checker from the root:
+
+~~~sh
+python computational-checks/verify_twist_torsion.py
+~~~
 
 ## Five principal manuscripts and two companion research artifacts
 
@@ -54,6 +99,8 @@ The most demanding outstanding dependencies are the Kummer/geometric independenc
 
 ## Reproducing the PDFs
 
+### Seven historical manuscripts
+
 Install a TeX distribution with LuaLaTeX, latexmk, Latin Modern, unicode-math and the standard packages referenced by the sources. Run:
 
 ```sh
@@ -67,9 +114,24 @@ versions for reproducibility, correction and pull requests. The supplied
 `Word/` and `Markdown/` companions are optional for GitHub but included in
 this small release archive. The `PDF/` files are versioned reading copies. To change one manuscript, edit the corresponding `LaTeX/*.tex` file and rebuild. Markdown and Word are convenience editions and are not automatically synchronized by the Makefile.
 
+### November research supplements
+
+The research supplements have their own build commands, separate from the root
+Makefile. They require Pandoc, python-docx, and LibreOffice:
+
+~~~sh
+python research/2026-11-review/build_report.py
+python research/2026-11-28-twist-torsion/build_report.py
+~~~
+
+Each command emits an editable DOCX, standalone LaTeX source, and a PDF beside
+its Markdown source. For these supplements the Markdown is the maintained
+source, and the supplied PDF is rendered from the generated DOCX. Rebuilding
+the emitted LaTeX with a complete TeX installation is also possible.
+
 ## Reproducing finite checks
 
-See [computational-checks/README.md](computational-checks/README.md). Use Python with NumPy and SymPy dependencies in `computational-checks/requirements.txt`; assertions must remain enabled. The suite contains seven original scripts plus three supplemental scripts linked to revised Article IV and companions 06--07. For example:
+See [computational-checks/README.md](computational-checks/README.md). Use Python with NumPy and SymPy dependencies in `computational-checks/requirements.txt`; assertions must remain enabled. The suite contains seven original scripts, three scripts linked to revised Article IV and companions 06--07, and the two November research checkers. For example:
 
 ```sh
 cd computational-checks

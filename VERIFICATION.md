@@ -1,5 +1,31 @@
 # Verification register: five principal AI-developed research artifacts and two companions
 
+## November 28, 2026 twist and torsion follow-up
+
+The [focused note](research/2026-11-28-twist-torsion/TWIST_TORSION.md) combines
+the two November 27 finite identities and proves an additional fourth-moment
+estimate. All new deductions retain proposed status pending independent
+specialist review.
+
+| Claim | Written proof and inputs | Computational evidence | Scope |
+| --- | --- | --- | --- |
+| Unified twist-pair fourth moment | Torsion Möbius action, character orthogonality, Parseval, exact Gram identity | 11,048 model-by-model twist comparisons | The odd-order polynomial acquires a necessary correlation correction for $d=2,4$ |
+| Bound $\lvert Z_e\rvert\le8q^{3/2}$ | Explicit $I_2$ fibers, scalar quadratic inertia at infinity, trace formula, tame Euler characteristic, Deligne weights | Local algebra and finite values are consistent; computations do not prove the cohomology | Uniform in nonsingular curves over finite fields of characteristic greater than three |
+| Paired allowed-spectrum fourth moment $2+O(q^{-1/2})$ | Exact identity plus the correction bound, with explicitly defined measure and variance scale | Exact finite moments and normalization | A paired fourth-moment limit; no full semicircle law or individual-curve limit |
+| Reduced matrix and exact Fourier zero count | Torsion translation identity and integer rank modulo two | Full block factorization on 11,048 models; 1,051 numerical spectrum comparisons | At most one additional zero beyond the forced support restriction |
+| Correlation and fourth-moment divisibility | Gram matrix and torsion cosets | 408,476 non-torsion correlations; 3,480 order-four zero checks | Exact finite statements, including groups equal to their two-torsion subgroup |
+
+The new checker, **computational-checks/verify_twist_torsion.py**, has a separate
+table-based finite-field and elliptic-group implementation. Coverage comprises
+all 7,968 models at primes 5 through 43, all 600 models over F25, all 2,352
+models over F49, and 128 deterministic sampled models over F125, closed under
+the chosen twist. Models include isomorphic repetitions. Numerical eigenvalue
+comparisons are distinguished from exact integer identities.
+
+The cohomological estimate has a written argument checked through separate AI
+derivations. These are not independent human reviews or proof-assistant
+certificates. See the note's references for the classical results used.
+
 ## November 27, 2026 research supplement
 
 The additive supplement in `research/2026-11-review/RESEARCH_REVISION.md` contains

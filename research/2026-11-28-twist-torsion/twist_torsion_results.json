@@ -1,0 +1,512 @@
+{
+  "scope": "Exact finite checks, not a formal proof; eigenvalue checks are numerical.",
+  "source_revision": "8b4e0a9",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "totals": {
+    "quartic_cubic_trace_checks": 408476,
+    "torsion_trace_transformations": 388640,
+    "gram_pair_checks": 53636,
+    "non_torsion_correlations": 408476,
+    "compression_models": 11048,
+    "additional_zero_models": 3157,
+    "numerical_spectrum_checks": 1051,
+    "models": 11048,
+    "d_2": 5516,
+    "zero_function_models": 3,
+    "d_4": 1736,
+    "d_1": 3796,
+    "twist_comparisons": 11048,
+    "order_four_zero_checks": 3480
+  },
+  "fields": [
+    {
+      "q": 5,
+      "p": 5,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 84,
+        "torsion_trace_transformations": 52,
+        "gram_pair_checks": 80,
+        "non_torsion_correlations": 84,
+        "compression_models": 20,
+        "additional_zero_models": 3,
+        "numerical_spectrum_checks": 20,
+        "models": 20,
+        "d_2": 10,
+        "zero_function_models": 2,
+        "d_4": 2,
+        "d_1": 8,
+        "twist_comparisons": 20
+      }
+    },
+    {
+      "q": 7,
+      "p": 7,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 258,
+        "torsion_trace_transformations": 186,
+        "gram_pair_checks": 180,
+        "non_torsion_correlations": 258,
+        "compression_models": 42,
+        "additional_zero_models": 30,
+        "numerical_spectrum_checks": 42,
+        "models": 42,
+        "d_4": 5,
+        "d_1": 16,
+        "zero_function_models": 1,
+        "order_four_zero_checks": 30,
+        "d_2": 21,
+        "twist_comparisons": 42
+      }
+    },
+    {
+      "q": 11,
+      "p": 11,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 1110,
+        "torsion_trace_transformations": 910,
+        "gram_pair_checks": 500,
+        "non_torsion_correlations": 1110,
+        "order_four_zero_checks": 90,
+        "compression_models": 110,
+        "additional_zero_models": 75,
+        "numerical_spectrum_checks": 110,
+        "models": 110,
+        "d_2": 55,
+        "d_4": 15,
+        "d_1": 40,
+        "twist_comparisons": 110
+      }
+    },
+    {
+      "q": 13,
+      "p": 13,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 1884,
+        "torsion_trace_transformations": 1596,
+        "gram_pair_checks": 720,
+        "non_torsion_correlations": 1884,
+        "compression_models": 156,
+        "additional_zero_models": 21,
+        "numerical_spectrum_checks": 156,
+        "models": 156,
+        "d_4": 22,
+        "d_1": 56,
+        "d_2": 78,
+        "twist_comparisons": 156
+      }
+    },
+    {
+      "q": 17,
+      "p": 17,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 4368,
+        "torsion_trace_transformations": 3856,
+        "gram_pair_checks": 1280,
+        "non_torsion_correlations": 4368,
+        "compression_models": 272,
+        "additional_zero_models": 24,
+        "numerical_spectrum_checks": 272,
+        "models": 272,
+        "d_2": 136,
+        "d_4": 40,
+        "d_1": 96,
+        "twist_comparisons": 272
+      }
+    },
+    {
+      "q": 19,
+      "p": 19,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 6174,
+        "torsion_trace_transformations": 5526,
+        "gram_pair_checks": 1620,
+        "non_torsion_correlations": 6174,
+        "compression_models": 342,
+        "additional_zero_models": 225,
+        "numerical_spectrum_checks": 342,
+        "models": 342,
+        "d_4": 51,
+        "d_1": 120,
+        "order_four_zero_checks": 306,
+        "d_2": 171,
+        "twist_comparisons": 342
+      }
+    },
+    {
+      "q": 23,
+      "p": 23,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 11154,
+        "torsion_trace_transformations": 10186,
+        "gram_pair_checks": 2420,
+        "non_torsion_correlations": 11154,
+        "order_four_zero_checks": 462,
+        "compression_models": 506,
+        "additional_zero_models": 330,
+        "numerical_spectrum_checks": 6,
+        "models": 506,
+        "d_2": 253,
+        "d_4": 77,
+        "d_1": 176,
+        "twist_comparisons": 506
+      }
+    },
+    {
+      "q": 29,
+      "p": 29,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 22764,
+        "torsion_trace_transformations": 21196,
+        "gram_pair_checks": 3920,
+        "non_torsion_correlations": 22764,
+        "compression_models": 812,
+        "additional_zero_models": 35,
+        "numerical_spectrum_checks": 9,
+        "models": 812,
+        "d_2": 406,
+        "d_4": 126,
+        "d_1": 280,
+        "twist_comparisons": 812
+      }
+    },
+    {
+      "q": 31,
+      "p": 31,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 27930,
+        "torsion_trace_transformations": 26130,
+        "gram_pair_checks": 4500,
+        "non_torsion_correlations": 27930,
+        "compression_models": 930,
+        "additional_zero_models": 600,
+        "numerical_spectrum_checks": 10,
+        "models": 930,
+        "d_4": 145,
+        "d_1": 320,
+        "order_four_zero_checks": 870,
+        "d_2": 465,
+        "twist_comparisons": 930
+      }
+    },
+    {
+      "q": 37,
+      "p": 37,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 47988,
+        "torsion_trace_transformations": 45396,
+        "gram_pair_checks": 6480,
+        "non_torsion_correlations": 47988,
+        "compression_models": 1332,
+        "additional_zero_models": 99,
+        "numerical_spectrum_checks": 14,
+        "models": 1332,
+        "d_4": 210,
+        "d_1": 456,
+        "d_2": 666,
+        "twist_comparisons": 1332
+      }
+    },
+    {
+      "q": 41,
+      "p": 41,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 65640,
+        "torsion_trace_transformations": 62440,
+        "gram_pair_checks": 8000,
+        "non_torsion_correlations": 65640,
+        "compression_models": 1640,
+        "additional_zero_models": 80,
+        "numerical_spectrum_checks": 17,
+        "models": 1640,
+        "d_2": 820,
+        "d_4": 260,
+        "d_1": 560,
+        "twist_comparisons": 1640
+      }
+    },
+    {
+      "q": 43,
+      "p": 43,
+      "modulus": [
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 75894,
+        "torsion_trace_transformations": 72366,
+        "gram_pair_checks": 8820,
+        "non_torsion_correlations": 75894,
+        "compression_models": 1806,
+        "additional_zero_models": 1155,
+        "numerical_spectrum_checks": 19,
+        "models": 1806,
+        "d_4": 287,
+        "d_1": 616,
+        "order_four_zero_checks": 1722,
+        "d_2": 903,
+        "twist_comparisons": 1806
+      }
+    },
+    {
+      "q": 25,
+      "p": 5,
+      "modulus": [
+        2,
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 14424,
+        "torsion_trace_transformations": 13272,
+        "gram_pair_checks": 2880,
+        "non_torsion_correlations": 14424,
+        "compression_models": 600,
+        "additional_zero_models": 12,
+        "numerical_spectrum_checks": 7,
+        "models": 600,
+        "d_4": 92,
+        "d_1": 208,
+        "d_2": 300,
+        "twist_comparisons": 600
+      }
+    },
+    {
+      "q": 49,
+      "p": 7,
+      "modulus": [
+        1,
+        0,
+        1
+      ],
+      "mode": "exhaustive",
+      "counts": {
+        "quartic_cubic_trace_checks": 112944,
+        "torsion_trace_transformations": 108336,
+        "gram_pair_checks": 11520,
+        "non_torsion_correlations": 112944,
+        "compression_models": 2352,
+        "additional_zero_models": 468,
+        "numerical_spectrum_checks": 25,
+        "models": 2352,
+        "d_4": 376,
+        "d_1": 800,
+        "d_2": 1176,
+        "twist_comparisons": 2352
+      }
+    },
+    {
+      "q": 125,
+      "p": 5,
+      "modulus": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "mode": "128 sampled models, closed under chosen twist",
+      "counts": {
+        "quartic_cubic_trace_checks": 15860,
+        "torsion_trace_transformations": 17192,
+        "gram_pair_checks": 716,
+        "non_torsion_correlations": 15860,
+        "compression_models": 128,
+        "additional_zero_models": 0,
+        "numerical_spectrum_checks": 2,
+        "models": 128,
+        "d_2": 56,
+        "d_4": 28,
+        "d_1": 44,
+        "twist_comparisons": 128
+      }
+    }
+  ],
+  "examples": [
+    {
+      "q": 7,
+      "a": 3,
+      "b": 0,
+      "delta": 3,
+      "twist_coefficients": [
+        6,
+        0
+      ],
+      "pair_fourth": 128,
+      "twist_fourth": 64,
+      "N": 8,
+      "t": 0,
+      "d": 4,
+      "m": 2,
+      "fourth": 64,
+      "correction": -32,
+      "Z": {
+        "0": 0,
+        "2": -16,
+        "5": -16
+      },
+      "kappa": {
+        "0": 1,
+        "2": -1,
+        "5": -1
+      },
+      "largest_correction_ratio": 0.8639187954496621,
+      "projection_rank": 0,
+      "zero_count": 6,
+      "exceptional_sum": null,
+      "eigen_error": 4.440892098500626e-16
+    },
+    {
+      "q": 11,
+      "a": 0,
+      "b": 1,
+      "delta": 2,
+      "twist_coefficients": [
+        0,
+        8
+      ],
+      "pair_fourth": 784,
+      "twist_fourth": 520,
+      "N": 12,
+      "t": 0,
+      "d": 2,
+      "m": 6,
+      "fourth": 264,
+      "correction": -24,
+      "Z": {
+        "10": -24
+      },
+      "kappa": {
+        "10": -1
+      },
+      "largest_correction_ratio": 0.6578429336242115,
+      "projection_rank": 4,
+      "zero_count": 6,
+      "exceptional_sum": null,
+      "eigen_error": 3.552713678800501e-15
+    },
+    {
+      "q": 11,
+      "a": 1,
+      "b": 0,
+      "delta": 2,
+      "twist_coefficients": [
+        4,
+        0
+      ],
+      "pair_fourth": 1040,
+      "twist_fourth": 520,
+      "N": 12,
+      "t": 0,
+      "d": 2,
+      "m": 6,
+      "fourth": 520,
+      "correction": 40,
+      "Z": {
+        "0": 40
+      },
+      "kappa": {
+        "0": -1
+      },
+      "largest_correction_ratio": 1.096404889373686,
+      "projection_rank": 4,
+      "zero_count": 6,
+      "exceptional_sum": null,
+      "eigen_error": 3.552713678800501e-15
+    },
+    {
+      "q": 11,
+      "a": 1,
+      "b": 2,
+      "delta": 2,
+      "twist_coefficients": [
+        4,
+        5
+      ],
+      "pair_fourth": 1152,
+      "twist_fourth": 64,
+      "N": 16,
+      "t": -4,
+      "d": 4,
+      "m": 4,
+      "fourth": 1088,
+      "correction": -16,
+      "Z": {
+        "5": 32,
+        "7": -48,
+        "10": 0
+      },
+      "kappa": {
+        "5": 1,
+        "7": -1,
+        "10": -1
+      },
+      "largest_correction_ratio": 1.315685867248423,
+      "projection_rank": 1,
+      "zero_count": 12,
+      "exceptional_sum": null,
+      "eigen_error": 5.329070518200751e-15
+    }
+  ],
+  "maximum_absolute_eigenvalue_error": 8.171241461241152e-14,
+  "maximum_absolute_Ze_over_q_three_halves": 3.4434409938365826,
+  "data_sha256": "b6071a475118170a1f755dc2cc35e666484cacf0aacefb2f963f813cff9e6de4",
+  "all_passed": true,
+  "elapsed_seconds": 26.524
+}

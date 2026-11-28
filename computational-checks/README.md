@@ -1,5 +1,35 @@
 # Reproducible arithmetic, algebraic and small-field checks
 
+## November 28 twist and torsion follow-up
+
+**verify_twist_torsion.py** checks the unified twist-pair fourth moment, the
+two-torsion action on auxiliary traces, exact matrix compression, Fourier zero
+counts, and correlation/moment congruences. It implements its finite fields
+and elliptic group law separately from the preceding checker.
+
+Run from the repository root:
+
+~~~sh
+python computational-checks/verify_twist_torsion.py
+~~~
+
+The default run covers 11,048 models: every nonsingular short model at primes
+5 through 43, every model over F25 and F49, and 128 deterministic sampled
+models over F125 closed under the chosen twist. The output is
+**research/2026-11-28-twist-torsion/twist_torsion_results.json**.
+The extension-field encodings and exact scope are recorded in that JSON.
+
+NumPy is required for exact integer matrix products and the separate
+floating-point eigenvalue checks. The recorded run used Python 3.12.14 and
+NumPy 2.3.5. Options include **--max-prime**, **--no-extensions**,
+**--no-numerical**, and **--output**. Assertions must remain enabled.
+
+All models passed. The maximum absolute discrepancy in the 1,051 numerical
+full/reduced eigenvalue comparisons was below 8.2e-14. This is a numerical
+cross-check; the exact zero-count proof uses integer rank modulo two.
+The program checks finite values against the proposed correlation bound but
+does not mechanically verify the étale-cohomology argument.
+
 ## November 27 research supplement
 
 `verify_research_extensions.py` independently implements small prime-field group
@@ -46,7 +76,7 @@ All checks deliberately use `assert`. **Do not run Python with `-O`, `-OO`, or `
 
 ## Run the programs
 
-Run these commands in the `checks/` directory:
+Run these commands in the `computational-checks/` directory:
 
 ```sh
 python verify_prime_certificate.py
@@ -58,7 +88,7 @@ python verify_small_fourier.py
 python verify_revision_identities.py
 ```
 
-When rerunning, the programs overwrite the five result JSON files in the current directory. **Use a copy of `checks/` if you want to keep archived outputs byte-for-byte unchanged.** The paper texts are not edited by these programs.
+When rerunning, the programs overwrite the five result JSON files in the current directory. **Use a copy of `computational-checks/` if you want to keep archived outputs byte-for-byte unchanged.** The paper texts are not edited by these programs.
 
 ## Input and output mapping
 
@@ -80,10 +110,6 @@ A successful script run is **not** a mathematical proof assistant verification a
 
 For the exact relationship to numbered propositions and theorems in the five papers, read `../VERIFICATION.md`. That document explicitly distinguishes arithmetic checks from unverified geometric hypotheses and asymptotic claims.
 
-## License and archive status
-
-These codes are presented as a research supplement. **No software license is inferred or granted in this packaging step.** The human curator should select explicit reuse terms before public distribution. The five documents are public AI-developed research artifacts awaiting independent specialist verification.
-
 ## Software license
 
-The seven Python verification scripts are available under the **MIT License**; see [`LICENSE`](LICENSE). Their successful execution does not certify the mathematical theorems.
+The Python verification scripts are available under the **MIT License**; see [`LICENSE`](LICENSE). Their successful execution does not certify the mathematical theorems.
