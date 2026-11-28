@@ -1,0 +1,19 @@
+\usepackage{fancyhdr,needspace,etoolbox}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Finite-field mathematics: research revision}
+\fancyhead[R]{\footnotesize 27 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginEnvironment{longtable}{\small}
+\hypersetup{
+  pdfauthor={Louis Desbiens (human initiator and curator); OpenAI's ChatGPT (AI research contributor)},
+  pdfsubject={Research supplement with proposed derivations and reproducible finite checks},
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}

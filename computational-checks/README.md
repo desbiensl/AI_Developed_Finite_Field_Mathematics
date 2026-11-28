@@ -1,5 +1,36 @@
 # Reproducible arithmetic, algebraic and small-field checks
 
+## November 27 research supplement
+
+`verify_research_extensions.py` independently implements small prime-field group
+arithmetic and checks the proposed supplement in `research/2026-11-review/`.
+It uses NumPy and SymPy from the existing requirements, without importing
+the original elliptic-curve helper implementations.
+
+From the repository root, run:
+
+```sh
+python computational-checks/verify_research_extensions.py --max-prime 43
+```
+
+The output defaults to `research/2026-11-review/extension_results.json`.
+Assertions must remain enabled. `--no-numerical` skips the eigenvalue and FFT
+cross-checks while retaining exact arithmetic and symbolic checks.
+
+Coverage: all 7,968 nonsingular short Weierstrass models at primes 5 through 43;
+2,744 odd-order models (including 78 noncyclic models), 5,224 even-order models,
+265,248 non-two-torsion shifts, 7,704 nonzero two-torsion shifts, and 2,744
+model-by-model quadratic-twist comparisons. Isomorphic repetitions are included.
+Symbolic checks cover Hessian conjugacy, the Kummer-atom transformation, and
+the fourth-moment simplification; a small isolated Hessian cycle is checked at
+p=43. Numerical spectral checks use a full group-convolution matrix, so no
+cyclicity assumption is made.
+
+The recorded tests are finite consistency checks. They do not formally prove
+the general statements or certify the repository's advanced geometric claims.
+
+## Original and November 2 checks
+
 This folder contains the **seven original assertion-based Python programs**, their input certificates, archived run outputs, and five machine-readable result reports. All required program dependencies beyond the declared Python packages and inputs are included here. The original scripts and associated result files are preserved without mathematical changes; separate rerun records are provided in `../reproducibility/RERUN_REPORT.json`. No unpublished handoff or internal archive is needed to run the checks.
 
 ## Interpreter and packages

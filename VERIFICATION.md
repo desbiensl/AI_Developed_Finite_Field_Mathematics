@@ -1,5 +1,26 @@
 # Verification register: five principal AI-developed research artifacts and two companions
 
+## November 27, 2026 research supplement
+
+The additive supplement in `research/2026-11-review/RESEARCH_REVISION.md` contains
+new proposed derivations and a current literature comparison. It leaves the
+seven historical manuscript sources and their independent-review status unchanged.
+
+| Supplement claim | Proof or input | New computational coverage | Limitation |
+| --- | --- | --- | --- |
+| Hessian conjugacy and universal cubic atom | Explicit rational identities; Mula--Pintore--Taufer 2026 comparison | Symbolic identities and one isolated five-cycle over F43 | No new enumeration of the enormous secp256k1 cycle; its size uses the existing order certificate |
+| Full-parameter trace moments and exact twist-paired fourth moment | Elementary character orthogonality and Article VII | 2,744 odd-order models; 93,640 parameter traces; 2,744 model-by-model twist comparisons | Pair averaging does not prove each curve's asymptotic moments |
+| Autocorrelation with rational two-torsion | Chord identity, classical descent characters, Hasse | 7,968 models; 265,248 non-two-torsion shifts and 7,704 two-torsion shifts | Prime fields through 43 only; derivation covers the stated finite-field hypotheses |
+| Additive Fourier ratio and sparse-energy bound | Exact Gauss-sum identity and Katz's mixed-character estimate | Numerical FFT check on all 2,744 odd-order models | Different Fourier domain from the original elliptic-group spectrum; no ECDLP hardness conclusion |
+| Generic nonisogeny of H_T and H_Psi(T) | Different j-pole divisors and good versus multiplicative reduction | Symbolic nonvanishing of the j numerator at two-torsion | Full joint Sato--Tate theorem and uniform conductor bounds are not established here |
+
+`computational-checks/verify_research_extensions.py` records exact arithmetic
+separately from numerical eigenvalue/FFT cross-checks. All 2,744 numerical
+fourth-moment cross-checks passed with maximum relative discrepancy below
+4e-15. Models include isomorphic repetitions and are not statistically
+independent samples. The supplement is AI-developed and not independently
+certified by a human specialist or a proof assistant.
+
 **Interpretation:** this is a status register, not a proof of correctness. No claimed new theorem has been independently certified by a qualified specialist. Formal verification in Lean or a comparable proof assistant has not been performed. Conventional published background results are cited in the manuscripts but their application to new deductions has not been independently reviewed.
 
 | ID | Central candidate contribution | Available evidence in this repository | Independent status | Priority for mathematical review |

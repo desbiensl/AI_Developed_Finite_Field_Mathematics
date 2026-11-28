@@ -29,6 +29,22 @@ The text and equation detail have been retained while the publication framing, a
 
 ## Scope, status and limitations
 
+### Research supplement: 27 November 2026
+
+The [research revision](research/2026-11-review/RESEARCH_REVISION.md) connects the
+CM quotient to recent Hessian/Lattès dynamics and develops exact twist-paired
+fourth moments, an autocorrelation formula with rational two-torsion, and an
+additive Fourier-complexity bound for the auxiliary elliptic family. It also
+proves a generic nonisogeny obstruction for the families at `T` and `Psi(T)`.
+See the [PDF](research/2026-11-review/RESEARCH_REVISION.pdf) and
+[recorded checks](research/2026-11-review/extension_results.json).
+
+These additions include proposed derivations and exact checks on 7,968 prime-field
+curve models. They do not certify the original full convolution-group or
+semicircle claims. The seven historical manuscript editions above are unchanged.
+To reproduce the new tests, run
+`python computational-checks/verify_research_extensions.py` from the repository root.
+
 * **Classical mathematical results** cited from published sources are distinguished from newly proposed deductions. Citation alone does not certify that a new application of an existing theorem is sound.
 * **Proposed mathematical contributions** are statements and arguments available for expert evaluation; labels like *Proposed Theorem* do not imply peer review.
 * **Computational checks** are reproducible finite or symbolic tests on specified inputs. They are not proofs of general statements or independent mathematical audits.
