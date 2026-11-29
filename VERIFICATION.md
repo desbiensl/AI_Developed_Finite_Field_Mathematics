@@ -1,4 +1,52 @@
-# Verification register: five principal AI-developed research artifacts and two companions
+# Verification register: historical manuscripts and research supplements
+
+## November 29, 2026 individual and higher moments
+
+The [new note](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md)
+([PDF](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.pdf))
+supplies proposed proofs of the individual fourth-moment difference and all
+fixed moments of the allowed spectrum. The hypotheses are nonsingularity and
+characteristic greater than three; both signs of $\chi(-1)$ and all rational
+two-torsion orders $d=1,2,4$ are included. Independent specialist review remains
+pending. Separate AI derivations and adversarial AI reviews are additional
+error checking, not human certification or formal verification.
+
+The higher-moment measure is uniform on the characters satisfying
+$\psi(S)=\kappa(S)$ for every rational two-torsion point, including any extra
+zero coefficient inside this set. Its real variable is
+$X=\gamma S_E/\sqrt{dq}$, where $\gamma=1$ or $-i$ according to the sign of
+$\chi(-1)$. Replacing $q$ by $N-d$ gives exact unit variance when $N>d$.
+
+| Claim | Written proof and inputs | Computational evidence | Boundary of verification |
+| --- | --- | --- | --- |
+| Exact fourth-moment twist difference | Weighted Gram identity, torsion Möbius action, Parseval | 1,670 models; 73,546 weighted parameter checks and 7,826 weighted Gram identities | Finite identities are checked; the general derivation remains proposed |
+| Uniform weighted-correlation bounds and individual fourth-moment limit | Explicit local monodromy, trace formula, tame Euler characteristic, Deligne weights | Exact finite values satisfy the stated squared bounds; 12 numerical spectral normalization comparisons | The cohomological proof is independent of the later convolution-group argument and is not verified by these computations |
+| Geometric group and arithmetic square sector | CDRS property-P category, torsion self-twists, quaternionic lifts, orthogonal Frobenius factorization, explicit sector scalars | Finite quaternionic calculations and higher-moment consistency checks | No program verifies the Tannakian group or the arithmetic sheaf decomposition |
+| Support $\lvert S_E(\psi)\rvert\le2\sqrt{dq}$ | Pure weight-zero square sector, Lang twists, exact Fourier trace identity | The finite moment data provide consistency evidence | The uniform support theorem depends on the stated sheaf and purity argument |
+| All fixed Catalan even moments and vanishing limiting odd moments | Punctual invariant tensors, arithmetic normalization, rank formula, stalk weights | 2,602 models in 1,301 twist pairs; exact raw moments in degrees 1–8, 10 and 12 | Tested degrees and fields do not establish the assertion for every fixed degree or its uniform asymptotic bound |
+| Individual allowed-spectrum semicircle law | All fixed moments plus common compact support | No limiting theorem is mechanically verified | No curve or twist averaging is needed in the proposed theorem; full spectra with $d>1$ keep their forced zero atom |
+
+The fourth-moment checker, `computational-checks/verify_individual_fourth.py`,
+covers all 942 nonsingular short models at primes 5 through 19, all 600 models
+over F25, and 64 sampled models each over F49 and F125. Every selected model is
+checked with its twist. Three zero-function cases are included. All recorded
+assertions passed; isomorphic models and repeated twist partners are included.
+
+The higher-moment checker, `computational-checks/verify_higher_moments.py`,
+records **7,806 guarded integer convolutions** and **656 exact dense-matrix
+cross-checks**, all passed. It verifies invariant-factor group coordinates,
+raw moments, centered Gram identities, divisibility, and finite normalization.
+The sample covers the documented prime list through 1009 and extensions F25,
+F49, F125, and selected models over F625. It is not an enumeration of every
+model or every prime up to that bound. Normalized decimal summaries and some
+normalization comparisons use floating point.
+
+**Both new checkers reuse `verify_twist_torsion.py` for finite-field arithmetic
+and the elliptic group law.** Their calculations are distinct checks using a
+common core, not independent arithmetic implementations. See the
+[fourth-moment results](research/2026-11-29-individual-higher-moments/individual_fourth_results.json),
+[higher-moment results](research/2026-11-29-individual-higher-moments/higher_moments_results.json),
+and [run commands](computational-checks/README.md).
 
 ## November 28, 2026 twist and torsion follow-up
 
@@ -11,7 +59,7 @@ specialist review.
 | --- | --- | --- | --- |
 | Unified twist-pair fourth moment | Torsion Möbius action, character orthogonality, Parseval, exact Gram identity | 11,048 model-by-model twist comparisons | The odd-order polynomial acquires a necessary correlation correction for $d=2,4$ |
 | Bound $\lvert Z_e\rvert\le8q^{3/2}$ | Explicit $I_2$ fibers, scalar quadratic inertia at infinity, trace formula, tame Euler characteristic, Deligne weights | Local algebra and finite values are consistent; computations do not prove the cohomology | Uniform in nonsingular curves over finite fields of characteristic greater than three |
-| Paired allowed-spectrum fourth moment $2+O(q^{-1/2})$ | Exact identity plus the correction bound, with explicitly defined measure and variance scale | Exact finite moments and normalization | A paired fourth-moment limit; no full semicircle law or individual-curve limit |
+| Paired allowed-spectrum fourth moment $2+O(q^{-1/2})$ | Exact identity plus the correction bound, with explicitly defined measure and variance scale | Exact finite moments and normalization | Scope of the 28 November argument: a paired fourth-moment limit. The 29 November note supplies additional individual and higher-moment arguments |
 | Reduced matrix and exact Fourier zero count | Torsion translation identity and integer rank modulo two | Full block factorization on 11,048 models; 1,051 numerical spectrum comparisons | At most one additional zero beyond the forced support restriction |
 | Correlation and fourth-moment divisibility | Gram matrix and torsion cosets | 408,476 non-torsion correlations; 3,480 order-four zero checks | Exact finite statements, including groups equal to their two-torsion subgroup |
 
@@ -54,7 +102,7 @@ certified by a human specialist or a proof assistant.
 | 01 | Residual-divisor/group-sum identities, explicit osculation, genus-one reduction, rational-contact norm | `verify_osculation.py`, `verify_mumford.py` on finite inputs | **Unreviewed candidate deductions**; classical divisor inputs cited | Multiplicities, non-split divisors, global Riemann--Roch hypotheses |
 | 02 | secp256k1 primitive norm-three scalar, quotient dynamics, degree and rigidity deductions | Recursive prime certificate and `verify_cm_eds.py` on selected inputs | **Exact finite certificates available; general deductions unreviewed** | Rational-map degree model; classical rigidity hypotheses and scope |
 | 03 | Kummer covariance, branch-layer independence, 78-position recurrence and 39-word bounds, quotient/isogeny geometry | Character and integer threshold calculations; `verify_revision_identities.py` | **Unreviewed candidate geometric proofs** | Kummer character-sum inputs; conductor and geometric independence; descent |
-| 04 | Uniform elliptic Fourier envelope, full quaternionic convolution group, moment estimate, semicircle limit, autocorrelation | Finite quaternion matrices and small-field Fourier tests | **Unreviewed candidate geometric and asymptotic proofs** | Cover linearization, convolution duality, arithmetic Frobenius, purity and moment bounds |
+| 04 | Uniform elliptic Fourier envelope, full quaternionic convolution group, moment estimate, semicircle limit, autocorrelation | Historical quaternion/Fourier checks plus the 29 November extended proof and exact moment data | **Proposed geometric and asymptotic proofs; independent specialist review pending** | Convolution duality, arithmetic sector scalars, purity and moment bounds |
 | 05 | Negation-invariant parity obstruction, normalized division-polynomial identity, symmetry-aware surrogate covariance and limit | Finite normalization, covariance and Fourier tests | **Elementary arguments supplied; no independent expert verification** | Normalization conventions; probabilistic assumptions and interpretation |
 
 ## How evidence is classified
@@ -81,7 +129,7 @@ This coverage map references the **numbered statements and headings in the manus
 - **Symbolic consistency:** a finite algebraic identity checked by SymPy on an explicitly given representation. It does not establish the existence or geometric properties of the underlying abstract objects.
 - **Finite sample or enumeration:** evaluations on the explicitly programmed point sets. Even if the enumeration is exhaustive on those small curves, it is not a universal proof.
 - **Numerical Fourier check:** floating-point comparisons with the explicit program tolerance; not exact algebraic certification of complex-valued transforms.
-- **Uncovered:** no specific program establishes this statement. A proof may be written in the manuscript or cited from public literature, but that proof has not been mechanically or independently audited by the seven scripts.
+- **Uncovered:** no specific program establishes this statement. A proof may be written in the manuscript or cited from public literature, but the repository's scripts do not formally verify or independently certify that proof.
 
 All the archived programs are **Python assertion-based validation**, not Lean or another proof assistant. The programs also share some implementation components; their successful execution does not make their error models independent. No script recovers an unknown discrete logarithm or establishes an ECDLP complexity improvement.
 
@@ -145,6 +193,11 @@ The five machine-readable results in `computational-checks/` are the **archived 
 
 ## Article IV — Quaternionic symmetry and semicircle laws for elliptic Fourier transforms
 
+The table below records the coverage of the historical Article IV edition.
+The 29 November supplement adds an explicit proposed proof covering both
+signs of $\chi(-1)$ and $d=1,2,4$; its separate coverage is recorded above.
+The historical checks alone do not establish those extensions.
+
 | Manuscript claim | Executed check | Boundary of verification |
 | --- | --- | --- |
 | Lemmas 2.1--2.2, two-torsion lifts and quaternionic/Frobenius algebra | `check_finite_algebra.py` checks translation identity, the standard 2x2 quaternion representation, and finite arithmetic-phase trace formulas | Matrix identities do not prove compatibility of sheaf actions, lifts on all covers, or arithmetic descent |
@@ -186,7 +239,7 @@ The two earlier audit programs and the new spectral program were rerun or execut
 
 ## Strong limitations and review priorities
 
-1. **Article IV remains the largest mathematical review priority.** The connected `SL_2` convolution-group statement, arithmetic projector, purity/weight inputs, and extension-field phases need independent specialist examination. A successful numerical bound does not verify these.
+1. **Article IV and its 29 November extension remain major mathematical review priorities.** The explicit connected and full convolution-group proof, arithmetic sector scalars, purity/weight inputs, and historical extension-field phases need independent specialist examination. The new note supplies proposed arguments for individual and higher moments; successful finite checks do not certify them.
 2. **Article III's Kummer independence and isogeny claims are not software-verified.** Checking the final 78/39 integer thresholds is not checking their geometric prerequisites.
 3. **Article II's rigidity results are not computational runtime lower bounds.** The certificate verifies named integers, not cryptanalytic hardness.
 4. **Article I's non-split divisors and global Riemann--Roch statements are not covered by finite point enumeration.**

@@ -6,57 +6,66 @@
 **Human initiator and curator:** Louis Desbiens.  
 **AI mathematical research contributor:** OpenAI's ChatGPT.  
 **Affiliation:** none claimed; no institutional endorsement.  
-**Original five-manuscript edition:** 31 October 2026. **Article IV revision and two companion artifacts:** 2 November 2026. **Research supplements:** 27–28 November 2026.\
+**Original five-manuscript edition:** 31 October 2026. **Article IV revision and two companion artifacts:** 2 November 2026. **Research supplements:** 27–29 November 2026.\
 **Reuse licenses:** CC BY 4.0 for manuscripts and documentation; MIT for the Python verification scripts.
 
 > **Verification notice.** The documents contain candidate mathematical contributions and proposed proofs generated in a human-directed, substantially AI-developed investigation. No independent specialist audit, complete proof-assistant verification, or exhaustive novelty review has been performed. Finite computational checks cover selected identities and models only. The results could be correct, partly correct, incomplete, or incorrect. Public availability is an invitation to examine, correct and develop the material, **not** a certification of the mathematics.
 
 The human curator organized and released the investigation but does not claim the expertise to independently certify the advanced proofs. The AI is identified as a mathematical contributor, not an accountable scholarly coauthor. See [PROVENANCE.md](PROVENANCE.md) for the development process, [VERIFICATION.md](VERIFICATION.md) for a claim-level coverage map, and [CITATION.md](CITATION.md) for attribution guidance. No private notes, chat transcripts or unpublished handoffs are needed as references for the manuscripts.
 
-## Current research: twist-paired moments and rational two-torsion
+## Current research: individual moments and a proposed semicircle theorem
 
-The [28 November research note](research/2026-11-28-twist-torsion/TWIST_TORSION.md)
-combines the exact fourth-moment identity with the rational two-torsion
-extension. Read the [PDF](research/2026-11-28-twist-torsion/TWIST_TORSION.pdf)
-for the complete proposed proofs and references.
+The **29 November note** develops an exact fourth-moment twist difference and
+proposed proofs of all fixed higher moments for the individual allowed spectrum.
+Read the [report](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md),
+[PDF](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.pdf),
+[Word edition](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.docx),
+or [LaTeX source](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.tex).
 
-For a nonsingular elliptic curve over $\mathbf F_q$, with characteristic greater
-than three, write $d=\lvert E[2](\mathbf F_q)\rvert\in\lbrace1,2,4\rbrace$ and $s=q+1-d$.
-Let $M_4(E)$ be the average of $|S_E(\psi)|^4$ over all elliptic-group characters
-for the ordinate predicate $f(P)=\chi(y(P))$, with $f(O)=0$.
+For a nonsingular elliptic curve over $\mathbf F_q$ of characteristic greater
+than three, put $d=\lvert E[2](\mathbf F_q)\rvert\in\lbrace1,2,4\rbrace$.
+The observable is $f(P)=\chi(y(P))$, with $f(O)=0$. Its allowed characters satisfy
+$\psi(S)=\kappa(S)$ for rational two-torsion $S$, where
+$\kappa((e,0))=\chi(-g'(e))$ and $\kappa(O)=1$.
+The note covers **both signs of $\chi(-1)$ and all three values of $d$**.
 
-The unified exact identity for a nonsquare quadratic twist is
-
-$$
-M_4(E)+M_4(E^{(\delta)})
-=2d\,s(2s+d)+2d\,\mathcal Z(E).
-$$
-
-The correction $\mathcal Z(E)$ is an explicitly defined correlation of auxiliary
-elliptic traces under the two-torsion Möbius transformations. It vanishes as an
-empty sum when $d=1$, recovering **$4q^2+2q$ for odd-order groups**. With rational
-two-torsion it cannot generally be discarded.
-
-| Result in the new note | Precise scope |
+| Proposed result | Precise scope |
 | --- | --- |
-| Exact twist-pair fourth moment | All rational two-torsion orders $d=1,2,4$, including composite and noncyclic groups |
-| Uniform fourth-moment limit | Restrict each spectrum to its allowed characters, scale by $\sqrt{d(q+1-d)}$, and mix the two curves equally: second moment is exactly $1$, fourth moment is $2+O(q^{-1/2})$ with an explicit bound |
-| Exact spectral compression | The full $N$ by $N$ convolution matrix is unitarily equivalent to $dK\oplus0$, with $K$ of size $N/d$ and off-diagonal entries $\pm1$ |
-| Exact zero-count refinement | Every allowed coefficient is nonzero if $N/d$ is even; at most one additional zero occurs if $N/d$ is odd |
-| Reproducible checks | 11,048 models, including exhaustive checks over $\mathbf F_{25}$ and $\mathbf F_{49}$ and sampled checks over $\mathbf F_{125}$ |
+| Exact twist difference | An explicit weighted auxiliary-trace formula for $M_4(E)-M_4(E^{(\delta)})$, with a uniform $O(q^{3/2})$ bound |
+| Individual fourth moment | Each curve's allowed spectrum, at exact unit variance, has fourth moment $2+O(q^{-1/2})$; the proof is independent of the later convolution-group argument |
+| All fixed moments | For $X=\gamma S_E/\sqrt{dq}$ on the allowed set, the even moments tend to the Catalan numbers and the odd moments tend to zero, with explicit uniform errors |
+| Pointwise support and limiting law | $\lvert S_E(\psi)\rvert\le2\sqrt{dq}$; the individual allowed measures converge to the radius-two semicircle law as $q\to\infty$ |
 
-The correction estimate uses the explicitly checked local monodromy of the
-auxiliary family and Deligne's weight theorem. It proves a paired fourth-moment
-limit, not a full semicircle law or an individual-curve moment limit. Full
-spectra with $d>1$ retain a forced atom at zero. The results remain proposed
-AI-developed deductions awaiting independent specialist review.
+Here $\gamma=1$ when $\chi(-1)=1$ and $\gamma=-i$ otherwise, so $X$ is real.
+The allowed set includes any additional zero coefficient inside it. Full
+spectra with $d>1$ retain a forced zero atom; the unit-variance scale is defined
+when $N>d$. These are **proposed AI-developed proofs awaiting independent
+specialist review**, extending the historical Article IV proposal.
 
-See the [verification results](research/2026-11-28-twist-torsion/twist_torsion_results.json)
-and [claim-level register](VERIFICATION.md). Run the new checker from the root:
+The new finite checks passed on **1,670 fourth-moment models** and **2,602
+higher-moment models in 1,301 twist pairs**, with degrees $1$ through $8$, $10$,
+and $12$ computed. Both checkers reuse the preceding finite-field core; these
+are not independent arithmetic implementations or proofs of a limiting law.
+See [VERIFICATION.md](VERIFICATION.md) for the coverage and
+[computational-checks/README.md](computational-checks/README.md) for the outputs.
+Run from the repository root:
 
 ~~~sh
-python computational-checks/verify_twist_torsion.py
+python computational-checks/verify_individual_fourth.py
+python computational-checks/verify_higher_moments.py
 ~~~
+
+### Previous step: 28 November twist-paired moments and torsion
+
+The [28 November note](research/2026-11-28-twist-torsion/TWIST_TORSION.md)
+([PDF](research/2026-11-28-twist-torsion/TWIST_TORSION.pdf)) gives the unified
+twist-pair fourth-moment identity, its auxiliary-trace correction for $d=2,4$,
+exact spectral compression, and the refinement that at most one extra Fourier
+zero can occur inside the allowed set. Its recorded checker covers 11,048 models.
+The scope of that argument is a **paired fourth-moment limit**; the individual
+and all-moment conclusions above use the additional 29 November arguments.
+Its [results](research/2026-11-28-twist-torsion/twist_torsion_results.json)
+remain reproducible with `python computational-checks/verify_twist_torsion.py`.
 
 ## Five principal manuscripts and two companion research artifacts
 
@@ -95,7 +104,7 @@ To reproduce the new tests, run
 * **Computational checks** are reproducible finite or symbolic tests on specified inputs. They are not proofs of general statements or independent mathematical audits.
 * **Cryptography:** this collection contains **no verified improvement** on elliptic-curve discrete-logarithm algorithms and no general hardness or security theorem.
 
-The most demanding outstanding dependencies are the Kummer/geometric independence arguments in Manuscript III and the full convolution-group, higher-moment and semicircle arguments in Manuscript IV. The new exact autocorrelation identity has an elementary proposed proof and extensive finite checks, but no independent specialist certification. See [VERIFICATION.md](VERIFICATION.md).
+The most demanding independent-review priorities are the Kummer/geometric independence arguments in Manuscript III and the convolution-group, arithmetic-sector and purity arguments developed in Article IV and the 29 November note. The latter now supplies an explicit extended higher-moment proof; specialist verification remains pending. The exact autocorrelation identity has an elementary proposed proof and extensive finite checks, but no independent specialist certification. See [VERIFICATION.md](VERIFICATION.md).
 
 ## Reproducing the PDFs
 
@@ -122,6 +131,7 @@ Makefile. They require Pandoc, python-docx, and LibreOffice:
 ~~~sh
 python research/2026-11-review/build_report.py
 python research/2026-11-28-twist-torsion/build_report.py
+python research/2026-11-29-individual-higher-moments/build_report.py
 ~~~
 
 Each command emits an editable DOCX, standalone LaTeX source, and a PDF beside
@@ -131,7 +141,7 @@ the emitted LaTeX with a complete TeX installation is also possible.
 
 ## Reproducing finite checks
 
-See [computational-checks/README.md](computational-checks/README.md). Use Python with NumPy and SymPy dependencies in `computational-checks/requirements.txt`; assertions must remain enabled. The suite contains seven original scripts, three scripts linked to revised Article IV and companions 06--07, and the two November research checkers. For example:
+See [computational-checks/README.md](computational-checks/README.md). Use Python with NumPy and SymPy dependencies in `computational-checks/requirements.txt`; assertions must remain enabled. The suite contains seven original scripts, three scripts linked to revised Article IV and companions 06--07, and four November research checkers. For example:
 
 ```sh
 cd computational-checks

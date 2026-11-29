@@ -1,5 +1,73 @@
 # Reproducible arithmetic, algebraic and small-field checks
 
+The suite has 14 checker scripts: seven original programs, three November 2
+companions, and four November 27–29 research checkers.
+
+## November 29 individual and higher moments
+
+Two new checkers accompany the
+[individual and higher-moment note](../research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md).
+Its proposed proofs cover the exact fourth-moment twist difference, the
+individual fourth-moment limit, all fixed Catalan even moments and vanishing
+limiting odd moments, and the support bound
+$\lvert S_E(\psi)\rvert\le2\sqrt{dq}$. The scope includes both signs of
+$\chi(-1)$ and all $d=1,2,4$. Independent specialist review remains pending.
+
+Run from the repository root with assertions enabled:
+
+~~~sh
+python computational-checks/verify_individual_fourth.py
+python computational-checks/verify_higher_moments.py
+~~~
+
+**`verify_individual_fourth.py`** checks the exact twist-difference and individual
+fourth-moment formulas, weighted torsion and Gram identities, and the stated
+finite weighted-correlation bounds. The recorded run covers **1,670 models**:
+all 942 nonsingular short models at primes 5 through 19, all 600 over F25, and
+64 sampled models each over F49 and F125. Each selected model is checked with
+its twist. All 73,546 weighted parameter checks and 7,826 weighted Gram checks
+passed, as did 12 numerical spectral normalization comparisons. Three
+zero-function cases are included. Its `--output` option changes the JSON path.
+
+**`verify_higher_moments.py`** chooses and verifies invariant-factor coordinates
+for each finite elliptic group. Guarded integer convolutions and Python
+arbitrary-precision final dot products compute raw moments in degrees
+**1–8, 10 and 12**. The recorded run covers **2,602 models in 1,301 twist pairs**,
+with **7,806 integer convolutions** and **656 exact dense-matrix cross-checks**,
+all passed. The latter compare moment and centered Gram formulas using a
+separate matrix calculation; they are not floating-point eigenvalue tests.
+The checker also checks divisibility, odd symmetry, and normalization.
+
+The higher-moment sample uses a specified list of primes through 1009, plus
+F25, F49, F125, and five specified models and their twists over F625. At the
+tested fields of size at most 127 it uses every $j$-value other than $0$ and
+$1728$; in larger tested prime fields it samples 48 distinct such values.
+The specified exceptional $j$ classes are also included. This does not mean
+every prime or every curve model up to 1009 was tested. Isomorphic repetitions
+can occur, and no statistical independence is claimed.
+
+Higher-moment options include `--max-prime` (a cutoff within that specified
+prime list), `--ordinary-j-limit`, `--matrix-check-max-q`, `--no-extensions`,
+`--seed`, `--arithmetic-checker`, and `--output`. It writes a JSON report and a
+CSV of the same basename. Normalized decimal summaries and some normalization
+comparisons use floating point; raw moments and the documented integer
+identities are exact.
+
+| Checker | Default recorded output |
+| --- | --- |
+| `verify_individual_fourth.py` | [individual_fourth_results.json](../research/2026-11-29-individual-higher-moments/individual_fourth_results.json) |
+| `verify_higher_moments.py` | [higher_moments_results.json](../research/2026-11-29-individual-higher-moments/higher_moments_results.json) and [higher_moments_results.csv](../research/2026-11-29-individual-higher-moments/higher_moments_results.csv) |
+
+**Both scripts reuse `verify_twist_torsion.py` for finite-field arithmetic and
+the elliptic group law.** They are distinct calculations using a common core,
+not independent arithmetic implementations. NumPy is required; the recorded
+runs use Python 3.12.14 and NumPy 2.3.5. These finite checks do not establish
+the Tannakian group, purity, a uniform theorem for every moment degree, or a
+semicircle law. The proposed proofs and their cited inputs must be examined
+separately. See [VERIFICATION.md](../VERIFICATION.md) for claim-level coverage
+and the [report build script](../research/2026-11-29-individual-higher-moments/build_report.py)
+for reproducing the document editions.
+
 ## November 28 twist and torsion follow-up
 
 **verify_twist_torsion.py** checks the unified twist-pair fourth moment, the
