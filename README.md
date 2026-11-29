@@ -21,7 +21,7 @@ extension. Read the [PDF](research/2026-11-28-twist-torsion/TWIST_TORSION.pdf)
 for the complete proposed proofs and references.
 
 For a nonsingular elliptic curve over $\mathbf F_q$, with characteristic greater
-than three, write $d=\#E[2](\mathbf F_q)\in\{1,2,4\}$ and $s=q+1-d$.
+than three, write $d=\lvert E[2](\mathbf F_q)\rvert\in\lbrace1,2,4\rbrace$ and $s=q+1-d$.
 Let $M_4(E)$ be the average of $|S_E(\psi)|^4$ over all elliptic-group characters
 for the ordinate predicate $f(P)=\chi(y(P))$, with $f(O)=0$.
 

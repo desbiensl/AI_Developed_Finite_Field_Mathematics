@@ -145,7 +145,7 @@ E:y^2=g(x)=x^3+ax+b,\qquad
 \Delta_0=-4a^3-27b^2\ne0.
 $$
 
-Assume $N=\#E(k)$ is odd, equivalently that $g$ has no root in $k$. Extend the quadratic character by $\chi(0)=0$, and write
+Assume $N=\lvert E(k)\rvert$ is odd, equivalently that $g$ has no root in $k$. Extend the quadratic character by $\chi(0)=0$, and write
 
 $$
 t=a_E=q+1-N,\qquad h(x)=\chi(g(x)).
@@ -442,7 +442,7 @@ Taking quadratic characters proves the covariance outside $D$; both sides vanish
 
 ## Fourier support and a concrete boundary example
 
-The translation multipliers form a character $\kappa:D\to\{\pm1\}$. When $f$ is nonzero this follows by composing translations. It also holds when $f\equiv0$: for $d=2$ it is automatic, and for $d=4$ the product of the three nonidentity values is $\chi(-\prod_e g'(e))=1$, since the discriminant of a split cubic is a square. Consequently
+The translation multipliers form a character $\kappa:D\to\lbrace\pm1\rbrace$. When $f$ is nonzero this follows by composing translations. It also holds when $f\equiv0$: for $d=2$ it is automatic, and for $d=4$ the product of the three nonidentity values is $\chi(-\prod_e g'(e))=1$, since the discriminant of a split cubic is a square. Consequently
 
 $$
 \boxed{S_E(\psi)=0\quad\text{unless}\quad\psi|_D=\kappa.}
@@ -462,7 +462,7 @@ This is a counterexample to extending the old all-nonzero-shift bound without it
 
 ## The auxiliary family is two-congruent to the original curve
 
-Let $r_1,r_2,r_3$ be the roots of $g$. The branch sets of the two double covers are $\{r_1,r_2,r_3,\infty\}$ for $E$ and $\{r_1,r_2,r_3,u\}$ for $H_u$. Taking $(u,0)$ as the origin on $H_u$ identifies its nonzero two-torsion with the three roots. Therefore
+Let $r_1,r_2,r_3$ be the roots of $g$. The branch sets of the two double covers are $\lbrace r_1,r_2,r_3,\infty\rbrace$ for $E$ and $\lbrace r_1,r_2,r_3,u\rbrace$ for $H_u$. Taking $(u,0)$ as the origin on $H_u$ identifies its nonzero two-torsion with the three roots. Therefore
 
 $$
 H_u[2]\simeq E[2]
