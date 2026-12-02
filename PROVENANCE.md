@@ -8,9 +8,11 @@ The five documents record a mathematical investigation initiated and directed by
 
 Louis Desbiens is the **human initiator and curator**, not the guarantor that every advanced result is correct. ChatGPT is the **AI mathematical research contributor**, not a conventional scholarly coauthor. No independent mathematical verifier is identified or implied.
 
+Gemini suggested five directions for the December supplement. ChatGPT developed the mathematical arguments, wrote the verification code and prepared the update under the curator's direction.
+
 ## Evidence and confidence
 
-The manuscripts contain (a) mathematical background from cited public literature, (b) proposed deductions and proofs developed in this investigation, and (c) selected finite or symbolic checks, including test programs reproduced here. These are different evidentiary categories. A computational match on a finite sample does not establish a universal theorem. A proof written by an AI and reviewed by the same AI is not independently reviewed. No formal proof-assistant certification has been completed.
+The manuscripts contain (a) mathematical background from cited public literature, (b) proposed deductions and proofs developed in this investigation, and (c) selected finite or symbolic checks, including test programs reproduced here. These are different evidentiary categories. A computational match on a finite sample does not establish a universal theorem. A proof written by an AI and reviewed by the same AI is not independently reviewed. The December supplement includes narrowly scoped Lean proofs of elementary finite-field and linear-algebra results. The [formal coverage](formal/README.md) specifies each theorem and the elliptic interfaces that still require proof.
 
 The supplied machine-checkable certificates concern specific numerical values and finite computations; they do not independently certify the large theoretical claims. Complete originality and priority checks have not been performed. See `VERIFICATION.md` for per-manuscript details.
 

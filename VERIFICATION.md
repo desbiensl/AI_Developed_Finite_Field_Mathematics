@@ -1,5 +1,17 @@
 # Verification register: historical manuscripts and research supplements
 
+## December 1, 2026 ordinate-character laws
+
+The [supplement](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md) records the hypotheses, arithmetic normalization and proof dependencies for each result.
+
+| Claim | Evidence and scope |
+| --- | --- |
+| Individual quadratic discrepancy | Explicit deduction from the prior support and Chebyshev estimates and the published interval approximation. |
+| Joint auxiliary trace laws | Product-monodromy proof on the elliptic base, local conductors and a finite mixed-moment inequality. The checker evaluates 54 CM models. |
+| Cubic determinant and trace law | Two arguments for determinant constancy and an explicit arithmetic phase. Exact group-ring Newton checks cover all 42 short nonsingular models over the field of seven elements and all 336 characters counted across those models. The limiting law additionally uses convolution and weights. |
+| Quadratic sixth moment | The exact triangle identity was checked on 383 models. A separate written $SO_3$ argument gives the invariant line, its arithmetic sign and the all-even moment errors. |
+| Lean 4 | Universal finite-field and matrix results, and three kernel-reduced examples. See the [declarations and boundaries](formal/README.md) and the [axiom audit](formal/Audit.lean). |
+
 ## November 29, 2026 individual and higher moments
 
 The [new note](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md)
@@ -95,7 +107,7 @@ fourth-moment cross-checks passed with maximum relative discrepancy below
 independent samples. The supplement is AI-developed and not independently
 certified by a human specialist or a proof assistant.
 
-**Interpretation:** this is a status register, not a proof of correctness. No claimed new theorem has been independently certified by a qualified specialist. Formal verification in Lean or a comparable proof assistant has not been performed. Conventional published background results are cited in the manuscripts but their application to new deductions has not been independently reviewed.
+**Interpretation:** this is a status register, not a proof of correctness. No claimed new theorem has been independently certified by a qualified specialist. The December Lean project checks the specific elementary results listed above. The advanced geometric proofs await independent specialist review. Conventional published background results are cited in the manuscripts but their application to new deductions has not been independently reviewed.
 
 | ID | Central candidate contribution | Available evidence in this repository | Independent status | Priority for mathematical review |
 | --- | --- | --- | --- | --- |

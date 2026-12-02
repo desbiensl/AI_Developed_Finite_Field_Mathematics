@@ -1,7 +1,14 @@
 # Reproducible arithmetic, algebraic and small-field checks
 
-The suite has 14 checker scripts: seven original programs, three November 2
-companions, and four November 27–29 research checkers.
+The suite has 15 checker scripts: seven original programs, three November 2
+companions, four November 27–29 research checkers and one December research checker.
+
+## December 1 ordinate-character laws
+
+Run `python computational-checks/verify_ordinate_laws.py` from the repository root.
+It writes the [deterministic finite-field results](../research/2026-12-01-ordinate-laws/finite_checks.json).
+It checks completed quadratic traces, the direct triangle formula, mixed symmetric-power sums, and the cubic determinant by elliptic norm pushforward and Newton identities.
+The field arithmetic and group law come from `verify_twist_torsion.py`. Only the empirical CDF comparisons use numerical eigenvalues. The [Lean verification](../formal/README.md) runs separately.
 
 ## November 29 individual and higher moments
 

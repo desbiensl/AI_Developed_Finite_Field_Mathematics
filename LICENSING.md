@@ -10,6 +10,8 @@ identities, public-domain material or third-party publications is asserted.
 | `LaTeX/`, `PDF/`, `Word/`, `Markdown/` (five principal manuscripts plus two companions) | **Creative Commons Attribution 4.0 International (CC BY 4.0)** | [`LICENSE`](LICENSE); [official text](https://creativecommons.org/licenses/by/4.0/legalcode) |
 | Repository prose documentation, including `README.md`, `PROVENANCE.md`, `VERIFICATION.md`, release notes and recorded computational outputs (`*.json`, `*.txt`, `*.log`) | **CC BY 4.0**, to the extent protected | [`LICENSE`](LICENSE) |
 | Python scripts in `computational-checks/` | **MIT License** | [`computational-checks/LICENSE`](computational-checks/LICENSE) |
+| December supplement prose, mathematical source and figure | **CC BY 4.0** | [`LICENSE`](LICENSE) |
+| Lean source, December figure script and supplement build instructions | **MIT License** | [`computational-checks/LICENSE`](computational-checks/LICENSE) |
 | Root `Makefile` (build instructions) | **MIT License** | [`computational-checks/LICENSE`](computational-checks/LICENSE) |
 | Named third-party literature, software packages and dependencies | **Their own terms** | See the cited works and upstream projects |
 
@@ -37,7 +39,7 @@ mathematical contributor, not a legal rightsholder or conventional coauthor.
 ## Scientific status and limits
 
 The mathematical theorems and proposed proofs have **not** received an
-independent specialist audit or formal proof-assistant verification. The
+independent specialist audit. The [formal coverage](formal/README.md) identifies the elementary results checked in Lean. The
 license grants **reuse permissions**; it does **not** warrant mathematical
 correctness, scientific originality, suitability for cryptography, or expert
 endorsement. Disclaimers do not remove ordinary responsibilities for honest

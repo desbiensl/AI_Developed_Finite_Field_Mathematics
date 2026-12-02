@@ -6,14 +6,20 @@
 **Human initiator and curator:** Louis Desbiens.  
 **AI mathematical research contributor:** OpenAI's ChatGPT.  
 **Affiliation:** none claimed; no institutional endorsement.  
-**Original five-manuscript edition:** 31 October 2026. **Article IV revision and two companion artifacts:** 2 November 2026. **Research supplements:** 27–29 November 2026.\
+**Original five-manuscript edition:** 31 October 2026. **Article IV revision and two companion artifacts:** 2 November 2026. **Research supplements:** 27 November to 1 December 2026.\
 **Reuse licenses:** CC BY 4.0 for manuscripts and documentation; MIT for the Python verification scripts.
 
 > **Verification notice.** The documents contain candidate mathematical contributions and proposed proofs generated in a human-directed, substantially AI-developed investigation. No independent specialist audit, complete proof-assistant verification, or exhaustive novelty review has been performed. Finite computational checks cover selected identities and models only. The results could be correct, partly correct, incomplete, or incorrect. Public availability is an invitation to examine, correct and develop the material, **not** a certification of the mathematics.
 
 The human curator organized and released the investigation but does not claim the expertise to independently certify the advanced proofs. The AI is identified as a mathematical contributor, not an accountable scholarly coauthor. See [PROVENANCE.md](PROVENANCE.md) for the development process, [VERIFICATION.md](VERIFICATION.md) for a claim-level coverage map, and [CITATION.md](CITATION.md) for attribution guidance. No private notes, chat transcripts or unpublished handoffs are needed as references for the manuscripts.
 
-## Current research: individual moments and a proposed semicircle theorem
+## Current research: quadratic and cubic ordinate characters
+
+The **1 December supplement** gives an explicit discrepancy bound for the allowed quadratic spectrum and proves a product-monodromy criterion for the traces along successive isogeny iterates. For a cubic ordinate character it computes the determinant from a single field sum, giving the rotation for a proposed $SU(3)$ trace law. A separate rank-three argument identifies the positive triangle term in the quadratic sixth moment.
+
+Read the [mathematical supplement](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md) or its [PDF](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.pdf). The [finite checks](research/2026-12-01-ordinate-laws/finite_checks.json) include exact cubic extension counts over fields of sizes 49 and 343. The [Lean project and proof coverage](formal/README.md) document the machine-checked elementary results. The geometric proofs await independent specialist review.
+
+## November 29: individual moments and a proposed semicircle theorem
 
 The **29 November note** develops an exact fourth-moment twist difference and
 proposed proofs of all fixed higher moments for the individual allowed spectrum.
