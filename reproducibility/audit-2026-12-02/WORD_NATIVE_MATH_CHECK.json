@@ -1,0 +1,158 @@
+{
+  "files": [
+    {
+      "path": "Word/01_Osculation_and_Divisor_Reduction.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 244,
+      "needs_repair": false,
+      "before_sha256": "bffba11a34525c741afd68743fc5131282d6e63e5a2c08dd0c347bb0ba712d57",
+      "after_sha256": "bffba11a34525c741afd68743fc5131282d6e63e5a2c08dd0c347bb0ba712d57"
+    },
+    {
+      "path": "Word/02_Primitive_CM_Dynamics_and_Rigidity.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 394,
+      "needs_repair": false,
+      "before_sha256": "f7afe0586245740d4ea2f6f728e466ba8573fab2d9ff617a6af2ee7b63c2674b",
+      "after_sha256": "f7afe0586245740d4ea2f6f728e466ba8573fab2d9ff617a6af2ee7b63c2674b"
+    },
+    {
+      "path": "Word/03_EDS_Kummer_and_Cyclic_Sequences.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 599,
+      "needs_repair": false,
+      "before_sha256": "790c09c94cb9c4d0cebf3323a92449b9c51b68e0b194d8829a63d5dfec4b4e83",
+      "after_sha256": "790c09c94cb9c4d0cebf3323a92449b9c51b68e0b194d8829a63d5dfec4b4e83"
+    },
+    {
+      "path": "Word/04_Quaternionic_Elliptic_Fourier.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 634,
+      "needs_repair": false,
+      "before_sha256": "e5738bc39c94e3a1f7889f2a2e39a03ab2fbaf773d018f7441b3fe021e629b0b",
+      "after_sha256": "e5738bc39c94e3a1f7889f2a2e39a03ab2fbaf773d018f7441b3fe021e629b0b"
+    },
+    {
+      "path": "Word/05_Symmetry_Constraints_on_Scalar_Observables.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 245,
+      "needs_repair": false,
+      "before_sha256": "2b4df8d8fd7cdbeaf967de94dde1345e0f83bf75ef36b6a724c2a4ddb74d2419",
+      "after_sha256": "2b4df8d8fd7cdbeaf967de94dde1345e0f83bf75ef36b6a724c2a4ddb74d2419"
+    },
+    {
+      "path": "Word/06_Quaternionic_Fourier_Technical_Evidence.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 332,
+      "needs_repair": false,
+      "before_sha256": "77cb0adf34f1d4493581f246cc68c97b14c4e951db030053a662fadc960032b0",
+      "after_sha256": "77cb0adf34f1d4493581f246cc68c97b14c4e951db030053a662fadc960032b0"
+    },
+    {
+      "path": "Word/07_Exact_Elliptic_Autocorrelation_Trace_Identity.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 137,
+      "needs_repair": false,
+      "before_sha256": "fa26bb701858b18b464941d9e8af22915979a611041fd04a90a6caa59c8afe8d",
+      "after_sha256": "fa26bb701858b18b464941d9e8af22915979a611041fd04a90a6caa59c8afe8d"
+    },
+    {
+      "path": "research/2026-11-28-twist-torsion/TWIST_TORSION.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 342,
+      "needs_repair": false,
+      "before_sha256": "60141eb416e08f3060080ab2104bb6f7d4ef806c2000800dd8328c11c071b7cc",
+      "after_sha256": "60141eb416e08f3060080ab2104bb6f7d4ef806c2000800dd8328c11c071b7cc"
+    },
+    {
+      "path": "research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 506,
+      "needs_repair": false,
+      "before_sha256": "42ae0fda218d7428e1616cfa6c1c6bb91729308282ac63020266c3f4874f1fce",
+      "after_sha256": "42ae0fda218d7428e1616cfa6c1c6bb91729308282ac63020266c3f4874f1fce"
+    },
+    {
+      "path": "research/2026-11-review/RESEARCH_REVISION.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 275,
+      "needs_repair": false,
+      "before_sha256": "0caefb039f25904de3c9d311e6c0a25fe1ae26784a7b1dea44b3dbbcb66072db",
+      "after_sha256": "0caefb039f25904de3c9d311e6c0a25fe1ae26784a7b1dea44b3dbbcb66072db"
+    },
+    {
+      "path": "research/2026-12-01-ordinate-laws/ORDINATE_LAWS.docx",
+      "changes": {
+        "setminus_tokens": 0,
+        "nonround_delimiters": 0,
+        "alignment_arrays": 0,
+        "injection_arrows": 0,
+        "qed_squares": 0
+      },
+      "native_equations": 484,
+      "needs_repair": false,
+      "before_sha256": "061e86581533dc13c046d87366a93752c45a4024693ae7b638c707be84a79c64",
+      "after_sha256": "061e86581533dc13c046d87366a93752c45a4024693ae7b638c707be84a79c64"
+    }
+  ]
+}

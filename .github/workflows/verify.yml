@@ -1,0 +1,53 @@
+name: Verify research artifacts
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  presentation:
+    name: Markdown, links and release checksums
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+      - run: npm ci --prefix reproducibility
+      - run: python -m pip install -r reproducibility/requirements.txt
+      - run: python reproducibility/check_repository.py --checksums
+      - run: python reproducibility/check_markdown_math.py --render
+      - run: python -m unittest discover -s reproducibility -p 'test_math_presentation.py'
+
+  finite:
+    name: Full finite-check scopes and assertion guards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r computational-checks/requirements.txt
+      - run: python computational-checks/run_all_checks.py --jobs 2
+
+  formal:
+    name: Lean kernel and declaration axiom audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: formal
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+      - run: python3 formal/check_axioms.py

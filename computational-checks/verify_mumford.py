@@ -1,4 +1,8 @@
 """Exact genus-one reduction checks; standard library only."""
+
+if not __debug__:
+    raise RuntimeError("Run without -O or -OO: this verification program requires assertions.")
+
 from pathlib import Path
 import json
 from verify_osculation import trim, sub, mul, coeffs, scalar, evaluate

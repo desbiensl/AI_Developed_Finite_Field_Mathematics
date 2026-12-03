@@ -1,0 +1,459 @@
+{
+  "scope": "All 16 default finite-check scopes; no Lean or general-proof certification.",
+  "started_utc": "2026-12-03T04:13:33.433493+00:00",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sympy": "1.14.0",
+  "assertions_enabled": true,
+  "jobs": 3,
+  "source_sha256": {
+    "check_finite_algebra.py": "c66bfc61598b040aaabb05d9a1caada7bb6cbdae168698dd6dca8baa04e27a5e",
+    "prime_certificate.json": "c730ff22cb20fe1ac9515a790ff4cc433e03e8d0a99ab73146f43ada073088fe",
+    "verify_all_degree_congruences.py": "bcd3f5043f270d873f872a96fed8ea473d42cdb9fc307c275f98969ad577b50a",
+    "verify_autocorrelation_spectral.py": "186ee1412f5a19b304f189a38fa074ef6fefddbfa7130fba4a55c4e3abff476c",
+    "verify_cm_eds.py": "70534b6120c83baaca04112d05518d9343049e710f642cb9c2908fc33178cdf0",
+    "verify_frobenius_extensions.py": "d59975923acf55a745a1fa11eac1f4e887f0d58bc03ce2f27e1a0d0f925a1d29",
+    "verify_higher_moments.py": "d29795d55225b296fb328890129e9a9881c5984c644d1cbca8b34d73d72a0d66",
+    "verify_individual_fourth.py": "5fc452d9f09e72bdf3071c6222f3525a4011d95c42b672b0c71c3b6e84510cf2",
+    "verify_mumford.py": "3e5d357aa28b7025f3ebbf1f2fb6660c54852a2ea9fc48f7f17fd0d825ee3362",
+    "verify_ordinate_laws.py": "e963455699c399cf63fe294e5a9f129f46c99c39d1f39d8cd506c4e2411ab665",
+    "verify_osculation.py": "ce67993b37318a1a4e2ff766b1a43a87b2f2b5a125c2f090da3e7bbc829d4235",
+    "verify_prime_certificate.py": "9f10d4113ce8609b8fad18375c5f90aeb7309e29bd8b50cecc99114766cbf50e",
+    "verify_rank_two_model.py": "b557b5e324b3edbf5e21242568b08a8ed30688d24071c4a5840c4e745eec83e8",
+    "verify_research_extensions.py": "bdba099da4fe3716a208e46ac87ae5d04fed408f7e4033bf023590900fdfe4c6",
+    "verify_revision_identities.py": "5fa57dd8ddfe9143b1722ec36c550de45db11a00c94422f140c8c74d061f538b",
+    "verify_small_fourier.py": "604e643c02715c322be17a9df5cad934878a7e5c6801afb4b74bf23978ab71d3",
+    "verify_twist_torsion.py": "401dc2bf7876c08d797d998144e0ea09b360a9f7426d7c25b506a2f02adabcea"
+  },
+  "elapsed_seconds": 37.709,
+  "all_passed": true,
+  "checks": [
+    {
+      "script": "verify_prime_certificate.py",
+      "command": [
+        "python",
+        "verify_prime_certificate.py"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 0.031,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_prime_certificate.log",
+      "log_sha256": "c652f8779a1b6bdff477d9ac5e19cbdd0c63d598306d68efb10cd96a5d84df29",
+      "passed": true
+    },
+    {
+      "script": "verify_cm_eds.py",
+      "command": [
+        "python",
+        "verify_cm_eds.py"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 2.213,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_cm_eds.log",
+      "log_sha256": "fbcbbe650ab3f54f523e56eaf88ae4622b1c1081f95be796949e1ed5dc3ce29d",
+      "passed": true,
+      "result": "results/cm_eds_results.json",
+      "result_sha256": "59cffec82ffc53f3e6fdf4049c88615d77134b9def8fbece69b02992a9f7a413",
+      "archive": "computational-checks/cm_eds_results.json",
+      "byte_identical_to_archive": true,
+      "json_differences_from_archive": [],
+      "status": "PASS"
+    },
+    {
+      "script": "verify_osculation.py",
+      "command": [
+        "python",
+        "verify_osculation.py",
+        "--output",
+        "../results/verify_osculation.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 3.282,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_osculation.log",
+      "log_sha256": "0016a3d2fed748b9436c38398632fd276b48f6ccb29b6ba2f6c758509ca965c7",
+      "passed": true,
+      "result": "results/verify_osculation.json",
+      "result_sha256": "0016a3d2fed748b9436c38398632fd276b48f6ccb29b6ba2f6c758509ca965c7",
+      "archive": "computational-checks/validation_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.python"
+      ],
+      "status": "PASS"
+    },
+    {
+      "script": "verify_mumford.py",
+      "command": [
+        "python",
+        "verify_mumford.py"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 1.382,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_mumford.log",
+      "log_sha256": "5995cc371978e4fb3cf02e2fc52951af1d910057633182aa6acfe4c1721a6609",
+      "passed": true,
+      "result": "results/mumford_results.json",
+      "result_sha256": "1dbf399482889a93041e0d624f4c938473e007e3ce129c2840b0646d2eddc155",
+      "archive": "computational-checks/mumford_results.json",
+      "byte_identical_to_archive": true,
+      "json_differences_from_archive": [],
+      "status": "PASS"
+    },
+    {
+      "script": "check_finite_algebra.py",
+      "command": [
+        "python",
+        "check_finite_algebra.py"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 0.843,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/check_finite_algebra.log",
+      "log_sha256": "8a0816c74828a7197da921757a4d98a970f1282cbaa90db44c628e11929fe966",
+      "passed": true
+    },
+    {
+      "script": "verify_small_fourier.py",
+      "command": [
+        "python",
+        "verify_small_fourier.py"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 0.206,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_small_fourier.log",
+      "log_sha256": "e2c0cde6cc27514639273a458c5397b0e57f0c861f7fc477a5c0ac4d1a7a0c30",
+      "passed": true,
+      "result": "results/small_fourier_results.json",
+      "result_sha256": "3c356557428166b59e117a732e0ade64d7c4bbf47520bf63c8afd64015c9ff77",
+      "archive": "computational-checks/small_fourier_results.json",
+      "byte_identical_to_archive": true,
+      "json_differences_from_archive": [],
+      "status": "PASS",
+      "model_count": 152
+    },
+    {
+      "script": "verify_revision_identities.py",
+      "command": [
+        "python",
+        "verify_revision_identities.py"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 0.748,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_revision_identities.log",
+      "log_sha256": "eae0a72595b72a7c130d7b5b71e2258bec9e4f292c93124759267f3f4754c75c",
+      "passed": true,
+      "result": "results/revision_identity_results.json",
+      "result_sha256": "b0de3bc767457b26bf3bf6ce62818f65b848f46cbd7712ad70c17f8cd6fd238e",
+      "archive": "computational-checks/revision_identity_results.json",
+      "byte_identical_to_archive": true,
+      "json_differences_from_archive": [],
+      "status": "PASS"
+    },
+    {
+      "script": "verify_rank_two_model.py",
+      "command": [
+        "python",
+        "verify_rank_two_model.py",
+        "--output",
+        "../results/verify_rank_two_model.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 4.263,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_rank_two_model.log",
+      "log_sha256": "b4d2514c2500eaf6e8858afc9e51acda60b01e8541f055fc40c09e809cca9442",
+      "passed": true,
+      "result": "results/verify_rank_two_model.json",
+      "result_sha256": "9bc2654c35af0157053c40b92fe63e83bf519055491c7a7e9dd844e073f9d43d",
+      "archive": "computational-checks/rank_two_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.python"
+      ]
+    },
+    {
+      "script": "verify_frobenius_extensions.py",
+      "command": [
+        "python",
+        "verify_frobenius_extensions.py",
+        "--output",
+        "../results/verify_frobenius_extensions.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 12.217,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_frobenius_extensions.log",
+      "log_sha256": "7dc4fd95171984155244e94f15618f8a2c45d446be369c9d69b8c38a60aca34a",
+      "passed": true,
+      "result": "results/verify_frobenius_extensions.json",
+      "result_sha256": "5ac8950dc0fa5168c97628d0bca2e6edb56ed32831714f2649e8a7a8dc927922",
+      "archive": "computational-checks/extension_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.python"
+      ],
+      "all_passed": true,
+      "extension_cases": 18
+    },
+    {
+      "script": "verify_autocorrelation_spectral.py",
+      "command": [
+        "python",
+        "verify_autocorrelation_spectral.py",
+        "--output",
+        "../results/verify_autocorrelation_spectral.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 0.485,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_autocorrelation_spectral.log",
+      "log_sha256": "af45dd2a46e791bd60fcde68f05202bd4590f2bcd2ae677a73fd51406dce5e36",
+      "passed": true,
+      "result": "results/verify_autocorrelation_spectral.json",
+      "result_sha256": "ca833d93f4b7e8d47f1c73ff729a02b0fc1a709cd62c719eeb946078a85e93f9",
+      "archive": "computational-checks/autocorrelation_spectral_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.software.python"
+      ],
+      "all_assertions_passed": true,
+      "models": 512
+    },
+    {
+      "script": "verify_research_extensions.py",
+      "command": [
+        "python",
+        "verify_research_extensions.py",
+        "--output",
+        "../results/verify_research_extensions.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 9.45,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_research_extensions.log",
+      "log_sha256": "bc9ee6be8a2883eda937a05c68bb3d4da2b6d6c25db2881e94f7932e9c48da1a",
+      "passed": true,
+      "result": "results/verify_research_extensions.json",
+      "result_sha256": "7f9002438d5db48c07c402540b471541320709049008ae6ec08f0d09bc4f8ef0",
+      "archive": "research/2026-11-review/extension_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.elapsed_seconds",
+        "$.python"
+      ]
+    },
+    {
+      "script": "verify_twist_torsion.py",
+      "command": [
+        "python",
+        "verify_twist_torsion.py",
+        "--output",
+        "../results/verify_twist_torsion.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 28.86,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_twist_torsion.log",
+      "log_sha256": "9fcc8c8f81aadf151cf02a4da1af2dc29b893b9235fa195b27db615b697d9c09",
+      "passed": true,
+      "result": "results/verify_twist_torsion.json",
+      "result_sha256": "148b1ab88e821f5326c8ad5f0cdae83a79791df639dd59305ff64a1da8067fa4",
+      "archive": "research/2026-11-28-twist-torsion/twist_torsion_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.elapsed_seconds",
+        "$.python"
+      ],
+      "all_passed": true,
+      "totals": {
+        "quartic_cubic_trace_checks": 408476,
+        "torsion_trace_transformations": 388640,
+        "gram_pair_checks": 53636,
+        "non_torsion_correlations": 408476,
+        "compression_models": 11048,
+        "additional_zero_models": 3157,
+        "numerical_spectrum_checks": 1051,
+        "models": 11048,
+        "d_2": 5516,
+        "zero_function_models": 3,
+        "d_4": 1736,
+        "d_1": 3796,
+        "twist_comparisons": 11048,
+        "order_four_zero_checks": 3480
+      }
+    },
+    {
+      "script": "verify_individual_fourth.py",
+      "command": [
+        "python",
+        "verify_individual_fourth.py",
+        "--output",
+        "../results/verify_individual_fourth.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 2.829,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_individual_fourth.log",
+      "log_sha256": "d3dab59adfffa49ac7ed861ec53b176a159643d0d5d0c5004c22c8209d2bfaab",
+      "passed": true,
+      "result": "results/verify_individual_fourth.json",
+      "result_sha256": "334d460dbf88541fe719bc757feeee287f0c8af6205e39c23a1bbc67028db030",
+      "archive": "research/2026-11-29-individual-higher-moments/individual_fourth_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.elapsed_seconds",
+        "$.python"
+      ],
+      "all_passed": true,
+      "counts": {
+        "weighted_torsion_parameter_checks": 73546,
+        "weighted_gram_pairs": 7826,
+        "models": 1670,
+        "d_2": 827,
+        "zero_function_models": 3,
+        "d_4": 245,
+        "d_1": 598,
+        "spectral_normalizations": 12
+      }
+    },
+    {
+      "script": "verify_higher_moments.py",
+      "command": [
+        "python",
+        "verify_higher_moments.py",
+        "--output",
+        "../results/verify_higher_moments.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 16.232,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_higher_moments.log",
+      "log_sha256": "e828841bb1445c057bdef1c133d3fa8e67a832998872b5bb3501a16e1edd33a6",
+      "passed": true,
+      "result": "results/verify_higher_moments.json",
+      "result_sha256": "5bd24793ef70ab2eeb368be771acd498e2ffabd08926d16564b01e0f346e4106",
+      "archive": "research/2026-11-29-individual-higher-moments/higher_moments_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.elapsed_seconds",
+        "$.python"
+      ],
+      "all_passed": true,
+      "totals": {
+        "integer_convolutions": 7806,
+        "largest_intermediate_bound": 9929170944000,
+        "matrix_checks": 656,
+        "models": 2602,
+        "d_1": 860,
+        "largest_raw_moment_bits": 78,
+        "twist_pairs": 1301,
+        "d_2": 1284,
+        "zero_variance_models": 3,
+        "d_4": 458,
+        "odd_symmetry_models": 1158
+      }
+    },
+    {
+      "script": "verify_ordinate_laws.py",
+      "command": [
+        "python",
+        "verify_ordinate_laws.py",
+        "--output",
+        "../results/verify_ordinate_laws.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 0.85,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_ordinate_laws.log",
+      "log_sha256": "d98f65e3bfcf70bb4dbd23ad168843f6f58f49b191abef746fbbbeb33f5ddee2",
+      "passed": true,
+      "result": "results/verify_ordinate_laws.json",
+      "result_sha256": "0a9e3da2f8e43abdf263a525eb0c65d9fa1cf36ae2b6dd3c9f6d14bcce570410",
+      "archive": "research/2026-12-01-ordinate-laws/finite_checks.json",
+      "byte_identical_to_archive": true,
+      "json_differences_from_archive": [],
+      "all_passed": true,
+      "quadratic_models": 383,
+      "cubic_newton_models": 42,
+      "cubic_newton_characters": 336,
+      "joint_models": 54
+    },
+    {
+      "script": "verify_all_degree_congruences.py",
+      "command": [
+        "python",
+        "verify_all_degree_congruences.py",
+        "--output",
+        "../results/verify_all_degree_congruences.json"
+      ],
+      "working_directory": "source",
+      "exit_code": 0,
+      "elapsed_seconds": 5.887,
+      "optimized_python_rejected": true,
+      "optimized_exit_code": 1,
+      "log": "logs/verify_all_degree_congruences.log",
+      "log_sha256": "b93a2efa09268c1391d0b3d4855b4cb3307f9af5e4e1e0158b0b99b683a31412",
+      "passed": true,
+      "result": "results/verify_all_degree_congruences.json",
+      "result_sha256": "e8ecf3f12a953fedb50bf5d77c1cec3a56c43d088c88037b0e848556a5821ee8",
+      "archive": "research/2026-11-29-individual-higher-moments/all_degree_congruences_results.json",
+      "byte_identical_to_archive": false,
+      "json_differences_from_archive": [
+        "$.elapsed_seconds"
+      ],
+      "all_passed": true,
+      "counts": {
+        "characteristic_polynomials": 2678,
+        "diagonal_mod2_checks": 293500,
+        "largest_integer_bits": 125,
+        "generic_sign_matrices": 2326,
+        "diagonal_mod4_checks": 41000,
+        "diagonal_mod8_checks": 18600,
+        "elliptic_raw_moment_checks": 7040,
+        "elliptic_models": 352,
+        "d_2": 179,
+        "epsilon_1": 200,
+        "zero_function_models": 3,
+        "d_4": 45,
+        "d_1": 128,
+        "epsilon_-1": 152
+      }
+    }
+  ],
+  "archive_comparison_note": "All changed JSON paths are reported; Python/version, source hash, elapsed time, path metadata and floating-point changes are not silently discarded."
+}

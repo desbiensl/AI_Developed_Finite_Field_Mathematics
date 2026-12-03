@@ -1,9 +1,9 @@
----
-title: "Polynomial and rational osculation on elliptic curves"
-subtitle: "Residual divisors, coordinate traces, and genus-one reduction"
-author: ""
-date: "Public mathematical research artifact | 31 October 2026"
----
+# Polynomial and rational osculation on elliptic curves
+
+*Residual divisors, coordinate traces, and genus-one reduction*
+
+**Edition:** 31 October 2026\
+**Status:** Public mathematical research artifact
 
 **Human initiator and curator:** Louis Desbiens\
 **AI mathematical research contributor:** OpenAI's ChatGPT\
@@ -23,7 +23,7 @@ Higher-order contact curves extend the geometry of the chord-and-tangent law, bu
 
 The chord-and-tangent law turns an intersection divisor into a group sum. Replacing a line by a higher-degree graph is natural, but the number of remaining intersections changes. The central issue is therefore not whether higher contact exists: it is which invariant of its residual divisor represents the desired multiple.
 
-We develop a self-contained comparison between polynomial contact, divisor reduction, and a rational contact construction with one residual point. The group law, the identification $`E\simeq\operatorname{Pic}^0(E)`$, Riemann--Roch, and genus-one Cantor reduction are classical [1--3]. Our purpose is to derive the concrete formulas with their hypotheses and explain exactly why a coordinate-trace shortcut fails. No new group law or general inversion algorithm is asserted.
+We develop a self-contained comparison between polynomial contact, divisor reduction, and a rational contact construction with one residual point. The group law, the identification $`E\simeq\mathop{\mathrm{Pic}}\nolimits^0(E)`$, Riemann--Roch, and genus-one Cantor reduction are classical [1--3]. Our purpose is to derive the concrete formulas with their hypotheses and explain exactly why a coordinate-trace shortcut fails. No new group law or general inversion algorithm is asserted.
 
 The exploratory investigation used numerical evaluations to test and refine the initial intuition and to check low-order identities. The conclusions below rest on the displayed arguments, not on those evaluations. All nonstandard constructions and conventions needed to read the paper are defined here.
 
@@ -74,7 +74,7 @@ H_d(z)=\frac{f_{d-1}(z)^2-C(a+z)}{z^d},\qquad \deg H_d=d-2, \qquad (3.1)
 and an effective affine divisor $`D`$, defined over $`k`$, such that
 
 ```math
-\operatorname{div}(y-f_{d-1}(x-a))=d(P)+D-(2d-2)(O). \qquad (3.2)
+\mathop{\mathrm{div}}\nolimits(y-f_{d-1}(x-a))=d(P)+D-(2d-2)(O). \qquad (3.2)
 ```
 
 The residual points, counted with multiplicity over an algebraic closure, have coordinates $`(a+z,f_{d-1}(z))`$ for the roots $`z`$ of $`H_d`$. Their group sum satisfies
@@ -86,7 +86,7 @@ The residual points, counted with multiplicity over an algebraic closure, have c
 For $`d\geq4`$, their coordinate trace is
 
 ```math
-\operatorname{Tr}_x(D)=\sum_{R\in D}x(R)=(d-2)a-2\frac{c_{d-2}}{c_{d-1}}. \qquad (3.4)
+\mathop{\mathrm{Tr}}\nolimits_x(D)=\sum_{R\in D}x(R)=(d-2)a-2\frac{c_{d-2}}{c_{d-1}}. \qquad (3.4)
 ```
 
 **Proof.** Formal contact implies that $`f_{d-1}-S`$ is divisible by $`z^d`$, while $`f_{d-1}+S`$ has constant term $`2b\neq0`$. Hence their product is divisible by $`z^d`$. The numerator in (3.1) has degree $`2d-2`$ and leading coefficient $`c_{d-1}^2`$, proving its stated degree.
@@ -95,18 +95,18 @@ The functions $`x`$ and $`y`$ have pole orders two and three at $`O`$. Since $`d
 
 At a residual point with nonzero ordinate, the other factor $`y+f_{d-1}`$ is a unit, so the polynomial multiplicity agrees with the intersection multiplicity. If the residual ordinate is zero, nonsingularity gives $`C'(x)\neq0`$. The derivative of $`f_{d-1}^2-C`$ is then nonzero, so this root in $`x`$ is simple; the zero of $`y-f_{d-1}`$ in the local parameter $`y`$ is also simple. This accounts for every multiplicity, without assuming rational or distinct residual points.
 
-A principal degree-zero divisor has zero group sum under $`E\simeq\operatorname{Pic}^0(E)`$ [1]. Applying this criterion to (3.2) proves (3.3). For $`d\geq4`$, the two highest coefficients in the numerator of (3.1) are $`c_{d-1}^2`$ and $`2c_{d-1}c_{d-2}`$; the cubic $`C`$ does not affect them. Vieta's formula gives the sum of the $`z`$-roots as $`-2c_{d-2}/c_{d-1}`$. Adding $`a`$ for each of the $`d-2`$ roots proves (3.4). $`\square`$
+A principal degree-zero divisor has zero group sum under $`E\simeq\mathop{\mathrm{Pic}}\nolimits^0(E)`$ [1]. Applying this criterion to (3.2) proves (3.3). For $`d\geq4`$, the two highest coefficients in the numerator of (3.1) are $`c_{d-1}^2`$ and $`2c_{d-1}c_{d-2}`$; the cubic $`C`$ does not affect them. Vieta's formula gives the sum of the $`z`$-roots as $`-2c_{d-2}/c_{d-1}`$. Adding $`a`$ for each of the $`d-2`$ roots proves (3.4). $`\square`$
 
 The distinction between (3.3) and (3.4) is essential. The first is an equality in an elliptic-curve group; the second is an equality in the coordinate field. In general,
 
 ```math
-\operatorname{Tr}_x(D)\neq x(\Sigma_E(D)).
+\mathop{\mathrm{Tr}}\nolimits_x(D)\neq x(\Sigma_E(D)).
 ```
 
 Where ordinary derivatives are valid, writing $`D_j=S^{(j)}(0)`$ converts (3.4) to the derivative identity
 
 ```math
-\operatorname{Tr}_x(D)=(d-2)a-2(d-1)\frac{D_{d-2}}{D_{d-1}},\qquad d\geq4. \qquad (3.5)
+\mathop{\mathrm{Tr}}\nolimits_x(D)=(d-2)a-2(d-1)\frac{D_{d-2}}{D_{d-1}},\qquad d\geq4. \qquad (3.5)
 ```
 
 If $`c_{d-1}=0`$, neither the displayed residual degree nor divisions by that coefficient may be retained. The actual polynomial degree and pole divisor must be recomputed. Some low-order degree drops are exactly torsion phenomena, as described next.
@@ -215,7 +215,7 @@ The pair $`(U,V)`$ represents the degree-zero class of that divisor minus $`(\de
 **Proposition 5.1 (reduction step).** For such a semireduced pair of degree greater than one, define
 
 ```math
-U_{\mathrm{new}}=\operatorname{monic}\left(\frac{V^2-C}{U}\right),\qquad
+U_{\mathrm{new}}=\mathop{\mathrm{monic}}\nolimits\left(\frac{V^2-C}{U}\right),\qquad
 V_{\mathrm{new}}=-V\bmod U_{\mathrm{new}}. \qquad (5.1)
 ```
 
@@ -252,7 +252,7 @@ L((m+1)(O)-m(P))
 has dimension one. Every nonzero element $`h`$ has divisor
 
 ```math
-\operatorname{div}(h)=m(P)+(R)-(m+1)(O),\qquad R=-[m]P. \qquad (6.1)
+\mathop{\mathrm{div}}\nolimits(h)=m(P)+(R)-(m+1)(O),\qquad R=-[m]P. \qquad (6.1)
 ```
 
 If $`R=O`$, one copy of $`O`$ cancels and the actual pole order is $`m`$.
@@ -293,7 +293,7 @@ If $`[m]P=O`$, the norm has the corresponding lower degree and is proportional t
 **Proof.** Let $`\pi_x:E\to\mathbf P^1`$ be the degree-two map defined by $`x`$. The field norm is $`h\bar h=A_m^2-CB_m^2`$, and the divisor of a norm is the pushforward of the divisor of the function. Over an algebraic closure, pushing (6.1) forward gives
 
 ```math
-\operatorname{div}_{\mathbf P^1}(N_m)
+\mathop{\mathrm{div}}\nolimits_{\mathbf P^1}(N_m)
 =m(a)+(x(R))-(m+1)(\infty).
 ```
 

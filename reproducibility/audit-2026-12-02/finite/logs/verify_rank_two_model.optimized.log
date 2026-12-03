@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_rank_two_model.py", line 160, in <module>
+    main()
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_rank_two_model.py", line 145, in main
+    raise RuntimeError('Run without -O: this verification program requires assertions.')
+RuntimeError: Run without -O: this verification program requires assertions.

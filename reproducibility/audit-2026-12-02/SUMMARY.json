@@ -1,0 +1,81 @@
+{
+  "edition_date": "2026-12-02",
+  "base_commit": "d5646a4bb3599291106c2847745d5e42af37a806",
+  "public_main_rechecked_before_packaging": true,
+  "review_status": "PASS for the explicitly listed gates",
+  "independent_specialist_review": "pending",
+  "markdown": {
+    "files": 23,
+    "expressions": 4258,
+    "source_guards": "PASS",
+    "live_github_extraction": "PASS; full sweep plus documented incremental recheck",
+    "pinned_mathjax_native_mathml": "PASS",
+    "retrieved_github_converter_in_chromium": "PASS",
+    "regression_tests": 10,
+    "clean_python_environment": "PASS"
+  },
+  "pdf": {
+    "documents": 11,
+    "pages_visually_inspected": 155,
+    "final_hashes_match_review": true
+  },
+  "word": {
+    "documents": 11,
+    "pages_visually_inspected": 170,
+    "native_omml_equations": 4192,
+    "final_hashes_match_review": true,
+    "normalizer_pending_repairs": 0
+  },
+  "finite_checks": {
+    "default_scope_programs": 16,
+    "passed": 16,
+    "optimization_guards_passed": 16,
+    "historical_mathematical_outputs_match": true,
+    "allowed_metadata_differences": [
+      "Python version",
+      "elapsed time"
+    ],
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0"
+  },
+  "lean": {
+    "declarations": 24,
+    "passed": 24,
+    "version": "4.19.0",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "axiom_whitelist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "existing_empty_output_directory_supported": true
+  },
+  "structural": {
+    "markdown_local_links": 237,
+    "complete_edition_sets": 11,
+    "checksum_inventory": "SHA256SUMS.txt"
+  },
+  "publication": {
+    "remote_repository_modified": false,
+    "hosted_github_actions_executed": false,
+    "workflow_constituent_commands_tested_locally": true
+  },
+  "evidence": {
+    "finite": "finite/REPORT.json",
+    "formal": "formal/REPORT.json",
+    "pdf": "PDF_VISUAL_AUDIT.json",
+    "word": "WORD_VISUAL_AUDIT.json",
+    "word_native_math": "WORD_NATIVE_MATH_CHECK.json",
+    "structure": "STRUCTURE.json",
+    "presentation": "../MARKDOWN_PRESENTATION_AUDIT.json",
+    "native_browser": "../GITHUB_NATIVE_MATHML_AUDIT.json",
+    "regressions": "presentation_regressions.log"
+  },
+  "limits": [
+    "Scoped AI mathematical and visual review; not independent specialist certification.",
+    "Finite computations do not prove all geometric or asymptotic statements.",
+    "The Lean proof chain covers only its explicit declarations and assumptions.",
+    "Native conversion was tested for every expression; representative browser layouts and every PDF/Word page were visually inspected."
+  ]
+}

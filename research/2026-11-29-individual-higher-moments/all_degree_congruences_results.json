@@ -1,0 +1,293 @@
+{
+  "all_passed": true,
+  "scope": "Finite exact checks of Supplement 10, Proposition 7; not an all-degree proof.",
+  "method": "Python arbitrary-precision integer matrix powers; exact SymPy characteristic polynomials.",
+  "r_min": 1,
+  "r_max": 20,
+  "moment_degrees": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40
+  ],
+  "seed": 20261202,
+  "python": "3.12.16",
+  "sympy": "1.14.0",
+  "source_sha256": "bcd3f5043f270d873f872a96fed8ea473d42cdb9fc307c275f98969ad577b50a",
+  "arithmetic_sha256": "401dc2bf7876c08d797d998144e0ea09b360a9f7426d7c25b506a2f02adabcea",
+  "data_sha256": "994a869ab7fcdac28e2f3cc8f029b0c841adbb78fa64be83c98518f4b01d13ad",
+  "counts": {
+    "characteristic_polynomials": 2678,
+    "diagonal_mod2_checks": 293500,
+    "largest_integer_bits": 125,
+    "generic_sign_matrices": 2326,
+    "diagonal_mod4_checks": 41000,
+    "diagonal_mod8_checks": 18600,
+    "elliptic_raw_moment_checks": 7040,
+    "elliptic_models": 352,
+    "d_2": 179,
+    "epsilon_1": 200,
+    "zero_function_models": 3,
+    "d_4": 45,
+    "d_1": 128,
+    "epsilon_-1": 152
+  },
+  "sign_matrix_scopes": [
+    {
+      "size": 1,
+      "epsilon": 1,
+      "models": 1,
+      "exhaustive": true
+    },
+    {
+      "size": 1,
+      "epsilon": -1,
+      "models": 1,
+      "exhaustive": true
+    },
+    {
+      "size": 2,
+      "epsilon": 1,
+      "models": 2,
+      "exhaustive": true
+    },
+    {
+      "size": 2,
+      "epsilon": -1,
+      "models": 2,
+      "exhaustive": true
+    },
+    {
+      "size": 3,
+      "epsilon": 1,
+      "models": 8,
+      "exhaustive": true
+    },
+    {
+      "size": 3,
+      "epsilon": -1,
+      "models": 8,
+      "exhaustive": true
+    },
+    {
+      "size": 4,
+      "epsilon": 1,
+      "models": 64,
+      "exhaustive": true
+    },
+    {
+      "size": 4,
+      "epsilon": -1,
+      "models": 64,
+      "exhaustive": true
+    },
+    {
+      "size": 5,
+      "epsilon": 1,
+      "models": 1024,
+      "exhaustive": true
+    },
+    {
+      "size": 5,
+      "epsilon": -1,
+      "models": 1024,
+      "exhaustive": true
+    },
+    {
+      "size": 6,
+      "epsilon": 1,
+      "models": 32,
+      "exhaustive": false
+    },
+    {
+      "size": 6,
+      "epsilon": -1,
+      "models": 32,
+      "exhaustive": false
+    },
+    {
+      "size": 8,
+      "epsilon": 1,
+      "models": 32,
+      "exhaustive": false
+    },
+    {
+      "size": 8,
+      "epsilon": -1,
+      "models": 32,
+      "exhaustive": false
+    }
+  ],
+  "fields": [
+    {
+      "p": 5,
+      "q": 5,
+      "modulus": [
+        0,
+        1
+      ],
+      "models": 20,
+      "exhaustive": true,
+      "parameters": "all nonsingular short Weierstrass models"
+    },
+    {
+      "p": 7,
+      "q": 7,
+      "modulus": [
+        0,
+        1
+      ],
+      "models": 42,
+      "exhaustive": true,
+      "parameters": "all nonsingular short Weierstrass models"
+    },
+    {
+      "p": 11,
+      "q": 11,
+      "modulus": [
+        0,
+        1
+      ],
+      "models": 110,
+      "exhaustive": true,
+      "parameters": "all nonsingular short Weierstrass models"
+    },
+    {
+      "p": 13,
+      "q": 13,
+      "modulus": [
+        0,
+        1
+      ],
+      "models": 156,
+      "exhaustive": true,
+      "parameters": "all nonsingular short Weierstrass models"
+    },
+    {
+      "p": 5,
+      "q": 25,
+      "modulus": [
+        2,
+        0,
+        1
+      ],
+      "models": 24,
+      "exhaustive": false,
+      "parameters": [
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          21
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          23
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          23
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          15,
+          2
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          18
+        ],
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          15
+        ],
+        [
+          23,
+          18
+        ]
+      ]
+    }
+  ],
+  "elapsed_seconds": 7.107
+}

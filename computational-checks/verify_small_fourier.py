@@ -3,6 +3,10 @@ Requires NumPy. Enumerates prime-order models for p in {7,11,19,23}, then
 selected models at larger primes. Fourier arithmetic is floating point;
 autocorrelations and curve enumeration use exact integers.
 """
+
+if not __debug__:
+    raise RuntimeError("Run without -O or -OO: this verification program requires assertions.")
+
 from pathlib import Path
 from math import isqrt, sqrt
 import json

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_all_degree_congruences.py", line 171, in <module>
+    main()
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_all_degree_congruences.py", line 121, in main
+    raise RuntimeError('Run with assertions enabled; do not use Python -O.')
+RuntimeError: Run with assertions enabled; do not use Python -O.

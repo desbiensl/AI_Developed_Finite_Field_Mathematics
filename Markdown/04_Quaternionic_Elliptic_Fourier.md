@@ -38,7 +38,7 @@ E:\ y^2=g(x),\qquad g(x)=x^3+a x+b,
 Throughout Sections 1--9 and 11, assume
 
 ```math
-\operatorname{char}k\gt 3,\qquad q\equiv3\pmod4,\qquad N=\#E(k)\text{ odd}.
+\mathop{\mathrm{char}}\nolimits\,k\gt 3,\qquad q\equiv3\pmod4,\qquad N=\#E(k)\text{ odd}.
 \qquad \text{(1.1)}
 ```
 
@@ -127,7 +127,7 @@ Write $`\pi:C\to E`$ for the degree-two map and $`\iota(x,z)=(x,-z)`$ for its de
 Over $`\bar k`$, the roots $`r_1,r_2,r_3`$ of $`g`$ give the nonzero two-torsion points $`T_r=(r,0)`$. The divisor
 
 ```math
-\operatorname{div}(y)=\sum_{r:g(r)=0}(T_r)-3(O)
+\mathop{\mathrm{div}}\nolimits(y)=\sum_{r:g(r)=0}(T_r)-3(O)
 \qquad \text{(2.2)}
 ```
 
@@ -183,7 +183,7 @@ This is an ordinary finite-group statement; no experimental input is used.
 Because $`N`$ is odd, Frobenius fixes no nonzero point of $`E[2]`$. Its permutation of the three nonzero points is therefore a three-cycle. The induced automorphism of $`Q_8`$ is also of order three: under
 
 ```math
-\operatorname{Aut}(Q_8)\simeq S_4\longrightarrow S_3,
+\mathop{\mathrm{Aut}}\nolimits(Q_8)\simeq S_4\longrightarrow S_3,
 ```
 
 the preimages of three-cycles are three-cycles. In particular, this is not a claim that Frobenius acts trivially on the quaternion group.
@@ -208,7 +208,7 @@ The proof uses the Weil theorem for smooth projective curves, together with an e
 Let
 
 ```math
-\mathsf L=\operatorname{Frob}_q-[1]:E\to E
+\mathsf L=\mathop{\mathrm{Frob}}\nolimits_q-[1]:E\to E
 ```
 
 be the Lang isogeny. It is finite etale of degree $`N`$, with constant deck group $`\Gamma=E(k)`$. Form the fiber product
@@ -245,15 +245,15 @@ The right side has its canonical $`E[2]`$-linearization, which lifts to $`Q_8`$ 
 
 ## 3.2 Each character contributes a four-dimensional anti-invariant space
 
-Work with $`\overline{\mathbf Q}_\ell`$-coefficients, for $`\ell\ne\operatorname{char}k`$, and fix an embedding of the relevant coefficient field into $`\mathbf C`$. In the $`(-1)`$-eigenspace of $`\iota`$ on $`H^1(\widetilde C)`$, the $`\psi`$-isotypic component has dimension four.
+Work with $`\overline{\mathbf Q}_\ell`$-coefficients, for $`\ell\ne\mathop{\mathrm{char}}\nolimits\,k`$, and fix an embedding of the relevant coefficient field into $`\mathbf C`$. In the $`(-1)`$-eigenspace of $`\iota`$ on $`H^1(\widetilde C)`$, the $`\psi`$-isotypic component has dimension four.
 
 One elementary dimension check is as follows. An etale $`\Gamma`$-cover of a genus-three curve has
 
 ```math
-H^1(\widetilde C)\simeq4\operatorname{Reg}_\Gamma\oplus2\mathbf1
+H^1(\widetilde C)\simeq4\mathop{\mathrm{Reg}}\nolimits_\Gamma\oplus2\mathbf1
 ```
 
-as a $`\Gamma`$-representation. This follows from the fixed-point trace formula: a nonidentity deck translation has no fixed points and therefore trace two on $`H^1`$. The $`\iota`$-invariant part is $`H^1(E)`$, on which all translations act trivially, accounting for $`2\mathbf1`$. Thus the anti-invariant part is $`4\operatorname{Reg}_\Gamma`$.
+as a $`\Gamma`$-representation. This follows from the fixed-point trace formula: a nonidentity deck translation has no fixed points and therefore trace two on $`H^1`$. The $`\iota`$-invariant part is $`H^1(E)`$, on which all translations act trivially, accounting for $`2\mathbf1`$. Thus the anti-invariant part is $`4\mathop{\mathrm{Reg}}\nolimits_\Gamma`$.
 
 Write its $`\psi`$-component as $`V_\psi`$. Equivalently,
 
@@ -272,7 +272,7 @@ At a rational unbranched point, the difference between the two quadratic-cover e
 With the Lang eigenspace convention chosen so the trace function is $`\psi`$, the trace formula is
 
 ```math
-S_E(\psi)=-\operatorname{Tr}(F_q\mid V_\psi).
+S_E(\psi)=-\mathop{\mathrm{Tr}}\nolimits(F_q\mid V_\psi).
 \qquad \text{(3.7)}
 ```
 
@@ -295,15 +295,15 @@ A=\frac{1+I+J+K}{2},\qquad I^2=J^2=K^2=IJK=-1.
 \qquad \text{(3.9)}
 ```
 
-For example, take $`I=\operatorname{diag}(i,-i)`$ and $`K=IJ`$, with
+For example, take $`I=\mathop{\mathrm{diag}}\nolimits(i,-i)`$ and $`K=IJ`$, with
 
 ```math
 J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right).
 ```
 
-Direct multiplication gives $`\det A=1`$, $`A^3=-I_2`$, and the eight numbers $`\operatorname{tr}(A\rho(u))`$, $`u\in Q_8`$, consist of four $`+1`$ and four $`-1`$. The inverse three-cycle and an inner quaternionic conjugation have the same absolute trace property.
+Direct multiplication gives $`\det A=1`$, $`A^3=-I_2`$, and the eight numbers $`\mathop{\mathrm{tr}}\nolimits(A\rho(u))`$, $`u\in Q_8`$, consist of four $`+1`$ and four $`-1`$. The inverse three-cycle and an inner quaternionic conjugation have the same absolute trace property.
 
-It has $`|\operatorname{tr}A|=1`$. Schur's lemma gives
+It has $`|\mathop{\mathrm{tr}}\nolimits\,A|=1`$. Schur's lemma gives
 
 ```math
 F_q\mid V_\psi=A\otimes B_\psi
@@ -313,7 +313,7 @@ F_q\mid V_\psi=A\otimes B_\psi
 for a two-dimensional operator $`B_\psi`$. All eigenvalues on $`V_\psi`$ have absolute value $`\sqrt q`$, by the Weil theorem applied to the smooth projective cover. Since the eigenvalues of $`A`$ are roots of unity, the two eigenvalues of $`B_\psi`$ also have absolute value $`\sqrt q`$. Therefore
 
 ```math
-|S_E(\psi)|=|\operatorname{tr}A|\,|\operatorname{tr}B_\psi|
+|S_E(\psi)|=|\mathop{\mathrm{tr}}\nolimits\,A|\,|\mathop{\mathrm{tr}}\nolimits\,B_\psi|
 \le2\sqrt q.
 ```
 
@@ -341,10 +341,10 @@ It has property P: after tensoring by any lisse rank-one sheaf on $`E`$, global 
 
 We use the semisimple elliptic-convolution category described in \[CDRS, Proposition 1.2.2\]. Convolution is derived pushforward along addition; the unit is $`\delta_O`$, duality is $`[-1]^*D`$, and the fiber functor is global degree-zero cohomology. Its dimension is Euler characteristic. These are established inputs, not new claims of this manuscript.
 
-For precision, two further consequences of that framework are used. If $`\operatorname{rk}`$ denotes generic local-system rank and $`\chi`$ denotes Tannakian dimension, then
+For precision, two further consequences of that framework are used. If $`\mathop{\mathrm{rk}}\nolimits`$ denotes generic local-system rank and $`\chi`$ denotes Tannakian dimension, then
 
 ```math
-\operatorname{rk}(K*L)=\operatorname{rk}(K)\chi(L)+\chi(K)\operatorname{rk}(L).
+\mathop{\mathrm{rk}}\nolimits(K*L)=\mathop{\mathrm{rk}}\nolimits(K)\chi(L)+\chi(K)\mathop{\mathrm{rk}}\nolimits(L).
 ```
 
 This is \[CDRS, Lemma 1.2.4\]. It can be seen on a generic addition fiber: the singular sets of the two factors are disjoint, the elliptic curve has Euler characteristic zero, and each factor's local Euler defects are multiplied by the other's generic rank. Summing the defects gives the formula.
@@ -369,7 +369,7 @@ G^\circ\simeq SL_2,\qquad V\vert_{G^\circ}\simeq W\oplus W.
 The lifted translations prove $`t_T^*\mathcal A\simeq\mathcal A`$ for every $`T\in E[2]`$. Conversely, any translation stabilizing $`\mathcal A`$ must preserve its singular set $`E[2]`$, hence belongs to $`E[2]`$. Thus
 
 ```math
-\operatorname{Stab}(\mathcal A)=E[2].
+\mathop{\mathrm{Stab}}\nolimits(\mathcal A)=E[2].
 \qquad \text{(5.2)}
 ```
 
@@ -384,29 +384,29 @@ The finite characters are trivial on $`G^\circ`$, so $`G^\circ`$ centralizes thi
 
 ## 5.2 Exact commutant dimension
 
-The representation $`\operatorname{End}_{G^\circ}(V)`$ factors through the finite component group. By \[CDRS, Lemma 1.2.5\], every object with finite convolution group is a sum of torsion skyscrapers. Therefore its simple constituents are one-dimensional characters attached to $`\delta_T`$.
+The representation $`\mathop{\mathrm{End}}\nolimits_{G^\circ}(V)`$ factors through the finite component group. By \[CDRS, Lemma 1.2.5\], every object with finite convolution group is a sum of torsion skyscrapers. Therefore its simple constituents are one-dimensional characters attached to $`\delta_T`$.
 
-The multiplicity of the character attached to $`T`$ in $`\operatorname{End}(V)`$ is
+The multiplicity of the character attached to $`T`$ in $`\mathop{\mathrm{End}}\nolimits(V)`$ is
 
 ```math
-\dim\operatorname{Hom}_G(V\otimes\varepsilon_T,V).
+\dim\mathop{\mathrm{Hom}}\nolimits_G(V\otimes\varepsilon_T,V).
 ```
 
 Since $`V`$ is irreducible, this is one when $`t_T^*\mathcal A\simeq\mathcal A`$, and zero otherwise. Thus
 
 ```math
-\dim\operatorname{End}_{G^\circ}(V)=4.
+\dim\mathop{\mathrm{End}}\nolimits_{G^\circ}(V)=4.
 \qquad \text{(5.4)}
 ```
 
 But
 
 ```math
-\operatorname{End}_{G^\circ}(V)
-=\operatorname{End}(\rho)\otimes\operatorname{End}_{G^\circ}(W).
+\mathop{\mathrm{End}}\nolimits_{G^\circ}(V)
+=\mathop{\mathrm{End}}\nolimits(\rho)\otimes\mathop{\mathrm{End}}\nolimits_{G^\circ}(W).
 ```
 
-Hence $`\operatorname{End}_{G^\circ}(W)`$ consists of scalars. Semisimplicity then makes $`W`$ absolutely irreducible.
+Hence $`\mathop{\mathrm{End}}\nolimits_{G^\circ}(W)`$ consists of scalars. Semisimplicity then makes $`W`$ absolutely irreducible.
 
 ## 5.3 Self-duality excludes the torus
 
@@ -475,16 +475,16 @@ is a nondegenerate symmetric $`Q_8`$-invariant form on $`V_\psi`$. Because $`q\e
 
 ```math
 \boxed{b_\psi(Fv,Fw)=-q\,b_\psi(v,w).}
- \tag{N.1}
+ \qquad\text{(N.1)}
 ```
 
-As $`V_\psi\simeq\rho\otimes W_\psi`$, the form is the tensor product of alternating forms on the two quaternionic and multiplicity factors. Choosing the three-cycle intertwiner $`A\in SL_2`$ with $`\operatorname{tr}A=1`$ and $`F=A\otimes B_\psi`$, the multiplier on the second alternating form is $`\det B_\psi`$. Thus the proposed cohomological construction determines, not merely bounds,
+As $`V_\psi\simeq\rho\otimes W_\psi`$, the form is the tensor product of alternating forms on the two quaternionic and multiplicity factors. Choosing the three-cycle intertwiner $`A\in SL_2`$ with $`\mathop{\mathrm{tr}}\nolimits\,A=1`$ and $`F=A\otimes B_\psi`$, the multiplier on the second alternating form is $`\det B_\psi`$. Thus the proposed cohomological construction determines, not merely bounds,
 
 ```math
 \boxed{\det B_\psi=-q,\qquad
 U_\psi=\frac{iB_\psi}{\sqrt q}\in SL_2,\qquad
- \operatorname{tr}U_\psi=\frac{-iS_E(\psi)}{\sqrt q}.}
- \tag{N.2}
+ \mathop{\mathrm{tr}}\nolimits\,U_\psi=\frac{-iS_E(\psi)}{\sqrt q}.}
+ \qquad\text{(N.2)}
 ```
 
 Here $`i`$ in the coefficient field and $`\zeta`$ in the geometric base field are separate choices. The proof does not require the proposed full convolution-group identification in Section 6.2. An independent expert must still review all Weil-action conventions, including their effect on the trivial character space.
@@ -527,7 +527,7 @@ with $`A`$ inducing the three-cycle on $`Q_8`$. The normalization (6.2) ensures 
 The finite extension generated by $`Q_8`$ and $`A`$ is the binary tetrahedral group. Crucially,
 
 ```math
-\operatorname{tr}(A\rho(u))\in\{1,-1\}
+\mathop{\mathrm{tr}}\nolimits(A\rho(u))\in\{1,-1\}
 \qquad(u\in Q_8).
 \qquad \text{(6.6)}
 ```
@@ -541,14 +541,14 @@ Put $`s=S_E(\psi)`$. The determinant and trace calculation in (N.2) predicts the
 ```math
 \boxed{\det(Z-F\mid V_\psi)
  =Z^4+sZ^3+(s^2+q)Z^2-qsZ+q^2.}
-\tag{N.3}
+\qquad\text{(N.3)}
 ```
 
-For the extension character obtained by composing $`\psi`$ with the elliptic-curve norm $`E(\mathbf F_{q^m})\to E(\mathbf F_q)`$, let $`S_m(\psi)`$ be the corresponding ordinate-character sum. It follows formally from $`S_m=-\operatorname{Tr}(F^m\mid V_\psi)`$ that
+For the extension character obtained by composing $`\psi`$ with the elliptic-curve norm $`E(\mathbf F_{q^m})\to E(\mathbf F_q)`$, let $`S_m(\psi)`$ be the corresponding ordinate-character sum. It follows formally from $`S_m=-\mathop{\mathrm{Tr}}\nolimits(F^m\mid V_\psi)`$ that
 
 ```math
 \boxed{S_2(\psi)=s^2+2q,\qquad S_3(\psi)=-2s^3-6qs.}
-\tag{N.4}
+\qquad\text{(N.4)}
 ```
 
 These formulas do *not* compare arbitrary unrelated characters on the extension groups. They provide falsifiable predictions tested in the accompanying technical evidence manuscript; finite tests are not a general cohomological proof.
@@ -582,15 +582,15 @@ A projector on a vector space is not automatically an endomorphism of a sheaf. T
 Let $`\mathcal A=(\pi_*\overline{\mathbf Q}_{\ell})^-[1]=j_{!*}\mathcal K_y[1]`$ and
 
 ```math
-\mathcal M=\mathcal A\otimes\operatorname{const}(i/\sqrt q),\qquad \mathcal K=\mathcal M*\mathcal M.\tag{1}
+\mathcal M=\mathcal A\otimes\mathop{\mathrm{const}}\nolimits(i/\sqrt q),\qquad \mathcal K=\mathcal M*\mathcal M.\qquad\text{(1)}
 ```
 
-The notation $`\operatorname{const}(c)`$ denotes a geometrically constant rank-one Weil object on which the chosen Frobenius acts by $`c`$. The trace function of $`\mathcal M`$ is $`-if/\sqrt q`$. The local monodromy of $`\mathcal K_y`$ is nontrivial at every point of $`E[2]`$. Twisting by a lisse rank-one sheaf on $`E`$ preserves this ramification, so the underlying sheaf and its dual have no global invariants. Their cohomology on the proper curve is concentrated in degree one. Thus $`\mathcal A`$ and $`\mathcal M`$ have property P. The published convolution formalism makes $`\mathcal K`$ perverse with property P; purity and geometric semisimplicity apply to this geometric construction \[Katz; CDRS; Deligne\].
+The notation $`\mathop{\mathrm{const}}\nolimits(c)`$ denotes a geometrically constant rank-one Weil object on which the chosen Frobenius acts by $`c`$. The trace function of $`\mathcal M`$ is $`-if/\sqrt q`$. The local monodromy of $`\mathcal K_y`$ is nontrivial at every point of $`E[2]`$. Twisting by a lisse rank-one sheaf on $`E`$ preserves this ramification, so the underlying sheaf and its dual have no global invariants. Their cohomology on the proper curve is concentrated in degree one. Thus $`\mathcal A`$ and $`\mathcal M`$ have property P. The published convolution formalism makes $`\mathcal K`$ perverse with property P; purity and geometric semisimplicity apply to this geometric construction \[Katz; CDRS; Deligne\].
 
 On $`C\times C`$, the diagonal automorphism $`(\sigma_T,\sigma_T)`$ preserves the sum map
 
 ```math
-s:C\times C\longrightarrow E,\qquad(c_1,c_2)\longmapsto\pi(c_1)+\pi(c_2),\tag{2}
+s:C\times C\longrightarrow E,\qquad(c_1,c_2)\longmapsto\pi(c_1)+\pi(c_2),\qquad\text{(2)}
 ```
 
 because $`2T=O`$. Select the $`(-1,-1)`$-eigensummand for the two deck involutions in $`Rs_*\overline{\mathbf Q}_{\ell}[2]`$. This is the unnormalized convolution $`\mathcal A*\mathcal A`$. On this summand the central diagonal involution acts trivially; the diagonal $`Q_8`$ action therefore factors through $`H=E[2]`$. Changing the sign of a lift $`\sigma_T`$ has no effect on this action, since it inserts the central involution in both factors.
@@ -601,7 +601,7 @@ If $`D_T`$ denotes the resulting operator, define
 
 ```math
 \boxed{e_0=\frac14\sum_{T\in E[2]}D_T,\qquad
- \mathcal B=\operatorname{im}(e_0:\mathcal K\to\mathcal K).}\tag{3}
+ \mathcal B=\mathop{\mathrm{im}}\nolimits(e_0:\mathcal K\to\mathcal K).}\qquad\text{(3)}
 ```
 
 This is a genuine convolution endomorphism, not only a fiber-functor calculation. Frobenius sends $`D_T`$ to $`D_{FT}`$, so $`e_0`$ is Frobenius-stable and its image has a specified Weil structure. Idempotents split in the semisimple perverse setting \[CDRS\].
@@ -613,7 +613,7 @@ Geometrically the other three character projectors of $`H`$ are cyclically permu
 ```math
 \boxed{t_{\mathcal B}(T)=t_{\mathcal K}(T)
        =-\frac{(f*f)(T)}q=\frac{C_E(T)}q
-       \quad(T\in E(k)).}\tag{4}
+       \quad(T\in E(k)).}\qquad\text{(4)}
 ```
 
 This is a base-field trace-function identity, not a geometric isomorphism $`\mathcal K\simeq\mathcal B`$. Over extensions with degree divisible by three the other sectors no longer have to cancel.
@@ -625,7 +625,7 @@ On global cohomology the projector is the average of the diagonal quaternion act
 Fix a geometric parameter $`T\notin E[2]`$ and write $`Q=T-P`$. The relevant anti-invariant cohomology of the addition fiber can be represented by
 
 ```math
-D_T^{\mathrm{conv}}:\quad w^2=y(P)y(Q),\qquad P+Q=T.\tag{5}
+D_T^{\mathrm{conv}}:\quad w^2=y(P)y(Q),\qquad P+Q=T.\qquad\text{(5)}
 ```
 
 There are eight branch points, so this double cover of $`E`$ has genus five. A diagonal two-torsion translation acts as
@@ -634,7 +634,7 @@ There are eight branch points, so this double cover of $`E`$ has genus five. A d
 
 ```math
 (P,w)\longmapsto
- \left(P+T_r,-\frac{d_r}{(x(P)-r)(x(Q)-r)}w\right).\tag{6}
+ \left(P+T_r,-\frac{d_r}{(x(P)-r)(x(Q)-r)}w\right).\qquad\text{(6)}
 ```
 
 The action is free, since a nonzero translation fixes no point of the base elliptic curve. Its quotient has genus two by Riemann--Hurwitz.
@@ -644,7 +644,7 @@ The quotient is explicit. Put
 <a id="eq-quotient"></a>
 
 ```math
-R=P-Q=2P-T,\qquad h=\frac{2w}{x(P)-x(Q)}.\tag{7}
+R=P-Q=2P-T,\qquad h=\frac{2w}{x(P)-x(Q)}.\qquad\text{(7)}
 ```
 
 Both are invariant under [(6)](#eq-diag). Indeed $`x(P)-x(Q)`$ is multiplied by exactly the same factor as $`w`$. Equation (9.3) yields
@@ -652,19 +652,19 @@ Both are invariant under [(6)](#eq-diag). Indeed $`x(P)-x(Q)`$ is multiplied by 
 <a id="eq-genus2"></a>
 
 ```math
-Z_T:\quad h^2=x(R)-u,\qquad y(R)^2=g(x(R)).\tag{8}
+Z_T:\quad h^2=x(R)-u,\qquad y(R)^2=g(x(R)).\qquad\text{(8)}
 ```
 
 For generic $`(R,h)`$ there are four choices of $`P`$ with $`2P-T=R`$, and $`w`$ is then fixed by [(7)](#eq-quotient). Thus this is the full degree-four quotient, not merely an invariant map. Writing $`Y=y(R)`$, the genus-two equation is
 
 ```math
-Y^2=(h^2+u)^3+a(h^2+u)+b.\tag{9}
+Y^2=(h^2+u)^3+a(h^2+u)+b.\qquad\text{(9)}
 ```
 
 It has the deck involution $`(h,Y)\mapsto(-h,Y)`$ with quotient $`E`$, and the hyperelliptic involution $`(h,Y)\mapsto(h,-Y)`$. The quotient by their product is exactly
 
 ```math
-(X,W)=(h^2+u,hY),\qquad H_T:\quad W^2=(X-u)g(X).\tag{10}
+(X,W)=(h^2+u,hY),\qquad H_T:\quad W^2=(X-u)g(X).\qquad\text{(10)}
 ```
 
 The hyperelliptic involution acts by $`-1`$ on $`H^1(Z_T)`$. Therefore pullback from $`H_T`$ identifies its two-dimensional $`H^1`$ with the anti-invariant part for $`Z_T\to E`$. This proves the generic rank-two assertion by an explicit curve correspondence.
@@ -674,7 +674,7 @@ Over the open parameter set $`E\setminus E[2]`$, the restriction of $`\mathcal B
 <a id="eq-localfamily"></a>
 
 ```math
-\left(R^1h_*\overline{\mathbf Q}_{\ell}\otimes\operatorname{const}(-1/q)\right)[1],\tag{11}
+\left(R^1h_*\overline{\mathbf Q}_{\ell}\otimes\mathop{\mathrm{const}}\nolimits(-1/q)\right)[1],\qquad\text{(11)}
 ```
 
 where here $`h`$ denotes the smooth projective family with fibers $`H_T`$. The shift contributes a minus sign to stalk traces, which explains why [(11)](#eq-localfamily) has trace $`+a_{H_T}/q`$, not $`-a_{H_T}/q`$.
@@ -694,7 +694,7 @@ The compact-support exact sequence is
 ```math
 0\longrightarrow\overline{\mathbf Q}_{\ell}\longrightarrow\overline{\mathbf Q}_{\ell}^{E[2]}
  \longrightarrow H_c^1(U,\overline{\mathbf Q}_{\ell})
- \longrightarrow H^1(E,\overline{\mathbf Q}_{\ell})\longrightarrow0.\tag{12}
+ \longrightarrow H^1(E,\overline{\mathbf Q}_{\ell})\longrightarrow0.\qquad\text{(12)}
 ```
 
 The permutation representation $`\overline{\mathbf Q}_{\ell}^{E[2]}`$ is regular. Taking $`E[2]`$ invariants kills its reduced regular part, while translations act trivially on $`H^1(E)`$. Also $`H_c^2(U)=\overline{\mathbf Q}_{\ell}(-1)`$ has Frobenius eigenvalue $`q`$. Proper base change then gives
@@ -702,8 +702,8 @@ The permutation representation $`\overline{\mathbf Q}_{\ell}^{E[2]}`$ is regular
 <a id="eq-originstalk"></a>
 
 ```math
-H^{-1}(\mathcal B_O)\simeq H^1(E)\otimes\operatorname{const}(1/q),\qquad
-H^0(\mathcal B_O)\simeq\overline{\mathbf Q}_{\ell}\quad\text{with eigenvalue }+1.\tag{13}
+H^{-1}(\mathcal B_O)\simeq H^1(E)\otimes\mathop{\mathrm{const}}\nolimits(1/q),\qquad
+H^0(\mathcal B_O)\simeq\overline{\mathbf Q}_{\ell}\quad\text{with eigenvalue }+1.\qquad\text{(13)}
 ```
 
 Thus
@@ -711,7 +711,7 @@ Thus
 <a id="eq-origintrace"></a>
 
 ```math
-\boxed{t_{\mathcal B}(O)=1-\frac{a_E}{q}=\frac{N-1}{q}.}\tag{14}
+\boxed{t_{\mathcal B}(O)=1-\frac{a_E}{q}=\frac{N-1}{q}.}\qquad\text{(14)}
 ```
 
 This determines the arithmetic sign of the punctual contribution without using the proposed full group.
@@ -721,7 +721,7 @@ At a nonzero geometric $`S\in E[2]`$, the coefficient trivialization instead car
 <a id="eq-bdecomp"></a>
 
 ```math
-\mathcal B\simeq\delta_O\oplus\mathcal L[1],\tag{15}
+\mathcal B\simeq\delta_O\oplus\mathcal L[1],\qquad\text{(15)}
 ```
 
 where $`\mathcal L[1]`$ denotes the middle extension of the rank-two local system in [(11)](#eq-localfamily). Its generic rank is two and its Tannakian dimension is three. No irreducibility or full monodromy classification of this summand is needed for the trace identity established here.
@@ -731,7 +731,7 @@ There is a separate geometric check of its behavior at $`O`$. Put $`z=1/u`$ and 
 <a id="eq-limit"></a>
 
 ```math
-(w')^2=\frac{z x-1}{1+az^2+bz^3}\,g(x).\tag{16}
+(w')^2=\frac{z x-1}{1+az^2+bz^3}\,g(x).\qquad\text{(16)}
 ```
 
 At $`z=0`$ this becomes $`(w')^2=-g(x)`$, the quadratic $`(-1)`$-twist of $`E`$. The homogeneous branch divisor remains reduced, so this gives good reduction of the genus-one family at $`O`$. Its trace is $`-a_E`$, and the normalizing factor and perverse sign in [(11)](#eq-localfamily) give $`-a_E/q`$, agreeing with [(14)](#eq-origintrace) after the $`+1`$ punctual term.
@@ -741,13 +741,13 @@ Finally define $`Y_\psi=-iS(\psi)/\sqrt q`$. Fourier transformation of [(4)](#eq
 <a id="eq-square"></a>
 
 ```math
-\boxed{\widehat{t_{\mathcal B}}(\psi)=Y_\psi^2.}\tag{17}
+\boxed{\widehat{t_{\mathcal B}}(\psi)=Y_\psi^2.}\qquad\text{(17)}
 ```
 
 At the identity, Fourier orthogonality gives
 
 ```math
-\frac1N\sum_\psi Y_\psi^2=t_{\mathcal B}(O)=\frac{N-1}{q}.\tag{18}
+\frac1N\sum_\psi Y_\psi^2=t_{\mathcal B}(O)=\frac{N-1}{q}.\qquad\text{(18)}
 ```
 
 After $`X_\psi=Y_\psi/2`$, this is the exact second moment $`(N-1)/(4q)`$. The check is sensitive to the sign, the two points at infinity in the quartic, and the punctual contribution.
@@ -757,8 +757,8 @@ After $`X_\psi=Y_\psi/2`$, this is the exact second moment $`(N-1)/(4q)`$. The c
 The original representation-theoretic proposal remains relevant to higher moments: $`\rho\otimes\rho`$ decomposes into the four characters of $`E[2]`$, and the invariant projector picks out the geometric summand associated with $`W\otimes W`$. In the proposed full convolution group, this further decomposes as
 
 ```math
-\mathbf1\oplus\operatorname{Sym}^2W.
-\tag{N.9}
+\mathbf1\oplus\mathop{\mathrm{Sym}}\nolimits^2W.
+\qquad\text{(N.9)}
 ```
 
 The geometric construction gives a rank-two trace model for the *square* and a punctual correction at the identity. It does not, by itself, establish connected $`SL_2`$, the higher tensor-invariant dimensions, or a uniform Catalan-moment error. Those stronger statements remain conditional on the separate arguments of Sections 5--8 and require independent specialist examination.
@@ -795,7 +795,7 @@ Arithmetic Frobenius acts through $`B_0\in SL_2(W)`$, and so acts trivially on t
 Equivalently, working directly with $`V=\rho\otimes W`$, the finite factor contributes
 
 ```math
-\frac18\sum_{u\in Q_8}\operatorname{tr}(A\rho(u))^{2r}=1.
+\frac18\sum_{u\in Q_8}\mathop{\mathrm{tr}}\nolimits(A\rho(u))^{2r}=1.
 \qquad \text{(7.8)}
 ```
 
@@ -806,14 +806,14 @@ This calculation explains why identifying connected $`SL_2`$ alone would not det
 The rank formula
 
 ```math
-\operatorname{rk}(K*L)
-=\operatorname{rk}(K)\chi(L)+\chi(K)\operatorname{rk}(L)
+\mathop{\mathrm{rk}}\nolimits(K*L)
+=\mathop{\mathrm{rk}}\nolimits(K)\chi(L)+\chi(K)\mathop{\mathrm{rk}}\nolimits(L)
 ```
 
-and (7.5) imply
+and the values established in Section 7.1 (generic rank two and Euler characteristic four) imply
 
 ```math
-\operatorname{rk}(\mathcal B^{*r})=2r4^{r-1}.
+\mathop{\mathrm{rk}}\nolimits(\mathcal B^{*r})=2r4^{r-1}.
 \qquad \text{(7.9)}
 ```
 
@@ -840,18 +840,18 @@ There is an alternative useful formulation. Let $`U_m`$ be the Chebyshev polynom
 U_m(\cos\theta)=\frac{\sin((m+1)\theta)}{\sin\theta}.
 ```
 
-For even $`m\gt 0`$, the representation $`\mathbf1_{Q_8}\otimes\operatorname{Sym}^mW`$ defines a nonpunctual simple object. On the arithmetic component its Fourier trace is $`U_m(X_\psi)`$. Its generic rank is
+For even $`m\gt 0`$, the representation $`\mathbf1_{Q_8}\otimes\mathop{\mathrm{Sym}}\nolimits^mW`$ defines a nonpunctual simple object. On the arithmetic component its Fourier trace is $`U_m(X_\psi)`$. Its generic rank is
 
 ```math
 \frac{m(m+1)(m+2)}{12}.
 \qquad \text{(7.10)}
 ```
 
-Here is a direct rank calculation, avoiding an implicit differentiation convention. Write $`R_m`$ for the rank of the object attached to $`\operatorname{Sym}^mW`$, for even $`m`$. One has $`R_0=0`$ and $`R_2=2`$. The character identity
+Here is a direct rank calculation, avoiding an implicit differentiation convention. Write $`R_m`$ for the rank of the object attached to $`\mathop{\mathrm{Sym}}\nolimits^mW`$, for even $`m`$. One has $`R_0=0`$ and $`R_2=2`$. The character identity
 
 ```math
-\operatorname{Sym}^2W\otimes\operatorname{Sym}^mW
-=\operatorname{Sym}^{m+2}W\oplus\operatorname{Sym}^mW\oplus\operatorname{Sym}^{m-2}W
+\mathop{\mathrm{Sym}}\nolimits^2W\otimes\mathop{\mathrm{Sym}}\nolimits^mW
+=\mathop{\mathrm{Sym}}\nolimits^{m+2}W\oplus\mathop{\mathrm{Sym}}\nolimits^mW\oplus\mathop{\mathrm{Sym}}\nolimits^{m-2}W
 ```
 
 for even $`m\geq2`$, together with the rank formula, gives
@@ -948,7 +948,7 @@ The following identity holds in a more general setting than (1.1): allow any fin
 ```math
 H_T:\quad w^2=(x-u)(x^3+ax+b),\qquad
 a_{H_T}=q+1-\#H_T(k).
-\tag{9.1}
+\qquad\text{(9.1)}
 ```
 
 Then the proposed exact identity is
@@ -956,7 +956,7 @@ Then the proposed exact identity is
 ```math
 \boxed{C_E(T):=\sum_{P\in E(k)}f(P)f(P+T)
  =-\varepsilon\,a_{H_T}.}
-\tag{9.2}
+\qquad\text{(9.2)}
 ```
 
 In the standing case $`q\equiv3\pmod4`$, $`\varepsilon=-1`$, so $`C_E(T)=a_{H_T}`$ exactly. The known Hasse bound therefore gives $`\lvert C_E(T)\rvert\le2\sqrt q`$. This route does not depend on the proposed convolution Tannaka group.
@@ -966,7 +966,7 @@ In the standing case $`q\equiv3\pmod4`$, $`\varepsilon=-1`$, so $`C_E(T)=a_{H_T}
 ```math
 x(P-Q)-x(P+Q)
 =\frac{4y(P)y(Q)}{(x(P)-x(Q))^2}.
-\tag{9.3}
+\qquad\text{(9.3)}
 ```
 
 It follows that $`f(P)f(Q)=\chi_q(x(R)-u)`$ away from the exceptional inputs. For $`P=O`$ or $`P=T`$, both sides vanish. At the unique midpoint $`P=Q=T/2`$, the left side contributes one, and $`R=O`$, so the right side is not an affine evaluation. No other collision of abscissas is possible, since $`Q=-P`$ would imply $`T=O`$. Consequently the bijection $`P\mapsto R`$ yields
@@ -977,14 +977,14 @@ It follows that $`f(P)f(Q)=\chi_q(x(R)-u)`$ away from the exceptional inputs. Fo
   \chi_q(x(R)-u)\\[0pt]
  &=1+\sum_{x\in k}\chi_q((x-u)g(x)).
 \end{aligned}
-\tag{9.4}
+\qquad\text{(9.4)}
 ```
 
 Here the term $`\sum_x\chi_q(x-u)=0`$ has been removed. The quartic has four distinct roots because $`g(u)=v^2\ne0`$, and its monic leading term gives two rational points at infinity. Therefore
 
 ```math
 \#H_T(k)=q+2+\sum_{x\in k}\chi_q((x-u)g(x)).
-\tag{9.5}
+\qquad\text{(9.5)}
 ```
 
 Equation (9.4) implies $`(f*f)(T)=-a_{H_T}`$. Finally $`f(-P)=\varepsilon f(P)`$ gives $`(f*f)(T)=\varepsilon C_E(T)`$, proving (9.2). The midpoint contribution and the two rational points at infinity cannot be dropped. $`\square`$
@@ -997,7 +997,7 @@ An explicit Weierstrass model follows from $`s=1/(x-u)`$, $`z=w/(x-u)^2`$, and $
 z^2=cs^3+ds^2+3us+1,
 \qquad
 Y^2=X^3+dX^2+3ucX+c^2.
-\tag{9.6}
+\qquad\text{(9.6)}
 ```
 
 Here $`X=cs`$ and $`Y=cz`$. The discriminant and invariant are
@@ -1006,7 +1006,7 @@ Here $`X=cs`$ and $`Y=cz`$. The discriminant and invariant are
 \Delta(H_T)=16c^2(-4a^3-27b^2),\qquad
 j(H_T)=\frac{256(a^2-3au^2-9bu)^3}
 {g(u)^2(-4a^3-27b^2)}.
-\tag{9.7}
+\qquad\text{(9.7)}
 ```
 
 For the CM model $`a=0`$, this simplifies to $`j(H_T)=6912bu^3/(u^3+b)^2`$. In particular it depends only on $`u^3`$, but this is not an ECDLP algorithm or an isogeny-orbit classification.
@@ -1021,7 +1021,7 @@ The original genus-five double-cover construction still explains the geometric r
 
 This section records an additional consequence of the full arithmetic-component calculation. It is not needed for the base-field theorems.
 
-Fix a curve over an admissible $`\mathbf F_q`$. For extension degree $`d\ge1`$, put $`Q=q^d`$, use the quadratic character of $`\mathbf F_Q`$ extended by $`\chi_Q(0)=0`$, set the value at $`O`$ to zero, and define $`S_{d,\psi}`$ over $`E(\mathbf F_Q)`$. The natural normalization inherited from (7.2) is
+Fix a curve over an admissible $`\mathbf F_q`$. For extension degree $`d\ge1`$, put $`Q=q^d`$, use the quadratic character of $`\mathbf F_Q`$ extended by $`\chi_Q(0)=0`$, set the value at $`O`$ to zero, and define $`S_{d,\psi}`$ over $`E(\mathbf F_Q)`$. The natural normalization inherited from the definition of the normalized sheaf in Section 7.1a is
 
 ```math
 X_{d,\psi}=\frac{-i^d S_{d,\psi}}{2q^{d/2}}.
@@ -1033,7 +1033,7 @@ This is real: for odd $`d`$ the sum is imaginary; for even $`d`$ it is real.
 In the finite factor, arithmetic Frobenius is $`A^d`$. The invariant trace is
 
 ```math
-\frac18\sum_{u\in Q_8}\operatorname{tr}(A^d\rho(u))^{2r}
+\frac18\sum_{u\in Q_8}\mathop{\mathrm{tr}}\nolimits(A^d\rho(u))^{2r}
 =\begin{cases}
 1,&3\nmid d,\\[0pt]
 4^{r-1},&3\mid d.
@@ -1163,7 +1163,7 @@ Numerical evaluations helped develop the initial intuition. The public repositor
 
 \[CDRS\] B. Collas, M. Dettweiler, S. Reiter, and W. Sawin, "Monodromy of elliptic curve convolution, seven-point sheaves of $`G_2`$-type and motives of Beauville type," *Journal fuer die reine und angewandte Mathematik* 784 (2022), 1--26. DOI: 10.1515/crelle-2021-0070. Public version: <https://arxiv.org/abs/1803.05883v2>. Numbering used here is from that version: Proposition 1.2.2 (the semisimple property-P convolution category), Lemma 1.2.4 (generic-rank formula), Lemma 1.2.5 (finite objects), and the argument of Lemma 1.2.6 (translation self-twists and the connected component). Only these algebraic statements, not the subsequent complex-analytic discussion, are used over finite fields.
 
-\[Deligne\] P. Deligne, "La conjecture de Weil. II," *Publications Mathematiques de l'IHES* 52 (1980), 137--252. DOI: 10.1007/BF02684780. Public text: <https://www.numdam.org/item/PMIHES>\_1980\_\_52\_\_137_0/. The purity and weight estimates used in Sections 4--10 are standard inputs; no new general purity theorem is asserted.
+\[Deligne\] P. Deligne, "La conjecture de Weil. II," *Publications Mathematiques de l'IHES* 52 (1980), 137--252. DOI: 10.1007/BF02684780. Public text: <https://www.numdam.org/articles/10.1007/BF02684780/>. The purity and weight estimates used in Sections 4--10 are standard inputs; no new general purity theorem is asserted.
 
 \[FFK\] A. Forey, J. Fresan, and E. Kowalski, *Arithmetic Fourier transforms over finite fields: generic vanishing, convolution, and equidistribution*, arXiv:2109.11961v6, 8 September 2025. Public version: <https://arxiv.org/abs/2109.11961v6>. Chapters 3--4 supply the general Tannakian and equidistribution context. The explicit moment proof in Section 7 treats the arithmetic component directly rather than invoking equidistribution from a connected-group identification alone.
 

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "markdown_files": 23,
+  "local_links": 237,
+  "edition_sets": 11,
+  "word_native_equations": {
+    "Word/01_Osculation_and_Divisor_Reduction.docx": 244,
+    "Word/02_Primitive_CM_Dynamics_and_Rigidity.docx": 394,
+    "Word/03_EDS_Kummer_and_Cyclic_Sequences.docx": 599,
+    "Word/04_Quaternionic_Elliptic_Fourier.docx": 634,
+    "Word/05_Symmetry_Constraints_on_Scalar_Observables.docx": 245,
+    "Word/06_Quaternionic_Fourier_Technical_Evidence.docx": 332,
+    "Word/07_Exact_Elliptic_Autocorrelation_Trace_Identity.docx": 137,
+    "research/2026-11-28-twist-torsion/TWIST_TORSION.docx": 342,
+    "research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.docx": 506,
+    "research/2026-11-review/RESEARCH_REVISION.docx": 275,
+    "research/2026-12-01-ordinate-laws/ORDINATE_LAWS.docx": 484
+  },
+  "checksums_verified": 241,
+  "errors": [],
+  "scope": "Repository structure, local Markdown link targets and native Word equation presence; not a proof or visual certification."
+}

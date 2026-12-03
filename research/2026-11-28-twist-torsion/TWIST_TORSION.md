@@ -100,7 +100,7 @@ and, for $`T=(u,v)\notin D`$,
 
 ```math
 C_E(T)=-\varepsilon\left[A(u)+\sum_{e\in R}B_e(u)\right].
-\tag{1}
+\qquad\text{(1)}
 ```
 
 Here $`\kappa`$ is a character of $`D`$. If $`f`$ is not identically zero, its character property follows by composing translations. If $`G=D`$, it still holds: for $`d=4`$ the product of its three nonidentity values is the quadratic character of the square discriminant of the split cubic.
@@ -116,7 +116,7 @@ Finite Parseval gives the exact identity
 
 ```math
 M_4(E)=\sum_{T\in G}C_E(T)^2.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 ## A torsion action on a single trace family
@@ -135,7 +135,7 @@ These are the $`x`$-coordinate transformations induced by translation by rationa
 
 ```math
 \boxed{B_S(u)=\kappa(S)A(\tau_S(u)).}
-\tag{3}
+\qquad\text{(3)}
 ```
 
 **Proof.** Write $`c=g'(e)\ne0`$, $`x'=\tau_S(x)`$, and $`u'=\tau_S(u)`$. The translation formulas give
@@ -163,7 +163,7 @@ Z_e(E)=\sum_{u\in U}A(u)B_e(u)
 
 ```math
 \mathcal Z(E)=\sum_{e\in R}Z_e(E).
-\tag{4}
+\qquad\text{(4)}
 ```
 
 Thus only one array $`A(u)`$ is needed to compute every correction. There is no correction when $`d=1`$, one when $`d=2`$, and three when $`d=4`$.
@@ -177,7 +177,7 @@ Thus only one array $`A(u)`$ is needed to compute every correction. There is no 
 ```math
 \sum_{u\in U}A(u)^2=V,\qquad
 \sum_{u\in U}B_S(u)^2=V\quad(S\in D).
-\tag{5}
+\qquad\text{(5)}
 ```
 
 **Proof.** Extend the character-sum expression for $`A`$ to all $`u\in k`$, denoting this extension by $`\widetilde A`$. At roots it is a numerical sum, not the trace of a smooth quartic. Quadratic-character orthogonality gives
@@ -211,7 +211,7 @@ There are $`d`$ ordered pairs $`(S,T)`$ with a specified sum. Consequently
 ```math
 \left\|\sum_{S\in D}B_S\right\|_2^2
 =d\bigl(V+\mathcal Z(E)\bigr).
-\tag{6}
+\qquad\text{(6)}
 ```
 
 For full rational two-torsion, the six unordered mixed terms collapse into two copies of the three $`Z_e`$ values. They need not be equal individually.
@@ -226,7 +226,7 @@ is the orthogonal projection onto the $`\kappa`$ character space of this permuta
 
 ```math
 d^2\|\Pi_\kappa A\|_2^2=d(V+\mathcal Z(E)).
-\tag{7}
+\qquad\text{(7)}
 ```
 
 In particular $`-V\le\mathcal Z(E)\le(d-1)V`$ without using any asymptotic theorem.
@@ -251,7 +251,7 @@ M_4(E)+M_4(E^{(\delta)})
 =2d\,s(2s+d)+2d\,\mathcal Z(E),
 \qquad s=q+1-d.
 }
-\tag{8}
+\qquad\text{(8)}
 ```
 
 The correction $`\mathcal Z`$ is invariant under quadratic twisting. An equivalent expression is
@@ -261,7 +261,7 @@ The correction $`\mathcal Z`$ is invariant under quadratic twisting. An equivale
 M_4(E)+M_4(E^{(\delta)})
 =2d(s^2+t^2)+2d^2\|\Pi_\kappa A\|_2^2.
 }
-\tag{9}
+\qquad\text{(9)}
 ```
 
 **Proof.** Under $`u\mapsto\delta u`$, the auxiliary quartic is unchanged up to the isomorphism $`x'=\delta x`$, $`w'=\delta^2w`$. Each cubic $`K_{e,u}`$ becomes its nonsquare quadratic twist, while its multiplier $`\chi(u-e)`$ also changes sign. Thus every $`B_S`$ is unchanged after transport of the parameters and torsion labels.
@@ -313,14 +313,14 @@ This section uses standard results on étale cohomology: the Grothendieck trace 
 
 ```math
 \boxed{|Z_e(E)|\le8q^{3/2}.}
-\tag{10}
+\qquad\text{(10)}
 ```
 
 Consequently
 
 ```math
 |\mathcal Z(E)|\le8(d-1)q^{3/2}.
-\tag{11}
+\qquad\text{(11)}
 ```
 
 The constants are uniform in the nonsingular curve and the finite field of characteristic greater than three.
@@ -378,7 +378,7 @@ By the trace formula,
 
 ```math
 \sum_{u\in U}A(u)A(\tau_e(u))
-=-\operatorname{Tr}\bigl(\operatorname{Frob}_q\mid H_c^1\bigr).
+=-\mathop{\mathrm{Tr}}\nolimits\bigl(\mathop{\mathrm{Frob}}\nolimits_q\mid H_c^1\bigr).
 ```
 
 Deligne's weight theorem bounds each of its eight Frobenius eigenvalues by $`q^{3/2}`$ in complex absolute value. Multiplication by $`\kappa(e,0)`$ does not change the bound. This proves (10), and summing proves (11).
@@ -408,7 +408,7 @@ Then $`K`$ is an $`m`$ by $`m`$ integer matrix with zero diagonal and all off-di
 
 ```math
 \boxed{dK\ \oplus\ 0_{N-m}.}
-\tag{12}
+\qquad\text{(12)}
 ```
 
 Its eigenvalues are the Fourier coefficients $`S_E(\psi)`$, using eigenvectors $`P\mapsto\psi(-P)`$. The allowed coefficients are exactly the eigenvalues of $`dK`$, including multiplicity.
@@ -425,7 +425,7 @@ Changing representatives conjugates $`K`$ by a diagonal sign matrix. Its spectru
 
 ```math
 \psi_0(P)=\kappa([m]P).
-\tag{13}
+\qquad\text{(13)}
 ```
 
 Thus, for odd $`m`$, the exact zero count is $`N-m`$ plus one if $`S_E(\psi_0)=0`$, and $`N-m`$ otherwise.
@@ -437,7 +437,7 @@ If $`\varepsilon=-1`$, the full answer is
 \#\{\psi:S_E(\psi)=0\}
 =N-m+\mathbf 1_{m\text{ odd}}.
 }
-\tag{14}
+\qquad\text{(14)}
 ```
 
 If $`\varepsilon=1`$, an additional zero is possible only when $`m\equiv1\pmod4`$.
@@ -460,7 +460,7 @@ The Gram matrix of $`K`$ gives
 
 ```math
 \boxed{(KK^{\mathsf T})_{A,B}=C_E(r_B-r_A)/d.}
-\tag{15}
+\qquad\text{(15)}
 ```
 
 All correlations are therefore divisible by $`d`$. At a shift outside $`D`$, exactly $`m-2`$ reduced products are nonzero signs, so
@@ -477,9 +477,9 @@ Let $`\mathcal R`$ be coset representatives containing $`O`$. Then
 \boxed{
 M_4(E)=d^3Q_E,\qquad
 Q_E=\sum_{T\in\mathcal R}\left(C_E(T)/d\right)^2
-=\frac1m\operatorname{tr}\bigl((KK^{\mathsf T})^2\bigr)\in\mathbf Z.
+=\frac1m\mathop{\mathrm{tr}}\nolimits\bigl((KK^{\mathsf T})^2\bigr)\in\mathbf Z.
 }
-\tag{16}
+\qquad\text{(16)}
 ```
 
 In particular $`d^3`$ divides $`M_4(E)`$. If $`m`$ is odd, $`Q_E\equiv m(m-1)\pmod8`$, because its $`m-1`$ off-origin terms are odd squares. If $`m`$ is even, $`Q_E\equiv1\pmod4`$. When additionally $`\varepsilon=-1`$, the stronger congruence is $`Q_E\equiv1\pmod8`$: non-self-inverse quotient shifts pair, and the remaining nonzero self-inverse shifts lift to order-four points and have zero correlation.
@@ -505,7 +505,7 @@ These variables are real. Give the allowed spectrum of $`E`$ and that of its qua
 \mathbb E Y^2=1,\qquad
 \mathbb E Y^4=2+\frac d{s}+\frac{\mathcal Z(E)}{s^2}.
 }
-\tag{17}
+\qquad\text{(17)}
 ```
 
 In particular
@@ -516,7 +516,7 @@ In particular
 \le\frac d{s}
 +\frac{8(d-1)q^{3/2}}{s^2}.
 }
-\tag{18}
+\qquad\text{(18)}
 ```
 
 Therefore the paired allowed-spectrum fourth moment tends to two uniformly as $`q`$ tends to infinity, over all nonsingular curves in characteristic greater than three, allowing $`d`$ to vary.
@@ -532,9 +532,9 @@ The full spectra retain a zero atom of mass at least $`1-1/d`$. For any fixed $`
 The fixed points of $`\tau_e`$ satisfy $`(u-e)^2=g'(e)`$, giving $`1+\chi(g'(e))`$ points in $`U`$. Taking the trace of $`\Pi_\kappa`$ yields
 
 ```math
-\operatorname{rank}\Pi_\kappa
+\mathop{\mathrm{rank}}\nolimits\,\Pi_\kappa
 =\frac{s+\varepsilon(d-1)+\sum_{e\in R}\kappa(e,0)}d.
-\tag{19}
+\qquad\text{(19)}
 ```
 
 For example, over $`\mathbf F_7`$ with $`d=4`$ and nontrivial $`\kappa`$, this rank is zero. The curve $`y^2=x^3+3x`$ has $`N=8`$, and every non-two-torsion correlation vanishes. Its fourth moment and that of its twist are both $`64`$, giving paired value $`128`$.

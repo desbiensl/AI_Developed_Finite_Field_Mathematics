@@ -30,13 +30,13 @@ The formula is derived from the chord identity, the invertibility of multiplicat
 
 The question is whether the autocorrelation of the quadratic ordinate character on an odd-order elliptic-curve group is a trace of a concrete auxiliary elliptic curve. The result below is elementary and does not use a proposed convolution-group classification. The new derivation is offered as a candidate contribution for independent examination.
 
-Let $`k=\mathbf F_q`$, $`\operatorname{char}k\gt 3`$, and
+Let $`k=\mathbf F_q`$, $`\mathop{\mathrm{char}}\nolimits\,k\gt 3`$, and
 
 <a id="eq-1-1"></a>
 
 ```math
 E:y^2=g(x),\qquad g(x)=x^3+ax+b,\qquad
-D=-4a^3-27b^2\ne0.\tag{1.1}
+D=-4a^3-27b^2\ne0.\qquad\text{(1.1)}
 ```
 
 Let $`O`$ be the identity and suppose $`N=\#E(k)`$ is odd. Extend the quadratic character by $`\chi_q(0)=0`$, and set
@@ -45,7 +45,7 @@ Let $`O`$ be the identity and suppose $`N=\#E(k)`$ is odd. Extend the quadratic 
 
 ```math
 f(O)=0,\quad f(P)=\chi_q(y(P))\ (P\ne O),\quad
- \varepsilon=\chi_q(-1),\quad a_E=q+1-N.\tag{1.2}
+ \varepsilon=\chi_q(-1),\quad a_E=q+1-N.\qquad\text{(1.2)}
 ```
 
 Then $`E[2](k)=\{O\}`$, $`g`$ has no root in $`k`$, and multiplication by two is a bijection of $`E(k)`$. In particular $`f(P)^2=1`$ away from $`O`$. Define
@@ -55,11 +55,11 @@ Then $`E[2](k)=\{O\}`$, $`g`$ has no root in $`k`$, and multiplication by two is
 <a id="eq-1-5"></a>
 
 ```math
-\begin{align}
-C_E(T)&=\sum_{P\in E(k)} f(P)f(P+T),\tag{1.3}\\[0pt]
-(f*f)(T)&=\sum_{P\in E(k)} f(P)f(T-P),\tag{1.4}\\[0pt]
-S(\psi)&=\sum_{P\in E(k)}f(P)\psi(P).\tag{1.5}
-\end{align}
+\begin{aligned}
+C_E(T)&=\sum_{P\in E(k)} f(P)f(P+T),\qquad\text{(1.3)}\\[0pt]
+(f*f)(T)&=\sum_{P\in E(k)} f(P)f(T-P),\qquad\text{(1.4)}\\[0pt]
+S(\psi)&=\sum_{P\in E(k)}f(P)\psi(P).\qquad\text{(1.5)}
+\end{aligned}
 ```
 
 Here $`\psi`$ ranges over characters of the elliptic-curve group, not additive characters of the coordinate field. Since $`f(-P)=\varepsilon f(P)`$,
@@ -67,7 +67,7 @@ Here $`\psi`$ ranges over characters of the elliptic-curve group, not additive c
 <a id="eq-1-6"></a>
 
 ```math
-(f*f)(T)=\varepsilon C_E(T),\qquad C_E(O)=N-1.\tag{1.6}
+(f*f)(T)=\varepsilon C_E(T),\qquad C_E(O)=N-1.\qquad\text{(1.6)}
 ```
 
 The autocorrelation identity holds for either value of $`\varepsilon`$. When $`q\equiv3\pmod4`$, $`\varepsilon=-1`$, and the spectrum is purely imaginary; when $`q\equiv1\pmod4`$, $`\varepsilon=1`$, and it is real.
@@ -83,7 +83,7 @@ The established inputs are the ordinary elliptic group law, elementary finite-fi
 <a id="eq-2-1"></a>
 
 ```math
-H_T:\quad w^2=(x-u)g(x).\tag{2.1}
+H_T:\quad w^2=(x-u)g(x).\qquad\text{(2.1)}
 ```
 
 This is a genus-one curve with rational points, hence an elliptic curve after a choice of identity. If
@@ -91,7 +91,7 @@ This is a genus-one curve with rational points, hence an elliptic curve after a 
 <a id="eq-2-2"></a>
 
 ```math
-a_{H_T}=q+1-\#H_T(k),\tag{2.2}
+a_{H_T}=q+1-\#H_T(k),\qquad\text{(2.2)}
 ```
 
 then
@@ -100,7 +100,7 @@ then
 
 ```math
 \boxed{(f*f)(T)=-a_{H_T},\qquad
-C_E(T)=-\varepsilon a_{H_T}.}\tag{2.3}
+C_E(T)=-\varepsilon a_{H_T}.}\qquad\text{(2.3)}
 ```
 
 In particular, for $`q\equiv3\pmod4`$, one has $`C_E(T)=a_{H_T}`$.
@@ -113,7 +113,7 @@ Fix $`P\in E(k)`$, put $`Q=T-P`$ and $`R=P-Q=2P-T`$. For distinct abscissas the 
 
 ```math
 x(P-Q)-x(P+Q)
- =\frac{4y(P)y(Q)}{(x(P)-x(Q))^2}.\tag{2.4}
+ =\frac{4y(P)y(Q)}{(x(P)-x(Q))^2}.\qquad\text{(2.4)}
 ```
 
 Indeed the difference of the squared slopes is $`((y(P)+y(Q))^2-(y(P)-y(Q))^2)/(x(P)-x(Q))^2`$. Therefore, at nonexceptional points,
@@ -121,7 +121,7 @@ Indeed the difference of the squared slopes is $`((y(P)+y(Q))^2-(y(P)-y(Q))^2)/(
 <a id="eq-2-5"></a>
 
 ```math
-f(P)f(Q)=\chi_q(x(R)-u).\tag{2.5}
+f(P)f(Q)=\chi_q(x(R)-u).\qquad\text{(2.5)}
 ```
 
 The map $`P\mapsto R=2P-T`$ is a bijection of $`E(k)`$.
@@ -133,12 +133,12 @@ There are exactly three exceptional inputs. If $`P=O`$ or $`P=T`$, the product i
 <a id="eq-2-8"></a>
 
 ```math
-\begin{align}
+\begin{aligned}
 (f*f)(T)
- &=1+\sum_{R\in E(k)\setminus\{O\}}\chi_q(x(R)-u)\tag{2.6}\\[0pt]
-&=1+\sum_{x\in k}(1+\chi_q(g(x)))\chi_q(x-u)\tag{2.7}\\[0pt]
-&=1+\sum_{x\in k}\chi_q((x-u)g(x)).\tag{2.8}
-\end{align}
+ &=1+\sum_{R\in E(k)\setminus\{O\}}\chi_q(x(R)-u)\qquad\text{(2.6)}\\[0pt]
+&=1+\sum_{x\in k}(1+\chi_q(g(x)))\chi_q(x-u)\qquad\text{(2.7)}\\[0pt]
+&=1+\sum_{x\in k}\chi_q((x-u)g(x)).\qquad\text{(2.8)}
+\end{aligned}
 ```
 
 The sum of $`\chi_q(x-u)`$ over $`k`$ is zero. On the other hand,
@@ -146,7 +146,7 @@ The sum of $`\chi_q(x-u)`$ over $`k`$ is zero. On the other hand,
 <a id="eq-2-9"></a>
 
 ```math
-\#H_T(k)=q+2+\sum_{x\in k}\chi_q((x-u)g(x)).\tag{2.9}
+\#H_T(k)=q+2+\sum_{x\in k}\chi_q((x-u)g(x)).\qquad\text{(2.9)}
 ```
 
 Combining (the displayed convolution calculation) and [(2.9)](#eq-2-9) gives $`(f*f)(T)=-a_{H_T}`$; equation [(1.6)](#eq-1-6) gives the correlation identity. Both the $`+1`$ in (the displayed convolution calculation) and the two points at infinity are essential. ◻
@@ -156,7 +156,7 @@ Combining (the displayed convolution calculation) and [(2.9)](#eq-2-9) gives $`(
 <a id="eq-2-10"></a>
 
 ```math
-|C_E(T)|\le2\sqrt q\qquad(T\in E(k)\setminus\{O\}).\tag{2.10}
+|C_E(T)|\le2\sqrt q\qquad(T\in E(k)\setminus\{O\}).\qquad\text{(2.10)}
 ```
 
 *Proposed deduction.* Apply Hasse's theorem to the elliptic curve $`H_T`$ in Proposition [2.1](#prop-trace). Hasse's theorem is an established input ([1, Theorem 7.3](#ref-1)). ◻
@@ -170,7 +170,7 @@ The quartic has a useful cubic model. Set $`s=1/(x-u)`$ and $`z=w/(x-u)^2`$. The
 <a id="eq-3-1"></a>
 
 ```math
-z^2=v^2s^3+(3u^2+a)s^2+3us+1.\tag{3.1}
+z^2=v^2s^3+(3u^2+a)s^2+3us+1.\qquad\text{(3.1)}
 ```
 
 Writing $`c=g(u)=v^2`$ and $`d=g'(u)=3u^2+a`$, the substitution $`X=cs`$, $`Y=cz`$ gives
@@ -178,7 +178,7 @@ Writing $`c=g(u)=v^2`$ and $`d=g'(u)=3u^2+a`$, the substitution $`X=cs`$, $`Y=cz
 <a id="eq-3-2"></a>
 
 ```math
-Y^2=X^3+dX^2+3ucX+c^2.\tag{3.2}
+Y^2=X^3+dX^2+3ucX+c^2.\qquad\text{(3.2)}
 ```
 
 Its Weierstrass discriminant and $`j`$-invariant are
@@ -187,10 +187,10 @@ Its Weierstrass discriminant and $`j`$-invariant are
 <a id="eq-3-4"></a>
 
 ```math
-\begin{align}
-\Delta(H_T)&=16c^2D\ne0,\tag{3.3}\\[0pt]
-j(H_T)&=\frac{256(a^2-3au^2-9bu)^3}{g(u)^2D}.\tag{3.4}
-\end{align}
+\begin{aligned}
+\Delta(H_T)&=16c^2D\ne0,\qquad\text{(3.3)}\\[0pt]
+j(H_T)&=\frac{256(a^2-3au^2-9bu)^3}{g(u)^2D}.\qquad\text{(3.4)}
+\end{aligned}
 ```
 
 These follow by expansion of the standard cubic discriminant and $`c_4`$ formulas. The accompanying symbolic checker verifies the polynomial identities, not their geometric interpretation.
@@ -200,7 +200,7 @@ For $`E/\mathbf F_{31}:y^2=x^3+7`$, one has $`N=21`$. Take $`T=(1,15)`$. Then
 <a id="eq-3-5"></a>
 
 ```math
-H_T:\quad z^2=8s^3+3s^2+3s+1.\tag{3.5}
+H_T:\quad z^2=8s^3+3s^2+3s+1.\qquad\text{(3.5)}
 ```
 
 Exact enumeration gives $`\#H_T(\mathbf F_{31})=27`$, hence $`a_{H_T}=5`$. Directly summing the 21 terms of $`C_E(T)`$ also gives $`5`$. For $`T=(0,10)`$, the corresponding values are $`\#H_T=39`$ and $`C_E(T)=a_{H_T}=-7`$. These are examples over a toy field, not secp256k1 point counts.
@@ -210,7 +210,7 @@ For $`a=0`$, the formula simplifies to
 <a id="eq-3-6"></a>
 
 ```math
-j(H_T)=\frac{6912b\,u^3}{(u^3+b)^2}.\tag{3.6}
+j(H_T)=\frac{6912b\,u^3}{(u^3+b)^2}.\qquad\text{(3.6)}
 ```
 
 Thus in the $`j=0`$ setting this auxiliary family is naturally expressed in the sixfold quotient coordinate $`u^3`$ used elsewhere in the project. This algebraic observation does not by itself establish an isogeny relation along the primitive CM orbit or an algorithm for recovering a hidden scalar.
@@ -226,7 +226,7 @@ These identities use only finite Fourier analysis, not a sheaf or monodromy theo
 ```math
 \boxed{\left|S(\psi)\right|^2
  =(N-1)-\varepsilon\sum_{T\ne O}
-a_{H_T}\,\psi(T).}\tag{4.1}
+a_{H_T}\,\psi(T).}\qquad\text{(4.1)}
 ```
 
 In particular, the right-hand side is real and nonnegative, although this is not obvious term by term.
@@ -245,7 +245,7 @@ Indeed, replacing $`Q=P+T`$ separates the double sum into $`S(\psi)\overline{S(\
 
 ```math
 \boxed{\sum_{T\ne O}a_{H_T}
- =-\varepsilon\bigl(m^2-(N-1)\bigr).}\tag{4.2}
+ =-\varepsilon\bigl(m^2-(N-1)\bigr).}\qquad\text{(4.2)}
 ```
 
 In the $`q\equiv3\pmod4`$ case, $`m=0`$, and hence
@@ -254,7 +254,7 @@ In the $`q\equiv3\pmod4`$ case, $`m=0`$, and hence
 
 ```math
 \boxed{\sum_{T\ne O}a_{H_T}=-(N-1),\qquad
-\frac1{N-1}\sum_{T\ne O}a_{H_T}=-1.}\tag{4.3}
+\frac1{N-1}\sum_{T\ne O}a_{H_T}=-1.}\qquad\text{(4.3)}
 ```
 
 *Proposed proof.* Set $`\psi=1`$ in equation [(4.1)](#eq-4-1). In the odd predicate case, the terms indexed by $`P`$ and $`-P`$ cancel, so $`m=0`$. ◻
@@ -275,7 +275,7 @@ The already proved finite identities give
 <a id="eq-4-4"></a>
 
 ```math
-\boxed{\sum_{T\in E(k)} b(T)\psi(T)=Y_\psi^2.}\tag{4.4}
+\boxed{\sum_{T\in E(k)} b(T)\psi(T)=Y_\psi^2.}\qquad\text{(4.4)}
 ```
 
 This is a literal equality of finite functions for every odd-order $`E(k)`$. It does not, on its own, construct a rank-two *sheaf*, or establish the proposed convolution Tannaka group, higher moment bounds, or semicircle equidistribution in Article IV.

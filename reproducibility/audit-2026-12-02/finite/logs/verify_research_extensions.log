@@ -1,0 +1,13 @@
+p=5: 20 models, 8 odd, 84 non-2-torsion shifts: PASS
+p=7: 42 models, 16 odd, 258 non-2-torsion shifts: PASS
+p=11: 110 models, 40 odd, 1110 non-2-torsion shifts: PASS
+p=13: 156 models, 56 odd, 1884 non-2-torsion shifts: PASS
+p=17: 272 models, 96 odd, 4368 non-2-torsion shifts: PASS
+p=19: 342 models, 120 odd, 6174 non-2-torsion shifts: PASS
+p=23: 506 models, 176 odd, 11154 non-2-torsion shifts: PASS
+p=29: 812 models, 280 odd, 22764 non-2-torsion shifts: PASS
+p=31: 930 models, 320 odd, 27930 non-2-torsion shifts: PASS
+p=37: 1332 models, 456 odd, 47988 non-2-torsion shifts: PASS
+p=41: 1640 models, 560 odd, 65640 non-2-torsion shifts: PASS
+p=43: 1806 models, 616 odd, 75894 non-2-torsion shifts: PASS
+ALL CHECKS PASSED: /workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/results/verify_research_extensions.json

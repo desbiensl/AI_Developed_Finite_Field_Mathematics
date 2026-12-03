@@ -1,0 +1,24 @@
+5 {'weighted_torsion_parameter_checks': 136, 'weighted_gram_pairs': 80, 'models': 20, 'd_2': 10, 'zero_function_models': 2, 'd_4': 2, 'd_1': 8} PASS
+7 {'weighted_torsion_parameter_checks': 444, 'weighted_gram_pairs': 180, 'models': 42, 'd_4': 5, 'd_1': 16, 'zero_function_models': 1, 'd_2': 21} PASS
+11 {'weighted_torsion_parameter_checks': 2020, 'weighted_gram_pairs': 500, 'spectral_normalizations': 3, 'models': 110, 'd_2': 55, 'd_4': 15, 'd_1': 40} PASS
+13 {'weighted_torsion_parameter_checks': 3480, 'weighted_gram_pairs': 720, 'models': 156, 'd_4': 22, 'd_1': 56, 'd_2': 78} PASS
+17 {'weighted_torsion_parameter_checks': 8224, 'weighted_gram_pairs': 1280, 'models': 272, 'd_2': 136, 'd_4': 40, 'd_1': 96} PASS
+19 {'weighted_torsion_parameter_checks': 11700, 'weighted_gram_pairs': 1620, 'models': 342, 'd_4': 51, 'd_1': 120, 'd_2': 171} PASS
+25 {'weighted_torsion_parameter_checks': 27696, 'weighted_gram_pairs': 2880, 'spectral_normalizations': 3, 'models': 600, 'd_4': 92, 'd_1': 208, 'd_2': 300} PASS
+49 {'weighted_torsion_parameter_checks': 5978, 'weighted_gram_pairs': 322, 'spectral_normalizations': 3, 'models': 64, 'd_1': 26, 'd_2': 26, 'd_4': 12} PASS
+125 {'weighted_torsion_parameter_checks': 13868, 'weighted_gram_pairs': 244, 'spectral_normalizations': 3, 'models': 64, 'd_1': 28, 'd_2': 30, 'd_4': 6} PASS
+{
+  "counts": {
+    "weighted_torsion_parameter_checks": 73546,
+    "weighted_gram_pairs": 7826,
+    "models": 1670,
+    "d_2": 827,
+    "zero_function_models": 3,
+    "d_4": 245,
+    "d_1": 598,
+    "spectral_normalizations": 12
+  },
+  "all_passed": true,
+  "output": "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/results/verify_individual_fourth.json",
+  "elapsed_seconds": 2.699
+}

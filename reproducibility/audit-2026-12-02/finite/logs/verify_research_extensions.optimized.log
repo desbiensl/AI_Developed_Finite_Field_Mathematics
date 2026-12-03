@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_research_extensions.py", line 293, in <module>
+    main()
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_research_extensions.py", line 270, in main
+    raise RuntimeError("Assertions must remain enabled; do not use -O or -OO.")
+RuntimeError: Assertions must remain enabled; do not use -O or -OO.

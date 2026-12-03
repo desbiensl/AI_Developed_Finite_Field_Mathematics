@@ -1,4 +1,8 @@
 """Verify a recursive Lucas certificate using only Python's standard library."""
+
+if not __debug__:
+    raise RuntimeError("Run without -O or -OO: this verification program requires assertions.")
+
 from pathlib import Path
 import json
 from math import gcd, prod

@@ -1,4 +1,8 @@
 """Symbolic checks only: no elliptic-curve enumeration or statistical simulation."""
+
+if not __debug__:
+    raise RuntimeError("Run without -O or -OO: this verification program requires assertions.")
+
 import sympy as s
 x, r, aa = s.symbols('x r aa')
 bb = -r**3-aa*r

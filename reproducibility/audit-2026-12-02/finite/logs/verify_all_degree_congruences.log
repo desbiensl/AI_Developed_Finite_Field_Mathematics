@@ -1,0 +1,20 @@
+{
+  "all_passed": true,
+  "counts": {
+    "characteristic_polynomials": 2678,
+    "diagonal_mod2_checks": 293500,
+    "largest_integer_bits": 125,
+    "generic_sign_matrices": 2326,
+    "diagonal_mod4_checks": 41000,
+    "diagonal_mod8_checks": 18600,
+    "elliptic_raw_moment_checks": 7040,
+    "elliptic_models": 352,
+    "d_2": 179,
+    "epsilon_1": 200,
+    "zero_function_models": 3,
+    "d_4": 45,
+    "d_1": 128,
+    "epsilon_-1": 152
+  },
+  "elapsed_seconds": 5.463
+}

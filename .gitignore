@@ -16,3 +16,6 @@ build/
 __pycache__/
 *.pyc
 .venv/
+node_modules/
+# Preserve the deliberately archived release verification logs.
+!reproducibility/audit-2026-12-02/**/*.log

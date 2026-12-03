@@ -1,7 +1,32 @@
 # Reproducible arithmetic, algebraic and small-field checks
 
-The suite has 15 checker scripts: seven original programs, three November 2
-companions, four November 27–29 research checkers and one December research checker.
+The suite has 16 checker scripts: seven original programs, three November 2
+companions, four November 27–29 research checkers and two December research checkers. The orchestration script is additional to those 16.
+
+## Run the complete suite without replacing historical evidence
+
+From the repository root:
+
+```sh
+python -m pip install -r computational-checks/requirements.txt
+python computational-checks/run_all_checks.py --jobs 2
+```
+
+The runner executes every checker at its full default scope in an isolated copy of the arithmetic sources and prime certificate. It writes commands, versions, source hashes, exit codes, result hashes, logs and comparisons with historical outputs under `build/finite-checks/`. It also requires all 16 scripts to reject `python -O`, which would otherwise disable assertion-based checks. For another run use a fresh `--output` path. The runner does not overwrite the committed result archives.
+
+The [2 December run](../reproducibility/audit-2026-12-02/finite/REPORT.json) passed all 16 checks and all 16 optimization guards with Python 3.12.16, NumPy 2.3.5 and SymPy 1.14.0. Differences from previous mathematical JSON results are limited to Python-version and elapsed-time metadata. Exact computations remain distinct from the documented numerical eigenvalue and Fourier comparisons.
+
+## December 2 all-degree arithmetic certificates
+
+`verify_all_degree_congruences.py` accompanies [Proposition 7 of supplement 10](../research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-7). It checks the diagonal Gram-power congruences modulo two and four, their skew-symmetric refinement modulo eight, characteristic-polynomial reduction modulo two, and the relation between full and compressed moments.
+
+Its [recorded output](../research/2026-11-29-individual-higher-moments/all_degree_congruences_results.json) covers 2,326 generic sign matrices and 352 elliptic models, even degrees 2–40, 2,678 characteristic polynomials and 7,040 full/compressed moment comparisons. Generic matrices exhaust both symmetry signs in sizes 1–5 and use 32 specified samples for each sign in sizes 6 and 8. Elliptic models exhaust nonsingular short curves over the fields of sizes 5, 7, 11 and 13, with 24 specified models over the field of size 25. Both signs and all rational two-torsion orders occur, including three zero-function cases. Python integers are used throughout; the largest observed value occupied 125 bits.
+
+```sh
+python computational-checks/verify_all_degree_congruences.py --output build/congruences.json
+```
+
+The generic matrix checks are independent of the elliptic-group implementation. The elliptic part reuses `verify_twist_torsion.py`, so it is not an independent field-arithmetic implementation. The written proof establishes the all-degree statement; finite tests alone do not.
 
 ## December 1 ordinate-character laws
 
@@ -140,7 +165,7 @@ This folder contains the **seven original assertion-based Python programs**, the
 
 ## Interpreter and packages
 
-The release rerun succeeded with **Python 3.13.5**, **SymPy 1.14.0**, and **NumPy 2.3.5**. Python 3.13 is recommended to reproduce these exact versions. A virtual environment is optional.
+The historical release rerun succeeded with **Python 3.13.5**, **SymPy 1.14.0**, and **NumPy 2.3.5**. Python 3.13 is recommended to reproduce these exact versions. A virtual environment is optional.
 
 ```sh
 python --version

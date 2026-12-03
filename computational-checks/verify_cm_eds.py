@@ -1,4 +1,8 @@
 """Exact review-stage checks. These do not verify geometric or complexity proofs."""
+
+if not __debug__:
+    raise RuntimeError("Run without -O or -OO: this verification program requires assertions.")
+
 import json
 from pathlib import Path
 from math import prod

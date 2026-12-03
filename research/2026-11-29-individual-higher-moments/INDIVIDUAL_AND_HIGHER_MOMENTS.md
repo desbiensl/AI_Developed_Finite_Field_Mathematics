@@ -2,7 +2,7 @@
 
 *Exact twist asymmetry, rational two-torsion, and all fixed higher moments*
 
-**Research supplement 10** · 29 November 2026
+**Research supplement 10** · 29 November 2026; revised 2 December 2026
 
 **Curator** Louis Desbiens\
 **Mathematical development** OpenAI’s ChatGPT\
@@ -11,7 +11,7 @@
 
 ## Abstract
 
-A weighted trace identity gives the difference between the fourth Fourier moments of a curve and its quadratic twist. Local monodromy bounds the correction and yields an individual fourth-moment limit for the allowed characters. A separate convolution argument gives Catalan limits for all fixed even moments, vanishing limits for the odd moments, and uniform compact support. Together these yield a proposed semicircle law for each allowed spectrum, for both signs of the quadratic character at $`-1`$ and every rational two-torsion order in characteristic greater than three.
+A weighted trace identity gives the difference between the fourth Fourier moments of a curve and its quadratic twist. Local monodromy bounds the correction and yields an individual fourth-moment limit for the allowed characters. A separate convolution argument gives Catalan limits for all fixed even moments, vanishing limits for the odd moments, and uniform compact support. Together these yield a proposed semicircle law for each allowed spectrum, for both signs of the quadratic character at $`-1`$ and every rational two-torsion order in characteristic greater than three. An additional elementary argument proves exact congruences for every even moment and a characteristic-polynomial certificate for the compressed signed matrix.
 
 **Keywords** elliptic Fourier transform, quadratic characters, torsion, Catalan moments, semicircle law.
 
@@ -81,7 +81,7 @@ Set $`\gamma=1`$ if $`\varepsilon=1`$ and $`\gamma=-i`$ if $`\varepsilon=-1`$. T
 ```math
 X_E(\psi)=\frac{\gamma S_E(\psi)}{\sqrt{dq}},\qquad
 Y_E(\psi)=\frac{\gamma S_E(\psi)}{\sqrt{dn}}\quad(n\gt 0).
-\tag{1}
+\qquad\text{(1)}
 ```
 
 The $`X`$ scale is convenient for the uniform higher-moment bounds. The $`Y`$ scale has exact variance one on each individual allowed spectrum. Both have mean zero, and
@@ -89,7 +89,7 @@ The $`X`$ scale is convenient for the uniform higher-moment bounds. The $`Y`$ sc
 ```math
 \mathbb E_{\mathscr A_\kappa}X_E^2=\frac nq,
 \qquad \mathbb E_{\mathscr A_\kappa}Y_E^2=1.
-\tag{2}
+\qquad\text{(2)}
 ```
 
 Hasse's bound gives $`n=q+O(\sqrt q)`$ uniformly for $`d\le4`$. If $`n=0`$, the entire observable is zero and the unit-variance scale does not exist; the $`X`$ scale and all unnormalized identities remain defined. Such cases cannot occur for $`q\gt 9`$.
@@ -118,13 +118,13 @@ Define the weighted corrections
 
 ```math
 W_S(E)=\sum_{u\in U}h(u)A(u)B_S(u),\qquad S\in D,
-\tag{3}
+\qquad\text{(3)}
 ```
 
 ```math
 J_0(E)=\sum_{u\in U}h(u)(A(u)^2-q),\qquad
 \mathcal J(E)=J_0(E)+\sum_{S\in D,\ S\ne O}W_S(E).
-\tag{4}
+\qquad\text{(4)}
 ```
 
 Since $`\sum_Uh=-t`$, one has $`W_O=-qt+J_0`$. Every $`W_S`$, $`J_0`$, and $`\mathcal J`$ changes sign under quadratic twisting, with parameters and root labels transported by multiplication by $`\delta`$.
@@ -136,14 +136,14 @@ Since $`\sum_Uh=-t`$, one has $`W_O=-qt+J_0`$. Every $`W_S`$, $`J_0`$, and $`\ma
 ```math
 \Delta_4(E):=M_4(E)-M_4(E^{(\delta)})
 =-4dst+2d\sum_{S\in D}W_S(E),
-\tag{5}
+\qquad\text{(5)}
 ```
 
 or equivalently
 
 ```math
 \boxed{\Delta_4(E)=-2d(2s+q)t+2d\mathcal J(E).}
-\tag{6}
+\qquad\text{(6)}
 ```
 
 **Proof.** The torsion transformation preserves $`h`$, since
@@ -183,7 +183,7 @@ This proves (5); substituting $`W_O=-qt+J_0`$ proves (6).
 \lvert W_S(E)\rvert\le8q^{3/2},\qquad
 \lvert J_0(E)\rvert\le6q^{3/2},\qquad
 \lvert\mathcal J(E)\rvert\le(8d-2)q^{3/2}.
-\tag{7}
+\qquad\text{(7)}
 ```
 
 Consequently
@@ -192,7 +192,7 @@ Consequently
 \boxed{\lvert\Delta_4(E)\rvert
 \le2d(2s+q)\lvert t\rvert+2d(8d-2)q^{3/2}
 \le(16d^2+8d)q^{3/2}.}
-\tag{8}
+\qquad\text{(8)}
 ```
 
 **Proof.** Let $`\mathscr U`$ be the open complement in $`\mathbf P^1_k`$ of the three geometric roots of $`g`$ and the point at infinity. It has four geometric punctures, regardless of the splitting of $`g`$. The smooth family $`H_u`$ gives a rank-two lisse sheaf $`\mathcal V`$ of weight one with trace $`A(u)`$. Its local models, checked explicitly in [1], have tame unipotent inertia at each finite root and scalar quadratic inertia $`-I`$ at infinity.
@@ -237,10 +237,10 @@ The trace formula and Deligne's weight bound [4] bound each of the eight eigenva
 For $`W_O`$, use $`\mathcal L_g\otimes\mathcal V^{\otimes2}`$. Its inertia at infinity is $`-I`$, so the same argument applies. To sharpen the diagonal, use
 
 ```math
-\mathcal V^{\otimes2}=\operatorname{Sym}^2\mathcal V\oplus\mathbf Q_\ell(-1).
+\mathcal V^{\otimes2}=\mathop{\mathrm{Sym}}\nolimits^2\mathcal V\oplus\mathbf Q_\ell(-1).
 ```
 
-The symmetric-square trace is $`A(u)^2-q`$. The rank-three sheaf $`\mathcal L_g\otimes\operatorname{Sym}^2\mathcal V`$ has zero geometric coinvariants and is tame on the same four-punctured line. Its $`H_c^1`$ has dimension six, proving the bound for $`J_0`$. Summation gives the bound for $`\mathcal J`$. Finally use $`\lvert t\rvert\le2\sqrt q`$ and $`s\le q`$ in (6).
+The symmetric-square trace is $`A(u)^2-q`$. The rank-three sheaf $`\mathcal L_g\otimes\mathop{\mathrm{Sym}}\nolimits^2\mathcal V`$ has zero geometric coinvariants and is tame on the same four-punctured line. Its $`H_c^1`$ has dimension six, proving the bound for $`J_0`$. Summation gives the bound for $`\mathcal J`$. Finally use $`\lvert t\rvert\le2\sqrt q`$ and $`s\le q`$ in (6).
 
 This proof uses the trace formula, the tame Euler-characteristic formula, and weights. It does not depend on the convolution group identified later.
 
@@ -257,7 +257,7 @@ Combining this with (6) gives the exact individual identity
 
 ```math
 \boxed{M_4(E)=d\bigl(s(2s+d)-(2s+q)t+\mathcal Z(E)+\mathcal J(E)\bigr).}
-\tag{9}
+\qquad\text{(9)}
 ```
 
 For odd group order, $`d=1`$, $`s=q`$, and the formula becomes particularly simple:
@@ -265,7 +265,7 @@ For odd group order, $`d=1`$, $`s=q`$, and the formula becomes particularly simp
 ```math
 \boxed{M_4(E)=2q^2+q-3qt+J_0(E),\qquad
 \lvert J_0(E)\rvert\le6q^{3/2}.}
-\tag{10}
+\qquad\text{(10)}
 ```
 
 <a id="result-3"></a>
@@ -276,7 +276,7 @@ For odd group order, $`d=1`$, $`s=q`$, and the formula becomes particularly simp
 \mathbb E Y_E^4
 =2+\frac{ds+(2n-q)t+\mathcal R(E)}{n^2},\qquad
 \mathcal R(E)=\mathcal Z(E)+\mathcal J(E),
-\tag{11}
+\qquad\text{(11)}
 ```
 
 and
@@ -284,7 +284,7 @@ and
 ```math
 \boxed{\left|\mathbb E Y_E^4-2\right|
 \le\frac{ds+\lvert2n-q\rvert\lvert t\rvert+(16d-10)q^{3/2}}{n^2}.}
-\tag{12}
+\qquad\text{(12)}
 ```
 
 In particular $`\mathbb E Y_E^4=2+O(q^{-1/2})`$ uniformly, without twist averaging.
@@ -305,17 +305,17 @@ The previous compression gives an $`m`$ by $`m`$ matrix $`K`$ with zero diagonal
 
 ```math
 H=KK^{\mathsf T},\qquad R=H-(m-1)I,\qquad
-Q=\frac1m\operatorname{tr}(H^2)=M_4(E)/d^3.
+Q=\frac1m\mathop{\mathrm{tr}}\nolimits(H^2)=M_4(E)/d^3.
 ```
 
 The diagonal of $`R`$ is zero. All even moments satisfy the exact finite identity
 
 ```math
-M_{2r}(E)=\frac{d^{2r-1}}m\operatorname{tr}(H^r).
-\tag{13}
+M_{2r}(E)=\frac{d^{2r-1}}m\mathop{\mathrm{tr}}\nolimits(H^r).
+\qquad\text{(13)}
 ```
 
-Signed translations on $`G/D`$ commute with $`H`$ and act transitively on its coordinates. All diagonal entries of $`H^r`$ are therefore the same integer. Consequently $`Q_r=\operatorname{tr}(H^r)/m`$ is an integer and
+Signed translations on $`G/D`$ commute with $`H`$ and act transitively on its coordinates. All diagonal entries of $`H^r`$ are therefore the same integer. Consequently $`Q_r=\mathop{\mathrm{tr}}\nolimits(H^r)/m`$ is an integer and
 
 ```math
 d^{2r-1}\mid M_{2r}(E)\qquad(r\ge1).
@@ -325,30 +325,30 @@ This exact divisibility holds in every degree, independently of the asymptotic a
 
 <a id="result-4"></a>
 
-**Proposed Proposition 4.** If $`T_3=\operatorname{tr}(R^3)/m`$, then
+**Proposed Proposition 4.** If $`T_3=\mathop{\mathrm{tr}}\nolimits(R^3)/m`$, then
 
 ```math
 M_6(E)=d^5\bigl(3(m-1)Q-2(m-1)^3+T_3\bigr).
-\tag{14}
+\qquad\text{(14)}
 ```
 
 At the $`X`$ scale, write $`v=n/q`$, $`\nu_j=\mathbb E X_E^j`$, and
 
 ```math
-\theta_3=\frac{d^3}{q^3m}\operatorname{tr}(R^3),\qquad
-\theta_4=\frac{d^4}{q^4m}\operatorname{tr}(R^4).
+\theta_3=\frac{d^3}{q^3m}\mathop{\mathrm{tr}}\nolimits(R^3),\qquad
+\theta_4=\frac{d^4}{q^4m}\mathop{\mathrm{tr}}\nolimits(R^4).
 ```
 
 Expanding powers of $`(m-1)I+R`$ gives exactly
 
 ```math
 \nu_6=3v\nu_4-2v^3+\theta_3,
-\tag{15}
+\qquad\text{(15)}
 ```
 
 ```math
 \nu_8=4v\nu_6-6v^2\nu_4+3v^4+\theta_4.
-\tag{16}
+\qquad\text{(16)}
 ```
 
 Since $`v\to1`$ and $`\nu_4\to2`$, the Catalan limits $`\nu_6\to5`$ and $`\nu_8\to14`$ require $`\theta_3\to1`$ and $`\theta_4\to3`$. The triangle term in (15) has a main contribution. Declaring all off-diagonal triple correlations negligible would incorrectly give the sixth-moment limit four. The argument below supplies the structure responsible for these nonzero residual limits.
@@ -357,7 +357,7 @@ Since $`v\to1`$ and $`\nu_4\to2`$, the Catalan limits $`\nu_6\to5`$ and $`\nu_8\
 
 This section uses geometric convolution on the elliptic curve, not a Sato--Tate theorem for the auxiliary parameter $`u`$. The character variable $`\psi\in\widehat{E(k)}`$ and the parameter variable $`u\in U`$ define different averaging problems.
 
-Let $`j:U_E\to E`$ denote the inclusion of the complement $`U_E`$ of the four geometric two-torsion points. Work over an algebraic closure with $`\overline{\mathbf Q}_\ell`$ coefficients, $`\ell\ne\operatorname{char}(k)`$, and set
+Let $`j:U_E\to E`$ denote the inclusion of the complement $`U_E`$ of the four geometric two-torsion points. Work over an algebraic closure with $`\overline{\mathbf Q}_\ell`$ coefficients, $`\ell\ne\mathop{\mathrm{char}}\nolimits(k)`$, and set
 
 ```math
 \mathcal A=j_{!*}\mathcal K_y[1].
@@ -371,17 +371,17 @@ The inputs from Collas--Dettweiler--Reiter--Sawin [3, Section 1.2] are precise:
 - Lemma 1.2.4 gives the rank identity
 
 ```math
-\operatorname{rk}(\mathcal K*\mathcal L)
-=\operatorname{rk}(\mathcal K)\chi(\mathcal L)
-+\chi(\mathcal K)\operatorname{rk}(\mathcal L).
-\tag{17}
+\mathop{\mathrm{rk}}\nolimits(\mathcal K*\mathcal L)
+=\mathop{\mathrm{rk}}\nolimits(\mathcal K)\chi(\mathcal L)
++\chi(\mathcal K)\mathop{\mathrm{rk}}\nolimits(\mathcal L).
+\qquad\text{(17)}
 ```
 
 - Lemma 1.2.5 identifies objects with finite convolution group as sums of torsion-point skyscrapers. The proof of Lemma 1.2.6 relates the connected-component commutant to translation self-twists.
 
 These statements are made over an arbitrary algebraically closed field with $`\ell`$ different from its characteristic. The paper's later switch to complex topology occurs after these lemmas. No characteristic-zero-only assertion is being imported here.
 
-Weights, middle-extension stalk bounds, and proper-pushforward purity use [4] and the perverse formalism reviewed in [5, Appendix A]. The arithmetic semisimplicity and purity statement of [5, Theorem 3.32] applies to the normalized geometrically simple object below and its generated category. A general equidistribution theorem is not used to bypass the example's arithmetic component.
+Weights, middle-extension stalk bounds, and proper-pushforward purity use [4] and the perverse formalism reviewed in [5, Appendix A]. The arithmetic semisimplicity and purity statement of [5, Theorem 3.33] applies to the normalized geometrically simple object below and its generated category. A general equidistribution theorem is not used to bypass the example's arithmetic component.
 
 ### Identifying the geometric group
 
@@ -407,13 +407,13 @@ A_T h=\epsilon_T(h)hA_T.
 
 Therefore $`\mathcal H^\circ`$ centralizes the quaternion action and acts only on $`W`$.
 
-The representation $`\operatorname{End}_{\mathcal H^\circ}(V)`$ factors through a finite group. The finite-object lemma makes it a sum of torsion-skyscraper characters. Simplicity gives multiplicity one exactly for stabilizing translations. There are four, hence
+The representation $`\mathop{\mathrm{End}}\nolimits_{\mathcal H^\circ}(V)`$ factors through a finite group. The finite-object lemma makes it a sum of torsion-skyscraper characters. Simplicity gives multiplicity one exactly for stabilizing translations. There are four, hence
 
 ```math
-\dim\operatorname{End}_{\mathcal H^\circ}(V)=4.
+\dim\mathop{\mathrm{End}}\nolimits_{\mathcal H^\circ}(V)=4.
 ```
 
-Since this endomorphism space is $`\operatorname{End}(\rho)\otimes\operatorname{End}_{\mathcal H^\circ}(W)`$, the latter factor consists of scalars. The connected reductive group consequently acts irreducibly on $`W`$.
+Since this endomorphism space is $`\mathop{\mathrm{End}}\nolimits(\rho)\otimes\mathop{\mathrm{End}}\nolimits_{\mathcal H^\circ}(W)`$, the latter factor consists of scalars. The connected reductive group consequently acts irreducibly on $`W`$.
 
 Choose $`\zeta^2=-1`$ geometrically and let $`\nu(x,z)=(x,\zeta z)`$ lift inversion. On $`V`$, $`J=\nu^*`$ has $`J^2=-I`$ and commutes with $`Q_8`$. If $`\Omega`$ is cup product, then
 
@@ -435,7 +435,7 @@ Indeed, remove an inner automorphism of the second factor; the remaining operato
 
 ```math
 \boxed{\mathcal H=(Q_8\times SL_2)/\langle(-1,-I)\rangle.}
-\tag{18}
+\qquad\text{(18)}
 ```
 
 This is the convolution group; the original rank-one local system still has ordinary local monodromy of order two. These are different uses of the word monodromy.
@@ -445,7 +445,7 @@ This is the convolution group; the original rank-one local system still has ordi
 Put $`c=-\gamma/\sqrt q`$, so $`c^2=\varepsilon/q`$, and define
 
 ```math
-\mathcal M=\mathcal A\otimes\operatorname{const}(c).
+\mathcal M=\mathcal A\otimes\mathop{\mathrm{const}}\nolimits(c).
 ```
 
 Its trace function is $`\gamma f/\sqrt q`$ and its weight is zero. Frobenius satisfies $`FJ=\varepsilon JF`$, while cup product has multiplier $`q`$. Therefore
@@ -472,13 +472,13 @@ In $`\rho\otimes\rho`$, the four one-dimensional characters of $`Q_8/\lbrace\pm1
 
 It is Frobenius-stable, has Tannakian dimension four, and its Frobenius on $`W\otimes W`$ is exactly $`B_0\otimes B_0`$, because $`\det A_0=1`$.
 
-The torsion labels can be fixed explicitly. Identify $`\rho\otimes\rho`$ with $`\operatorname{End}(\rho)`$ using its invariant alternating form. The invariant line is the scalar identity, and the line indexed by nonzero $`S`$ is spanned by $`\rho(\sigma_S)`$. Conjugation by $`\sigma_T`$ acts on it through the commutator character $`e_2(T,S)`$, the two-Weil pairing. Equivalently, the self-twist relation identifies this line with the finite character attached to $`\delta_S`$. Thus the sector with this label is geometrically $`\delta_S*\mathcal B`$, not a translate with an unspecified torsion label.
+The torsion labels can be fixed explicitly. Identify $`\rho\otimes\rho`$ with $`\mathop{\mathrm{End}}\nolimits(\rho)`$ using its invariant alternating form. The invariant line is the scalar identity, and the line indexed by nonzero $`S`$ is spanned by $`\rho(\sigma_S)`$. Conjugation by $`\sigma_T`$ acts on it through the commutator character $`e_2(T,S)`$, the two-Weil pairing. Equivalently, the self-twist relation identifies this line with the finite character attached to $`\delta_S`$. Thus the sector with this label is geometrically $`\delta_S*\mathcal B`$, not a translate with an unspecified torsion label.
 
 Their ranks are equal by translation. Formula (17) gives rank eight for $`\mathcal M*\mathcal M`$, hence
 
 ```math
-\chi(\mathcal B)=4,\qquad\operatorname{rk}(\mathcal B)=2.
-\tag{19}
+\chi(\mathcal B)=4,\qquad\mathop{\mathrm{rk}}\nolimits(\mathcal B)=2.
+\qquad\text{(19)}
 ```
 
 There is an arithmetic point that a geometric isomorphism alone does not settle. Each sector has two simple constituents, so an unspecified scalar on its punctual part need not automatically describe its nonpunctual part. Here the factorization $`F=A_0\otimes B_0`$ does settle it: on a rational character line of $`\rho\otimes\rho`$, $`A_0\otimes A_0`$ acts by one scalar $`a_S`$, multiplying the **whole** $`W\otimes W`$ block.
@@ -489,7 +489,7 @@ There is a direct calculation of this scalar. If $`S=(e,0)`$ is rational, the li
 c_e^q/c_e=(-g'(e))^{(q-1)/2}=\kappa(S).
 ```
 
-Frobenius therefore conjugates the lift operator by $`F_{\mathcal M}A_SF_{\mathcal M}^{-1}=\kappa(S)A_S`$. Under the preceding identification with $`\operatorname{End}(\rho)`$, $`A_0\otimes A_0`$ acts by conjugation. Its eigenvalue on the $`S`$-line is exactly $`\kappa(S)`$, while on the identity line it is one. This determines $`a_S`$ on the entire sector.
+Frobenius therefore conjugates the lift operator by $`F_{\mathcal M}A_SF_{\mathcal M}^{-1}=\kappa(S)A_S`$. Under the preceding identification with $`\mathop{\mathrm{End}}\nolimits(\rho)`$, $`A_0\otimes A_0`$ acts by conjugation. Its eigenvalue on the $`S`$-line is exactly $`\kappa(S)`$, while on the identity line it is one. This determines $`a_S`$ on the entire sector.
 
 The punctual constituent provides a separate normalization check. On the addition fiber $`P+(S-P)=S`$, the raw Kummer product is geometrically constant with Frobenius scalar $`\varepsilon\kappa(S)`$. For $`S=(e,0)`$,
 
@@ -503,7 +503,7 @@ Write $`b(T)=t_{\mathcal B}(T)`$. Nonrational sectors are permuted by Frobenius 
 
 ```math
 \boxed{\frac{C_E(T)}q=\sum_{S\in D}\kappa(S)b(T-S).}
-\tag{20}
+\qquad\text{(20)}
 ```
 
 Fourier transformation gives
@@ -511,7 +511,7 @@ Fourier transformation gives
 ```math
 \frac{\lvert S_E(\psi)\rvert^2}q
 =d\,\mathbf1_{\mathscr A_\kappa}(\psi)\widehat b(\psi).
-\tag{21}
+\qquad\text{(21)}
 ```
 
 In particular $`\widehat b(\psi)=X_E(\psi)^2`$ on the allowed set. This is the bridge from the geometric square sector to the finite spectra, including the even-order cases.
@@ -526,7 +526,7 @@ Let $`C_r=\binom{2r}{r}/(r+1)`$ be the Catalan number and let $`\nu_j(E)=\mathbb
 
 ```math
 \boxed{\lvert S_E(\psi)\rvert\le2\sqrt{dq},}
-\tag{22}
+\qquad\text{(22)}
 ```
 
 and for every integer $`r\ge1`$,
@@ -534,7 +534,7 @@ and for every integer $`r\ge1`$,
 ```math
 \boxed{\left|\nu_{2r}(E)-C_r\right|
 \le\frac{2rd\,4^{r-1}}{\sqrt q}.}
-\tag{23}
+\qquad\text{(23)}
 ```
 
 For $`r\ge0`$,
@@ -542,7 +542,7 @@ For $`r\ge0`$,
 ```math
 \boxed{\left|\nu_{2r+1}(E)\right|
 \le\frac{\sqrt d\,(2r+1)4^r}{\sqrt q}.}
-\tag{24}
+\qquad\text{(24)}
 ```
 
 The mean is exactly zero. If $`\varepsilon=-1`$, all odd moments are exactly zero. If $`\varepsilon=1`$, an error estimate is needed; finite odd moments need not vanish.
@@ -561,7 +561,7 @@ Arithmetic Frobenius acts as $`B_0^{\otimes2r}`$ and acts trivially on these inv
 The rank formula gives
 
 ```math
-\operatorname{rk}(\mathcal B^{*r})=2r4^{r-1}.
+\mathop{\mathrm{rk}}\nolimits(\mathcal B^{*r})=2r4^{r-1}.
 ```
 
 Proper convolution preserves purity and property P makes the convolution perverse. A nonpunctual pure weight-zero middle extension on a curve has its stalk in degree $`-1`$, of dimension at most the generic rank and of weights at most $`-1`$. Its contribution at a rational point consequently has absolute value at most the rank divided by $`\sqrt q`$.
@@ -570,7 +570,7 @@ Projection onto the allowed character coset, together with (21), gives the exact
 
 ```math
 \nu_{2r}(E)=\sum_{S\in D}\kappa(S)t_{\mathcal B^{*r}}(S).
-\tag{25}
+\qquad\text{(25)}
 ```
 
 Only $`S=O`$ supplies the punctual term $`C_r`$. Summing the rank bounds at the $`d`$ points proves (23).
@@ -579,7 +579,7 @@ Only $`S=O`$ supplies the punctual term $`C_r`$. Summing the rank bounds at the 
 
 ```math
 \nu_{2r+1}(E)=\sqrt d\,t_{\mathcal M*\mathcal B^{*r}}(O).
-\tag{26}
+\qquad\text{(26)}
 ```
 
 Its geometric representation is $`\rho\otimes W^{\otimes(2r+1)}`$, with no $`SL_2`$ invariants and hence no punctual constituents. Its generic rank is $`(2r+1)4^r`$, including $`r=0`$. The same weight estimate proves (24). Finally $`f(-P)=\varepsilon f(P)`$ pairs opposite spectral values when $`\varepsilon=-1`$, making all odd moments vanish exactly in that case.
@@ -605,7 +605,7 @@ For $`n\gt 0`$, $`Y_E=\sqrt{q/n}\,X_E`$. Therefore
 \left|\mathbb E Y_E^{2r}-C_r\right|
 \le\left(\frac qn\right)^r\frac{2rd4^{r-1}}{\sqrt q}
 +C_r\left|\left(\frac qn\right)^r-1\right|.
-\tag{27}
+\qquad\text{(27)}
 ```
 
 Odd moments have the analogous factor $`(q/n)^{(2r+1)/2}`$. Hasse's bound makes every fixed moment converge uniformly at order $`q^{-1/2}`$ also at exact individual unit variance. Equation (12) is a separate, more arithmetic fourth-moment estimate.
@@ -619,7 +619,7 @@ Odd moments have the analogous factor $`(q/n)^{(2r+1)/2}`$. Hasse's bound makes 
 ```math
 d\mu_{\mathrm{sc}}(x)=\frac1{2\pi}\sqrt{4-x^2}\,
 \mathbf1_{[-2,2]}(x)\,dx.
-\tag{28}
+\qquad\text{(28)}
 ```
 
 The same holds at exact individual unit variance. No averaging over curves, twists, or primes is required. Rational two-torsion order may vary along the sequence.
@@ -631,7 +631,7 @@ For the full spectrum at scale $`\sqrt q`$, the empirical measure satisfies an e
 ```math
 \left(1-\frac1d\right)\delta_0
 +\frac1d\,(x\mapsto\sqrt d\,x)_*\mu_{\mathrm{sc}}.
-\tag{29}
+\qquad\text{(29)}
 ```
 
 Its even moments tend to $`d^{r-1}C_r`$. In particular the full-spectrum fourth, sixth, and eighth limits are $`(2,5,14)`$ for $`d=1`$, $`(4,20,112)`$ for $`d=2`$, and $`(8,80,896)`$ for $`d=4`$. The forced atom is part of the conclusion, rather than an exception to ignore.
@@ -640,13 +640,13 @@ Its even moments tend to $`d^{r-1}C_r`$. In particular the full-spectrum fourth,
 
 There is a useful refinement with polynomial rather than exponential growth in the degree of the test polynomial. Let $`U_j`$ denote the Chebyshev polynomial of the second kind, normalized by $`U_0=1`$, $`U_1(x)=2x`$.
 
-For positive even $`j`$, the object corresponding to $`1\otimes\operatorname{Sym}^jW`$ has rank
+For positive even $`j`$, the object corresponding to $`1\otimes\mathop{\mathrm{Sym}}\nolimits^jW`$ has rank
 
 ```math
 R_j=\frac{j(j+1)(j+2)}{12}.
 ```
 
-For odd $`j`$, the object corresponding to $`\rho\otimes\operatorname{Sym}^jW`$ has rank
+For odd $`j`$, the object corresponding to $`\rho\otimes\mathop{\mathrm{Sym}}\nolimits^jW`$ has rank
 
 ```math
 R'_j=\frac{j(j+1)(j+2)}6.
@@ -666,17 +666,117 @@ There are no punctual constituents for positive $`j`$. Thus
 \left|\mathbb E U_j(X_E/2)\right|
 \le\frac{d\,j(j+1)(j+2)}{12\sqrt q}
 \quad(j=2,4,6,\ldots),
-\tag{30}
+\qquad\text{(30)}
 ```
 
 ```math
 \left|\mathbb E U_j(X_E/2)\right|
 \le\frac{\sqrt d\,j(j+1)(j+2)}{6\sqrt q}
 \quad(j=1,3,5,\ldots).
-\tag{31}
+\qquad\text{(31)}
 ```
 
-These estimates suggest a route to quantitative distributional discrepancy. No explicit Kolmogorov-distance rate is claimed here.
+The [1 December supplement](../2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-1) derives an explicit discrepancy estimate from these Chebyshev bounds; the derivation inherits their geometric hypotheses.
+
+## Arithmetic certificates in every even degree
+
+The finite checker recorded parity and congruence patterns through degree twelve. The following argument proves those patterns in every even degree. It uses the signed quotient matrix from the preceding sections and introduces no additional geometric or asymptotic hypothesis. These elementary deductions are included to make the experimental checks auditable; no claim of historical novelty is intended.
+
+<a id="result-7"></a>
+
+**Proposed Proposition 7 (all-degree moment congruences).** Retain $`m=N/d`$, $`K_{A,B}=f(r_A-r_B)`$ and $`H=KK^{\mathsf T}`$. Set $`c=m-1`$. For every integer $`r\ge1`$, the integer
+
+```math
+Q_r=\frac{M_{2r}(E)}{d^{2r-1}}
+    =\frac1m\mathop{\mathrm{tr}}\nolimits(H^r)
+    =(H^r)_{A,A}
+```
+
+is independent of the chosen coset $`A`$, and satisfies
+
+```math
+Q_r\equiv c\pmod2.
+```
+
+If $`m`$ is even, then
+
+```math
+Q_r\equiv c^r\pmod4.
+```
+
+If additionally $`\varepsilon=-1`$, the stronger congruence holds:
+
+```math
+Q_r\equiv c^r\pmod8.
+```
+
+The characteristic polynomial of $`K`$ has the following coefficientwise reduction in $`\mathbf F_2[z]`$:
+
+```math
+\det(zI-K)\equiv
+\begin{cases}
+ (z+1)^m,&m\text{ even},\\[0pt]
+ z(z+1)^{m-1},&m\text{ odd}.
+\end{cases}
+```
+
+In particular the even-size determinant is odd. At odd size the algebraic multiplicity of a zero eigenvalue is at most one, in agreement with the earlier exact Fourier zero-count theorem.
+
+**Proof.** The signed translations on $`G/D`$ commute with $`H`$ and act transitively on the coset coordinates. Conjugating by such a signed permutation leaves each diagonal entry of a matrix power unchanged up to permutation. Therefore all diagonal entries of $`H^r`$ are the same integer. Equation (13) identifies that integer with $`Q_r`$. This proves integrality and the asserted relation with the Fourier moment without division in a finite field.
+
+Let $`J`$ be the $`m`$ by $`m`$ all-ones matrix. Since $`K`$ has zero diagonal and signs off the diagonal,
+
+```math
+K\equiv J-I\pmod2,\qquad J^2=mJ.
+```
+
+If $`m`$ is even, $`H\equiv I\pmod2`$. If $`m`$ is odd, $`H\equiv J+I\pmod2`$, and $`J+I`$ is idempotent with zero diagonal. Taking positive powers proves $`Q_r\equiv m-1\pmod2`$ in both cases.
+
+Now let $`m`$ be even. The diagonal of $`H`$ equals $`c`$, and each off-diagonal entry is a sum of $`m-2`$ signs, hence is even. Write
+
+```math
+H=cI+2B,
+```
+
+where $`B`$ is a symmetric integer matrix with zero diagonal. The binomial expansion, valid because $`cI`$ commutes with $`B`$, gives
+
+```math
+(H^r)_{A,A}
+=c^r+\sum_{j=2}^{r}\binom rj c^{r-j}2^j(B^j)_{A,A}.
+```
+
+The sum is empty when $`r=1`$. Every term in the sum is divisible by four, proving the congruence modulo four.
+
+Suppose also $`\varepsilon=-1`$, so $`K`$ is skew-symmetric. Fix an index $`A`$ and conjugate $`K`$ by a diagonal sign matrix to make every off-diagonal entry in row $`A`$ equal to $`+1`$. This conjugation preserves skew-symmetry and every diagonal entry of every power of $`H`$ or $`B`$. In the switched matrix, for $`J_0\ne A`$,
+
+```math
+2B_{A,J_0}
+=H_{A,J_0}
+=\sum_{L\ne A,J_0}K_{J_0,L}.
+```
+
+Summing over $`J_0\ne A`$ gives zero, because the submatrix of $`K`$ obtained by deleting row and column $`A`$ is skew-symmetric. Consequently
+
+```math
+(B^2)_{A,A}
+=\sum_{J_0\ne A}B_{A,J_0}^{\,2}
+\equiv\sum_{J_0\ne A}B_{A,J_0}=0\pmod2.
+```
+
+In the binomial expansion, the term with $`j=2`$ is therefore divisible by eight; terms with $`j\ge3`$ already contain a factor eight. This proves the stronger congruence for every $`r`$.
+
+Finally, the rank-one determinant identity for $`J`$ gives the polynomial identity
+
+```math
+\det\bigl((z+1)I-J\bigr)
+=(z+1)^{m-1}(z+1-m)
+```
+
+over the integers. Reducing its coefficients modulo two proves the characteristic-polynomial formula. A zero eigenvalue of algebraic multiplicity at least two over characteristic zero would force divisibility by $`z^2`$ before and after reduction; the displayed odd-size polynomial has only one factor $`z`$. At even size, evaluation at $`z=0`$ gives an odd determinant.
+
+All statements include $`m=1`$, when $`G=D`$, $`K=H=0`$ and every positive moment vanishes. At $`m=2`$, $`H=I`$, so the congruences hold with equality. For arbitrary symmetric or skew-symmetric sign matrices the same diagonal-power congruences remain valid; equality of all diagonal entries, and hence the integer formula involving $`\mathop{\mathrm{tr}}\nolimits(H^r)/m`$, uses the elliptic signed-translation symmetry.
+
+These constraints are exact checks on finite arithmetic outputs. Satisfying them does not certify the complete value of a moment, the elliptic group implementation, or any limiting distribution.
 
 ## Finite verification and its limits
 
@@ -694,6 +794,8 @@ The recorded exact degrees are $`1,2,3,4,5,6,7,8,10,12`$. The computation enumer
 
 All assertions passed, including 656 separate dense-matrix comparisons and 7,806 exact integer convolutions. The largest intermediate bound was 9,929,170,944,000, below the signed 64-bit limit, while final raw moments reached 78 bits. The records include the sixth/eighth centered-residual identities, all-even divisibility through degree twelve, and additional congruence checks.
 
+**All-degree arithmetic certificates.** Proposition 7 gives a written proof for every positive degree parameter. The [dedicated checker](../../computational-checks/verify_all_degree_congruences.py) tests powers 1 through 20, corresponding to moment degrees 2 through 40, on 2,326 symmetric or skew-symmetric sign matrices and 352 elliptic models. It verifies 2,678 characteristic polynomials and 7,040 comparisons between full and compressed elliptic moments, with both character signs, all three rational two-torsion orders, and the zero-function cases. Every matrix calculation uses Python arbitrary-precision integers. The [recorded result](all_degree_congruences_results.json) separates these finite checks from the all-degree proof.
+
 Finite-field convergence is not uniformly close in the tested small examples. At $`q=1009`$, the sampled individual unit-variance sixth moments range approximately from 4.169 to 6.205, and the eighth moments from 10.434 to 19.880. Their limits are five and fourteen, but the conservative theorem bounds allow substantial error at this field size. For the supersingular model $`y^2=x^3+1`$ over $`\mathbf F_{25}`$, the earlier paired $`s`$-scale sixth/eighth moments are about 12.355 and 52.307; over $`\mathbf F_{625}`$ they become about 5.006 and 14.299. Other exceptional models still have sizable finite errors. These observations are retained in the data.
 
 Odd moments provide a useful sign check. Over $`\mathbf F_{13}`$, the model $`y^2=x^3+1`$ and its chosen twist have raw third moments 32 and 96. Thus twisting does not generally cancel odd moments when $`\varepsilon=1`$. The exact vanishing for $`\varepsilon=-1`$ was checked in all 1,158 such models.
@@ -705,15 +807,16 @@ To reproduce the recorded runs from the repository root:
 ```bash
 python computational-checks/verify_individual_fourth.py
 python computational-checks/verify_higher_moments.py
+python computational-checks/verify_all_degree_congruences.py
 ```
 
-The new research directory contains both JSON records, the higher-moment CSV, and the captured run summaries. Each JSON includes the source revision and hashes of the checker and shared arithmetic code.
+The new research directory contains the JSON records, the higher-moment CSV, and the captured run summaries. Each JSON includes the source revision and hashes of the checker and shared arithmetic code.
 
 The exact tests verify finite identities, not the general Tannakian group argument, purity, or a limiting law. The proof of Theorem 5 rests on the explicit geometric and arithmetic steps above and the cited published inputs. Separate AI review adds error checking but is not independent human certification.
 
 ### What remains for further research
 
-The two motivating mathematical questions now have concrete proposed answers: an individual fourth-moment theorem and an all-moment allowed-spectrum theorem. Remaining work includes independent specialist examination of the complete proof, a comprehensive priority search, sharper constants or cancellation estimates, and quantitative distributional discrepancy. The exact higher-moment residuals also invite formulas finer than the uniform asymptotic bounds.
+The two motivating mathematical questions now have concrete proposed answers: an individual fourth-moment theorem and an all-moment allowed-spectrum theorem. Remaining work includes independent specialist examination of the complete proof, a comprehensive priority search, sharper constants or cancellation estimates, and improvements to the quantitative discrepancy estimate in the 1 December supplement. The exact higher-moment residuals also invite formulas finer than the uniform asymptotic bounds.
 
 The standalone weighted fourth-moment proof remains useful even if a future review changes a step in the more demanding convolution argument. It should be evaluated on its own stated inputs.
 
@@ -727,7 +830,7 @@ The standalone weighted fourth-moment proof remains useful even if a future revi
 
 4. **P. Deligne.** *La conjecture de Weil. II.* Publications Mathématiques de l'IHÉS **52** (1980), 137--252. DOI: 10.1007/BF02684780. Theorem 3.3.1 and Corollary 3.3.4, with duality for proper purity. Original scan: <https://publications.ias.edu/sites/default/files/Number40.pdf>.
 
-5. **A. Forey, J. Fresán, E. Kowalski.** *Arithmetic Fourier transforms over finite fields: generic vanishing, convolution, and equidistribution.* arXiv:2109.11961v6, 8 September 2025; accepted for Astérisque. Theorem 3.32 and Appendix A clarify arithmetic semisimplicity, purity, weights, and trace conventions. No final published volume is asserted. <https://arxiv.org/abs/2109.11961>. Author text: <https://people.math.ethz.ch/~kowalski/convolution-equidistribution.pdf>.
+5. **A. Forey, J. Fresán, E. Kowalski.** *Arithmetic Fourier transforms over finite fields: generic vanishing, convolution, and equidistribution.* arXiv:2109.11961v6, 8 September 2025; accepted for Astérisque. Theorem 3.33 and Appendix A clarify arithmetic semisimplicity, purity, weights, and trace conventions. No final published volume is asserted. <https://arxiv.org/abs/2109.11961>. Author text: <https://people.math.ethz.ch/~kowalski/convolution-equidistribution.pdf>.
 
 6. **N. M. Katz.** *Elliptic convolution, $`G_2`$, and elliptic surfaces.* Astérisque **370** (2015), 197--205. DOI: 10.24033/ast.970. Sections 1--2 describe property P and character fiber functors. Its ready-made equidistribution statement has hypotheses that cannot be used to discard this example's finite arithmetic component. Author text: <https://web.math.princeton.edu/~nmk/laumon15.pdf>.
 

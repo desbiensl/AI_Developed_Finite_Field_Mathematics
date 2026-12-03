@@ -1,0 +1,317 @@
+{
+  "scope": "Finite prime-field and symbolic consistency checks, not a formal proof.",
+  "source_revision": "286d1c598fc63652b94f44b3cdfa9d4ab99bf1b8",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sympy": "1.14.0",
+  "max_prime": 43,
+  "symbolic": {
+    "Hessian_conjugacy_for_general_b": true,
+    "Hessian_Kummer_atom_scaling": true,
+    "Hessian_atom_preimage_identity": true,
+    "two_torsion_cubic_factor": true,
+    "nonzero_j_numerator_at_two_torsion": true,
+    "twist_fourth_moment_simplification": true
+  },
+  "hessian_toy_cycle": {
+    "p": 43,
+    "curve": [
+      0,
+      7
+    ],
+    "group_order": 31,
+    "isolated_cycle": [
+      10,
+      40,
+      37,
+      20,
+      38
+    ],
+    "rational_predecessor_counts": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "finite": {
+    "totals": {
+      "models": 7968,
+      "odd_models": 2744,
+      "even_models": 5224,
+      "noncyclic_odd_models": 78,
+      "non_two_torsion_shifts": 265248,
+      "two_torsion_shifts": 7704,
+      "full_parameter_trace_values": 93640,
+      "twist_comparisons": 2744,
+      "spectral_matrix_checks": 2744
+    },
+    "per_prime": [
+      {
+        "prime": 5,
+        "models": 20,
+        "odd_models": 8,
+        "even_models": 12,
+        "noncyclic_odd_models": 0,
+        "non_two_torsion_shifts": 84,
+        "two_torsion_shifts": 16,
+        "full_parameter_trace_values": 40,
+        "twist_comparisons": 8,
+        "spectral_matrix_checks": 8
+      },
+      {
+        "prime": 7,
+        "models": 42,
+        "odd_models": 16,
+        "even_models": 26,
+        "noncyclic_odd_models": 1,
+        "non_two_torsion_shifts": 258,
+        "two_torsion_shifts": 36,
+        "full_parameter_trace_values": 112,
+        "twist_comparisons": 16,
+        "spectral_matrix_checks": 16
+      },
+      {
+        "prime": 11,
+        "models": 110,
+        "odd_models": 40,
+        "even_models": 70,
+        "noncyclic_odd_models": 0,
+        "non_two_torsion_shifts": 1110,
+        "two_torsion_shifts": 100,
+        "full_parameter_trace_values": 440,
+        "twist_comparisons": 40,
+        "spectral_matrix_checks": 40
+      },
+      {
+        "prime": 13,
+        "models": 156,
+        "odd_models": 56,
+        "even_models": 100,
+        "noncyclic_odd_models": 2,
+        "non_two_torsion_shifts": 1884,
+        "two_torsion_shifts": 144,
+        "full_parameter_trace_values": 728,
+        "twist_comparisons": 56,
+        "spectral_matrix_checks": 56
+      },
+      {
+        "prime": 17,
+        "models": 272,
+        "odd_models": 96,
+        "even_models": 176,
+        "noncyclic_odd_models": 0,
+        "non_two_torsion_shifts": 4368,
+        "two_torsion_shifts": 256,
+        "full_parameter_trace_values": 1632,
+        "twist_comparisons": 96,
+        "spectral_matrix_checks": 96
+      },
+      {
+        "prime": 19,
+        "models": 342,
+        "odd_models": 120,
+        "even_models": 222,
+        "noncyclic_odd_models": 3,
+        "non_two_torsion_shifts": 6174,
+        "two_torsion_shifts": 324,
+        "full_parameter_trace_values": 2280,
+        "twist_comparisons": 120,
+        "spectral_matrix_checks": 120
+      },
+      {
+        "prime": 23,
+        "models": 506,
+        "odd_models": 176,
+        "even_models": 330,
+        "noncyclic_odd_models": 0,
+        "non_two_torsion_shifts": 11154,
+        "two_torsion_shifts": 484,
+        "full_parameter_trace_values": 4048,
+        "twist_comparisons": 176,
+        "spectral_matrix_checks": 176
+      },
+      {
+        "prime": 29,
+        "models": 812,
+        "odd_models": 280,
+        "even_models": 532,
+        "noncyclic_odd_models": 0,
+        "non_two_torsion_shifts": 22764,
+        "two_torsion_shifts": 784,
+        "full_parameter_trace_values": 8120,
+        "twist_comparisons": 280,
+        "spectral_matrix_checks": 280
+      },
+      {
+        "prime": 31,
+        "models": 930,
+        "odd_models": 320,
+        "even_models": 610,
+        "noncyclic_odd_models": 20,
+        "non_two_torsion_shifts": 27930,
+        "two_torsion_shifts": 900,
+        "full_parameter_trace_values": 9920,
+        "twist_comparisons": 320,
+        "spectral_matrix_checks": 320
+      },
+      {
+        "prime": 37,
+        "models": 1332,
+        "odd_models": 456,
+        "even_models": 876,
+        "noncyclic_odd_models": 24,
+        "non_two_torsion_shifts": 47988,
+        "two_torsion_shifts": 1296,
+        "full_parameter_trace_values": 16872,
+        "twist_comparisons": 456,
+        "spectral_matrix_checks": 456
+      },
+      {
+        "prime": 41,
+        "models": 1640,
+        "odd_models": 560,
+        "even_models": 1080,
+        "noncyclic_odd_models": 0,
+        "non_two_torsion_shifts": 65640,
+        "two_torsion_shifts": 1600,
+        "full_parameter_trace_values": 22960,
+        "twist_comparisons": 560,
+        "spectral_matrix_checks": 560
+      },
+      {
+        "prime": 43,
+        "models": 1806,
+        "odd_models": 616,
+        "even_models": 1190,
+        "noncyclic_odd_models": 28,
+        "non_two_torsion_shifts": 75894,
+        "two_torsion_shifts": 1764,
+        "full_parameter_trace_values": 26488,
+        "twist_comparisons": 616,
+        "spectral_matrix_checks": 616
+      }
+    ],
+    "examples": [
+      {
+        "p": 7,
+        "a": 0,
+        "b": 2,
+        "N": 9,
+        "trace": -1,
+        "nonsquare": 3,
+        "twist_a": 0,
+        "twist_b": 5,
+        "twist_N": 7,
+        "M4": 168,
+        "twist_M4": 42,
+        "sum_M4": 210,
+        "normalized_equal_mixture_fourth": 2.142857142857143
+      },
+      {
+        "p": 31,
+        "a": 0,
+        "b": 7,
+        "N": 21,
+        "trace": 11,
+        "nonsquare": 3,
+        "twist_a": 0,
+        "twist_b": 3,
+        "twist_N": 43,
+        "M4": 756,
+        "twist_M4": 3150,
+        "sum_M4": 3906,
+        "normalized_equal_mixture_fourth": 2.032258064516129
+      },
+      {
+        "p": 43,
+        "a": 0,
+        "b": 7,
+        "N": 31,
+        "trace": 13,
+        "nonsquare": 2,
+        "twist_a": 0,
+        "twist_b": 13,
+        "twist_N": 57,
+        "M4": 2274,
+        "twist_M4": 5208,
+        "sum_M4": 7482,
+        "normalized_equal_mixture_fourth": 2.0232558139534884
+      }
+    ],
+    "even_order_counterexamples": [
+      {
+        "p": 5,
+        "a": 3,
+        "b": 0,
+        "N": 10,
+        "rational_two_torsion": 2,
+        "shift": [
+          0,
+          0
+        ],
+        "correlation": -8,
+        "Hasse_square_bound": 20
+      },
+      {
+        "p": 5,
+        "a": 4,
+        "b": 1,
+        "N": 8,
+        "rational_two_torsion": 2,
+        "shift": [
+          3,
+          0
+        ],
+        "correlation": 6,
+        "Hasse_square_bound": 20
+      },
+      {
+        "p": 5,
+        "a": 4,
+        "b": 4,
+        "N": 8,
+        "rational_two_torsion": 2,
+        "shift": [
+          2,
+          0
+        ],
+        "correlation": 6,
+        "Hasse_square_bound": 20
+      },
+      {
+        "p": 7,
+        "a": 0,
+        "b": 1,
+        "N": 12,
+        "rational_two_torsion": 4,
+        "shift": [
+          3,
+          0
+        ],
+        "correlation": 8,
+        "Hasse_square_bound": 28
+      },
+      {
+        "p": 7,
+        "a": 0,
+        "b": 1,
+        "N": 12,
+        "rational_two_torsion": 4,
+        "shift": [
+          5,
+          0
+        ],
+        "correlation": 8,
+        "Hasse_square_bound": 28
+      }
+    ],
+    "maximum_relative_spectral_fourth_error": 3.954324790317079e-15,
+    "maximum_normalized_additive_Fourier_coefficient": 2.466612467056795,
+    "numerical_spectral_tolerance": 5e-12,
+    "data_sha256": "c8fc79c471890c7bf9787c71cd383df9470c447b705d7b7750019155002920c7",
+    "all_passed": true
+  },
+  "elapsed_seconds": 9.08
+}

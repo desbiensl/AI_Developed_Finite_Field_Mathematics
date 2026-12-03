@@ -11,8 +11,7 @@ identities, public-domain material or third-party publications is asserted.
 | Repository prose documentation, including `README.md`, `PROVENANCE.md`, `VERIFICATION.md`, release notes and recorded computational outputs (`*.json`, `*.txt`, `*.log`) | **CC BY 4.0**, to the extent protected | [`LICENSE`](LICENSE) |
 | Python scripts in `computational-checks/` | **MIT License** | [`computational-checks/LICENSE`](computational-checks/LICENSE) |
 | Supplement prose, mathematical sources, figures, PDFs and Word editions (08–11) | **CC BY 4.0** | [`LICENSE`](LICENSE) |
-| Lean source, supplement figure scripts the Markdown checker, and the Python, Lua and Makefile build instructions | **MIT License** | [`computational-checks/LICENSE`](computational-checks/LICENSE) |
-| Root `Makefile` (build instructions) | **MIT License** | [`computational-checks/LICENSE`](computational-checks/LICENSE) |
+| Lean source; supplement figure scripts; Python, JavaScript and Lua verification, presentation and build programs; the root Makefile and GitHub Actions workflow | **MIT License** | [`computational-checks/LICENSE`](computational-checks/LICENSE) |
 | Named third-party literature, software packages and dependencies | **Their own terms** | See the cited works and upstream projects |
 
 The root `LICENSE` contains the complete CC BY 4.0 legal code. The
@@ -48,5 +47,4 @@ include AI-generated text for which the availability and scope of copyright
 protection can vary by jurisdiction; any license grant is limited to rights
 actually held.
 
-The absence of a GitHub account or repository URL in this release is
-intentional: add the public URL after the repository has been created.
+The public repository is [AI_Developed_Finite_Field_Mathematics](https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics). The 2 December 2026 corrections and additions follow the same license scopes. Dependency packages retain their upstream licenses; the pinned MathJax dependency is installed separately and is not bundled in the update archive.

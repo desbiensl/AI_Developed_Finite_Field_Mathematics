@@ -1,5 +1,13 @@
 # Verification register: historical manuscripts and research supplements
 
+## 2 December 2026 review and reproducible gates
+
+The [review report](reproducibility/AUDIT_2026-12-02.md) separates source coherence, presentation, finite computation and formal proof coverage. All 16 Python checkers passed at their full default scopes; all 16 also rejected optimization with assertions disabled. The [new run archive](reproducibility/audit-2026-12-02/finite/REPORT.json) records the source hashes and every difference from historical JSON. Those differences are limited to Python version and execution time, with no change in the prior mathematical outputs.
+
+The [Lean run](reproducibility/audit-2026-12-02/formal/REPORT.json) built all 24 maintained declarations with Lean 4.19.0 and the pinned Mathlib revision. Its axiom audit permits only propositional extensionality, classical choice and quotient soundness; no declaration depends on `sorryAx` or an external native-decide axiom. The new `auxiliary_energy_with_zeros` lemma proves the complete parameter energy with the root-count correction. Singular quartic parameters are included in that sum; the smooth-family boundary subtraction remains a separate argument.
+
+Supplement 10 now supplies a written all-degree proof of congruences that were previously only recorded in the finite checks. Its additional checker uses arbitrary-precision integers through degree 40, including generic sign matrices and all rational two-torsion orders. None of these changes upgrades the advanced geometric claims to independently reviewed results.
+
 ## Index of numbered results in supplements 08–11
 
 Each row links to the statement and its argument. The evidence tables below give the computational coverage and the scope of formal verification.
@@ -26,6 +34,7 @@ Each row links to the statement and its argument. The evidence tables below give
 | 10 | [Proposition 4](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-4) | Finite decomposition of the sixth moment |
 | 10 | [Theorem 5](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-5) | Pointwise spectral support and all fixed moments |
 | 10 | [Corollary 6](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-6) | Individual and full-spectrum limiting measures |
+| 10 | [Proposition 7](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-7) | All-degree exact moment congruences and the compressed characteristic polynomial modulo two |
 | 11 | [Theorem 1](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-1) | Interval discrepancy of the individual allowed quadratic spectrum |
 | 11 | [Theorem 2](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-2) | Product monodromy and mixed moments along isogeny iterates |
 | 11 | [Theorem 3](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-3) | Arithmetic phase of the cubic determinant |
@@ -70,6 +79,7 @@ $`\chi(-1)`$. Replacing $`q`$ by $`N-d`$ gives exact unit variance when $`N\gt d
 | Support $`\lvert S_E(\psi)\rvert\le2\sqrt{dq}`$ | Pure weight-zero square sector, Lang twists, exact Fourier trace identity | The finite moment data provide consistency evidence | The uniform support theorem depends on the stated sheaf and purity argument |
 | All fixed Catalan even moments and vanishing limiting odd moments | Punctual invariant tensors, arithmetic normalization, rank formula, stalk weights | 2,602 models in 1,301 twist pairs; exact raw moments in degrees 1–8, 10 and 12 | Tested degrees and fields do not establish the assertion for every fixed degree or its uniform asymptotic bound |
 | Individual allowed-spectrum semicircle law | All fixed moments plus common compact support | No limiting theorem is mechanically verified | No curve or twist averaging is needed in the proposed theorem; full spectra with $`d\gt 1`$ keep their forced zero atom |
+| All-degree moment congruences and characteristic polynomial modulo two | Signed-translation invariance, integral Gram powers, a skew-symmetric row-sum identity and the rank-one determinant formula | 2,326 sign matrices, 352 elliptic models, 2,678 characteristic polynomials and 7,040 full/compressed moment comparisons, with even degrees 2–40 | The written proof covers every positive degree; the finite checker does not formally verify that proof or any limiting law |
 
 The fourth-moment checker, `computational-checks/verify_individual_fourth.py`,
 covers all 942 nonsingular short models at primes 5 through 19, all 600 models
@@ -180,11 +190,11 @@ This coverage map references the **numbered statements and headings in the manus
 - **Numerical Fourier check:** floating-point comparisons with the explicit program tolerance; not exact algebraic certification of complex-valued transforms.
 - **Uncovered:** no specific program establishes this statement. A proof may be written in the manuscript or cited from public literature, but the repository's scripts do not formally verify or independently certify that proof.
 
-All the archived programs are **Python assertion-based validation**, not Lean or another proof assistant. The programs also share some implementation components; their successful execution does not make their error models independent. No script recovers an unknown discrete logarithm or establishes an ECDLP complexity improvement.
+The historical and current finite-check programs use **Python assertion-based validation**. The separate Lean project has the scoped formal coverage documented above. The Python programs share some implementation components; their successful execution does not make their error models independent. No script recovers an unknown discrete logarithm or establishes an ECDLP complexity improvement.
 
 ## Cross-reference: programs and where they apply
 
-| Existing program (preserved unchanged) | Direct computational scope | Articles |
+| Original program | Direct computational scope | Articles |
 | --- | --- | --- |
 | `verify_prime_certificate.py` | Recursive Lucas primality certification for **46 certificate records** from `prime_certificate.json` | II, III |
 | `verify_cm_eds.py` | Exact secp256k1 CM and EDS-related calculations; primitive order, rational quotient on **35 known scalar inputs**, cubic identities, and integer threshold inequalities | II, III, V (selected sixfold identities) |
@@ -194,7 +204,7 @@ All the archived programs are **Python assertion-based validation**, not Lean or
 | `verify_small_fourier.py` | Fourier and autocorrelation evaluations over **152 selected prime-order curve models**, **3,262 coefficients**, **3,110 nonzero-shift autocorrelations** | IV, V (finite examples only) |
 | `verify_revision_identities.py` | **27 exact normalization cases**, **nine Ward-recurrence cases**, three symbolic quotient identities, and covariance on five cyclic group orders | III, V |
 
-The five machine-readable results in `computational-checks/` are the **archived outputs**, not extrapolations. New run logs and a separate reproducibility report are in `reproducibility/`. For precise model choices, field restrictions, and index ranges, consult the scripts.
+The original machine-readable results in `computational-checks/` are **archived outputs**, not extrapolations. The 2 December review added an explicit assertion-enabled guard to six legacy programs without changing their arithmetic. The runner keeps fresh results and logs separately and checks the optimization guard in all 16 programs. For precise model choices, field restrictions, and index ranges, consult the scripts and the [current run archive](reproducibility/audit-2026-12-02/finite/REPORT.json).
 
 ## Article I — Polynomial and rational osculation on elliptic curves
 

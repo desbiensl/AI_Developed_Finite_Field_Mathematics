@@ -1,9 +1,9 @@
----
-title: "Primitive norm-three CM dynamics on secp256k1"
-subtitle: "A sixfold quotient orbit and the scope of algebraic scalar-map obstructions"
-author: ""
-date: "Public mathematical research artifact | 31 October 2026"
----
+# Primitive norm-three CM dynamics on secp256k1
+
+*A sixfold quotient orbit and the scope of algebraic scalar-map obstructions*
+
+**Edition:** 31 October 2026\
+**Status:** Public mathematical research artifact
 
 **Human initiator and curator:** Louis Desbiens\
 **AI mathematical research contributor:** OpenAI's ChatGPT\
@@ -87,7 +87,7 @@ is separable of degree three, acts as multiplication by $`h`$ on $`E(\mathbf F_p
 **Proposition 2.2 (primitive scalar).** For the fixed orientation in Section 1,
 
 ```math
-\operatorname{ord}_n(h)=n-1. \qquad (2.2)
+\mathop{\mathrm{ord}}\nolimits_n(h)=n-1. \qquad (2.2)
 ```
 
 **Certificate.** The complete factorization is
@@ -245,7 +245,7 @@ A constant $`R`$ cannot satisfy the proposed rule: the squaring map on the cycli
 \mathcal F(P_1,\ldots,P_r)=T+\sum_{j=1}^r\alpha_j(P_j), \qquad (7.1)
 ```
 
-where $`\alpha_j\in\operatorname{End}(E)`$ and $`T\in E`$.
+where $`\alpha_j\in\mathop{\mathrm{End}}\nolimits(E)`$ and $`T\in E`$.
 
 **Proof.** The extension theorem for maps from a smooth variety to an abelian variety [3, Theorem 3.1] extends the rational map to a morphism. Subtract its value $`T`$ at the origin to obtain $`g`$ with $`g(0)=0`$. The morphism $`D(P,Q)=g(P+Q)-g(P)-g(Q)`$ vanishes on both axes. The rigidity lemma [3, Theorem 3.4] makes it identically zero, so $`g`$ is a homomorphism. Restricting $`g`$ to each factor gives the endomorphisms $`\alpha_j`$, and adding the coordinate inclusions gives (7.1). If the original map is defined over the base field, uniqueness of extension and of the restrictions preserves that field of definition. $`\square`$
 
@@ -298,7 +298,7 @@ where $`P=[d_1]G`$, $`Q=[d_2]G`$, and $`S([d]G)=[d^2]G`$. The inverse of two is 
 The arithmetic certificate in Appendix A also gives
 
 ```math
-\operatorname{ord}_n(p)=M. \qquad (9.1)
+\mathop{\mathrm{ord}}\nolimits_n(p)=M. \qquad (9.1)
 ```
 
 Appendix A verifies both $`p^M=1\pmod n`$ and $`p^{M/q}\neq1\pmod n`$ for every distinct prime divisor $`q`$ of $`M`$. The field containing a nontrivial $`n`$th root of unity must therefore have extension degree divisible by $`M`$.

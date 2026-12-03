@@ -1,0 +1,11 @@
+{
+  "name": "finite-field-mathematics-presentation-checks",
+  "private": true,
+  "description": "Pinned local MathJax parser for repository presentation checks; no production runtime.",
+  "scripts": {
+    "check": "python3 check_markdown_math.py --render"
+  },
+  "devDependencies": {
+    "@mathjax/src": "4.1.3"
+  }
+}

@@ -1,9 +1,9 @@
----
-title: "Division-polynomial covariance and Kummer sequences on secp256k1"
-subtitle: "Exact character targets, disjoint branch layers, and limits of finite-orbit inference"
-author: ""
-date: "Public mathematical research artifact | 31 October 2026"
----
+# Division-polynomial covariance and Kummer sequences on secp256k1
+
+*Exact character targets, disjoint branch layers, and limits of finite-orbit inference*
+
+**Edition:** 31 October 2026\
+**Status:** Public mathematical research artifact
 
 **Human initiator and curator:** Louis Desbiens\
 **AI mathematical research contributor:** OpenAI's ChatGPT\
@@ -101,7 +101,7 @@ Thus the exact target has a concrete mathematical meaning. A weak correlation on
 Let $`\psi_m`$ be the standard division polynomial. Its divisor, for $`p\nmid m`$, is [1]
 
 ```math
-\operatorname{div}(\psi_m)=[m]^*(O)-m^2(O). \qquad (3.1)
+\mathop{\mathrm{div}}\nolimits(\psi_m)=[m]^*(O)-m^2(O). \qquad (3.1)
 ```
 
 Over an algebraic closure, write $`\tau=(0,\sqrt7)`$. The kernel of $`\Psi`$ is $`\{O,\tau,-\tau\}`$, and $`\tau`$ has order three. Define
@@ -113,7 +113,7 @@ R_m(P)=\frac{\psi_m(\Psi P)}{\psi_m(P)}.
 **Proposition 3.1.** The covariance divisor is
 
 ```math
-\operatorname{div}(R_m)=[m]^*((\tau)+(-\tau))-m^2((\tau)+(-\tau)). \qquad (3.2)
+\mathop{\mathrm{div}}\nolimits(R_m)=[m]^*((\tau)+(-\tau))-m^2((\tau)+(-\tau)). \qquad (3.2)
 ```
 
 Moreover $`R_m`$ is invariant under negation and $`\phi`$, so it belongs to $`\mathbf F_p(t)`$.
@@ -197,7 +197,7 @@ s_6(R_g)\leq2\sum_{e_i\not\equiv0\,(6)}(m_i^2+1). \qquad (5.2)
 
 **Proof.** The second bound follows by taking the union of the two degree-$`m_i^2`$ pullback supports and the two possible poles in (3.2); cancellations only decrease the support. For the first bound, a geometrically nontrivial rank-one Kummer sheaf gives the same genus-one estimate as in Section 4, with $`s_6`$ in place of eighteen.
 
-One must justify nontriviality instead of assuming it. Suppose every valuation of $`R_g`$ were divisible by six. The finite divisor $`D=\operatorname{div}(g)`$, taken modulo six, would satisfy $`\Psi^*D=D`$. Since $`\Psi`$ is etale of degree three, the support of the pullback has three times as many geometric points as that of $`D`$. Thus this finite support must be empty. Write $`\operatorname{div}(g)=6D_0`$ with $`D_0`$ rational. Its class is rational six-torsion in $`\operatorname{Pic}^0(E)=E`$, but the rational group has prime order coprime to six. Consequently $`D_0`$ is principal. A function with this rational divisor can be chosen over $`\mathbf F_p`$: its one-dimensional space of sections is Frobenius-stable, and a scalar rescaling removes the Frobenius multiplier (equivalently, use Hilbert 90 over a finite extension). Thus $`g=c_0g_0^6`$ with $`c_0\in\mathbf F_p^*`$. Its sextic character is constant, contradicting (2.1). Hence $`s_6\gt 0`$ for an exact extractor, and the Kummer estimate applies. Covariance makes all nonidentity summands equal; adding the identity term gives the lower bound $`n-2`$. $`\square`$
+One must justify nontriviality instead of assuming it. Suppose every valuation of $`R_g`$ were divisible by six. The finite divisor $`D=\mathop{\mathrm{div}}\nolimits(g)`$, taken modulo six, would satisfy $`\Psi^*D=D`$. Since $`\Psi`$ is etale of degree three, the support of the pullback has three times as many geometric points as that of $`D`$. Thus this finite support must be empty. Write $`\mathop{\mathrm{div}}\nolimits(g)=6D_0`$ with $`D_0`$ rational. Its class is rational six-torsion in $`\mathop{\mathrm{Pic}}\nolimits^0(E)=E`$, but the rational group has prime order coprime to six. Consequently $`D_0`$ is principal. A function with this rational divisor can be chosen over $`\mathbf F_p`$: its one-dimensional space of sections is Frobenius-stable, and a scalar rescaling removes the Frobenius multiplier (equivalently, use Hilbert 90 over a finite extension). Thus $`g=c_0g_0^6`$ with $`c_0\in\mathbf F_p^*`$. Its sextic character is constant, contradicting (2.1). Hence $`s_6\gt 0`$ for an exact extractor, and the Kummer estimate applies. Covariance makes all nonidentity summands equal; adding the identity term gives the lower bound $`n-2`$. $`\square`$
 
 The bound is on effective divisor complexity. Large indices can have short evaluation recurrences, so (5.2) is not a general running-time lower bound.
 
@@ -206,7 +206,7 @@ The bound is on effective divisor complexity. Large indices can have short evalu
 The polynomial in (4.1) has
 
 ```math
-\operatorname{disc}(f)=5334336^2=2^{12}3^{10}7^6,
+\mathop{\mathrm{disc}}\nolimits(f)=5334336^2=2^{12}3^{10}7^6,
 \qquad f(-7)=-27783. \qquad (6.1)
 ```
 
@@ -411,8 +411,8 @@ D_3:v^3=(y^2-7)(y^2-\alpha-7).
 Moreover, over $`K=\mathbf F_{p^3}`$,
 
 ```math
-\operatorname{Jac}(\mathcal C)\,\sim_K\,
-E\times E_\alpha\times\operatorname{Jac}(D_2)\times\operatorname{Jac}(D_3). \qquad (11.1)
+\mathop{\mathrm{Jac}}\nolimits(\mathcal C)\,\sim_K\,
+E\times E_\alpha\times\mathop{\mathrm{Jac}}\nolimits(D_2)\times\mathop{\mathrm{Jac}}\nolimits(D_3). \qquad (11.1)
 ```
 
 **Proof.** The quotients by $`\langle b\rangle`$ and $`\langle a\rangle`$ forget $`z`$ and $`x`$, giving the two elliptic curves. For $`\langle ab\rangle`$, the invariant $`w=x/z`$ satisfies
@@ -451,9 +451,9 @@ u=X+X^{-1},\qquad V_\pm=Y(X\pm1)/X^2.
 
 Substitution gives (11.3). Both quartics are nonsingular because $`S^2\neq4`$, and each has the rational point $`u=\mp2,V_\pm=0`$, so their smooth models are elliptic curves. The degree-two quotient maps will be denoted $`\pi_\pm`$. $`\square`$
 
-**Proposition 11.3 (a degree-three isogeny).** The elliptic curves $`E_+`$ and $`E_-`$ in (11.3) are three-isogenous over $`K`$. Also $`\operatorname{Jac}(D_0)\sim_K E_+\times E_-`$; consequently this further splitting applies to $`\operatorname{Jac}(D_2)`$ over $`L`$.
+**Proposition 11.3 (a degree-three isogeny).** The elliptic curves $`E_+`$ and $`E_-`$ in (11.3) are three-isogenous over $`K`$. Also $`\mathop{\mathrm{Jac}}\nolimits(D_0)\sim_K E_+\times E_-`$; consequently this further splitting applies to $`\mathop{\mathrm{Jac}}\nolimits(D_2)`$ over $`L`$.
 
-**Proof.** Let $`J=\operatorname{Jac}(D_0)`$ and let $`r`$ be the automorphism induced by $`(X,Y)\mapsto(\beta X,Y)`$. The quotient by $`r`$ has the conic model $`Y^2=7(Z^2-SZ+1)`$, so $`1+r+r^2=0`$ on $`J`$. Also $`\sigma r\sigma=r^{-1}`$. The pullback and norm identities for the two degree-two maps are
+**Proof.** Let $`J=\mathop{\mathrm{Jac}}\nolimits(D_0)`$ and let $`r`$ be the automorphism induced by $`(X,Y)\mapsto(\beta X,Y)`$. The quotient by $`r`$ has the conic model $`Y^2=7(Z^2-SZ+1)`$, so $`1+r+r^2=0`$ on $`J`$. Also $`\sigma r\sigma=r^{-1}`$. The pullback and norm identities for the two degree-two maps are
 
 ```math
 \pi_+^*\pi_{+*}=1+\sigma,\quad
@@ -478,7 +478,7 @@ Under the principal polarizations its dual is $`\widehat\varphi=\pi_{+*}r^{-1}\p
 
 Thus $`\varphi`$ is nonzero and has degree three. Every map in this construction is defined over $`K`$, and characteristic is not three. $`\square`$
 
-The field distinction matters. The reciprocal curve $`D_0`$ and the isogeny in Proposition 11.3 are defined over $`K`$, but the change $`D_2\simeq D_0`$ uses $`a_0\in L`$. The assertion that the original factor $`\operatorname{Jac}(D_2)`$ splits over $`K`$ does not follow; its twist and Frobenius descent require a separate argument. Likewise, a full classification of the inverse-iteration tower or an unrestricted cyclic-annihilator theorem is not claimed here.
+The field distinction matters. The reciprocal curve $`D_0`$ and the isogeny in Proposition 11.3 are defined over $`K`$, but the change $`D_2\simeq D_0`$ uses $`a_0\in L`$. The assertion that the original factor $`\mathop{\mathrm{Jac}}\nolimits(D_2)`$ splits over $`K`$ does not follow; its twist and Frobenius descent require a separate argument. Likewise, a full classification of the inverse-iteration tower or an unrestricted cyclic-annihilator theorem is not claimed here.
 
 # 12. Conclusion
 

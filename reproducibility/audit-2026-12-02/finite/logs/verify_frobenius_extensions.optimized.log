@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_frobenius_extensions.py", line 164, in <module>
+    main()
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_frobenius_extensions.py", line 108, in main
+    raise RuntimeError('Run without -O; this verification program requires assertions.')
+RuntimeError: Run without -O; this verification program requires assertions.

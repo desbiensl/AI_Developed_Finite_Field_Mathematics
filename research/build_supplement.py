@@ -14,6 +14,14 @@ RESEARCH = Path(__file__).resolve().parent
 REPOSITORY = RESEARCH.parent
 MATH = re.compile(r"(?ms)^```math\n(.*?)\n```(?=\n|$)|\$\x60([^\x60]+)\x60\$")
 PANDOC = os.environ.get("PANDOC", "pandoc")
+# GitHub's native MathML path does not reliably support labelled table rows.
+# Keep visible portable labels in Markdown and restore print-only equation tags.
+PORTABLE_LABEL = re.compile(r"\\qquad\\text\{\(([^{}]+)\)\}\s*$")
+
+
+def equation_label(tex):
+    match = PORTABLE_LABEL.search(tex) or re.search(r"\\tag\{([^{}]+)\}", tex)
+    return match[1] if match else None
 
 
 def read_source(source):
@@ -41,6 +49,8 @@ def portable_markdown(text, word):
         value = match[1] if display else match[2]
         value = re.sub(r"\\lt\b\s*", "<", value)
         value = re.sub(r"\\gt\b\s*", ">", value)
+        if display:
+            value = PORTABLE_LABEL.sub(r"\\tag{\1}", value)
         if word:
             # OMML has no TeX equation tag. Preserve the printed number as math text.
             value = re.sub(r"\\tag\{([^{}]+)\}", r"\\qquad\\text{(\1)}", value)
@@ -54,6 +64,138 @@ def portable_markdown(text, word):
     return text
 
 
+def normalize_word_set_differences(element):
+    r"""Use the set-minus glyph in standalone native-math backslash tokens.
+
+    Pandoc writes TeX ``\\setminus`` as ASCII U+005C in an OMML math run.
+    LibreOffice treats that character as an escape and may lose the next
+    operand.  The mathematical U+2216 glyph preserves the set difference in
+    both Word and LibreOffice.  Only whole ``m:t`` tokens are changed; prose,
+    code, paths and other native equation structure are left intact.
+    """
+    changed = 0
+    for text in element.iter("{http://schemas.openxmlformats.org/officeDocument/2006/math}t"):
+        if text.text == "\\":
+            text.text = "\u2216"
+            changed += 1
+    return changed
+
+
+def normalize_word_native_math(element):
+    """Repair reader import defects without flattening equations or changing text.
+
+    Non-round delimiters use literal mathematical glyphs because LibreOffice
+    substitutes a closing parenthesis for several OMML endChr values.  A
+    standalone right/left alignment matrix with an empty left cell is an
+    equation alignment, not a fenced mathematical matrix.  LibreOffice drops
+    the remainder of such a row; an OMML equation array retains every row.
+    """
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+
+    changed = {"setminus_tokens": normalize_word_set_differences(element),
+               "nonround_delimiters": 0, "alignment_arrays": 0}
+    # Capture before literalizing fences: a deliberately fenced mathematical
+    # matrix must never become an alignment merely because its fence moves.
+    def is_alignment_candidate(matrix):
+        if matrix.getparent().tag != qn("m:oMath"):
+            return False
+        previous = matrix.getprevious()
+        if previous is not None and previous.tag == qn("m:r"):
+            text = previous.find(qn("m:t"))
+            if text is not None and text.text in ("[", "{", "⟨", "|", "‖"):
+                return False
+        return True
+
+    alignments = [matrix for matrix in element.iter(qn("m:m"))
+                  if is_alignment_candidate(matrix)]
+
+    def literal(value):
+        run = OxmlElement("m:r")
+        text = OxmlElement("m:t")
+        text.text = value
+        run.append(text)
+        return run
+
+    for fence in reversed(list(element.iter(qn("m:d")))):
+        props = fence.find(qn("m:dPr"))
+
+        def character(name, default):
+            item = props.find(qn("m:" + name)) if props is not None else None
+            return default if item is None else item.get(qn("m:val"), default)
+
+        start, end = character("begChr", "("), character("endChr", ")")
+        if (start, end) == ("(", ")"):
+            continue
+        replacement = [literal(start)] if start else []
+        for i, expr in enumerate(fence.findall(qn("m:e"))):
+            if i:
+                replacement.append(literal(character("sepChr", "|")))
+            replacement.extend(list(expr))
+        if end:
+            replacement.append(literal(end))
+        parent = fence.getparent()
+        index = parent.index(fence)
+        parent.remove(fence)
+        for i, node in enumerate(replacement):
+            parent.insert(index + i, node)
+        changed["nonround_delimiters"] += 1
+
+    for matrix in alignments:
+        justification = [node.get(qn("m:val")) for node in matrix.findall(
+            "./" + qn("m:mPr") + "/" + qn("m:mcs") + "/" + qn("m:mc")
+            + "/" + qn("m:mcPr") + "/" + qn("m:mcJc"))]
+        rows = [row.findall(qn("m:e")) for row in matrix.findall(qn("m:mr"))]
+        if justification != ["right", "left"] or not rows or any(len(row) != 2 for row in rows):
+            continue
+        if not any(not "".join(row[0].itertext()).strip("\u200b \t\n") for row in rows):
+            continue
+        array = OxmlElement("m:eqArr")
+        for left, right in rows:
+            expression = OxmlElement("m:e")
+            first = right.find(qn("m:r"))
+            if first is not None:
+                props = first.find(qn("m:rPr"))
+                if props is None:
+                    props = OxmlElement("m:rPr")
+                    first.insert(0, props)
+                if props.find(qn("m:aln")) is None:
+                    props.append(OxmlElement("m:aln"))
+            for cell in (left, right):
+                for child in list(cell):
+                    expression.append(child)
+            array.append(expression)
+        matrix.getparent().replace(matrix, array)
+        changed["alignment_arrays"] += 1
+
+    return changed
+
+
+def normalize_word_reader_compatibility(element):
+    """Apply native-equation repairs and two Word-only glyph conventions.
+
+    The hooked inclusion arrow U+21AA is displayed as a colored emoji by some
+    LibreOffice font fallbacks.  Use the mathematically equivalent injection
+    arrow U+21A3 in a standalone math token.  A trailing QED medium white
+    square U+25FB similarly uses the ordinary text white square U+25A1.
+    These changes affect Word typography only; Markdown and TeX stay intact.
+    """
+    changed = normalize_word_native_math(element)
+    changed.update({"injection_arrows": 0, "qed_squares": 0})
+    math_text = "{http://schemas.openxmlformats.org/officeDocument/2006/math}t"
+    prose_text = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t"
+    for text in element.iter(math_text):
+        if text.text == "↪":
+            text.text = "↣"
+            changed["injection_arrows"] += 1
+    for text in element.iter(prose_text):
+        if text.text and text.text.rstrip().endswith("◻"):
+            position = text.text.rfind("◻")
+            text.text = text.text[:position] + "□" + text.text[position + 1:]
+            changed["qed_squares"] += 1
+    return changed
+
+
 def word_math(doc, labels):
     """Preserve mathematical alphabets, non-round delimiters and numbered equations in Word readers."""
     from docx.enum.text import WD_TAB_ALIGNMENT
@@ -61,6 +203,8 @@ def word_math(doc, labels):
     from docx.oxml.ns import qn
     from docx.shared import Mm
     from docx.text.paragraph import Paragraph
+
+    normalize_word_reader_compatibility(doc.element)
 
     exceptions = {
         "SCRIPT": dict(zip("BEFHILMRego", "ℬℰℱℋℐℒℳℛℯℊℴ")),
@@ -98,36 +242,6 @@ def word_math(doc, labels):
                 style = OxmlElement("m:sty")
                 props.append(style)
             style.set(qn("m:val"), "p")
-
-    def literal(value):
-        run = OxmlElement("m:r")
-        text = OxmlElement("m:t")
-        text.text = value
-        run.append(text)
-        return run
-
-    # Use literal glyphs for non-round fences. LibreOffice substitutes a closing
-    # parenthesis for some OMML endChr values when importing native equations.
-    for fence in reversed(doc.element.xpath(".//m:d")):
-        props = fence.find(qn("m:dPr"))
-        def character(name, default):
-            item = props.find(qn("m:" + name)) if props is not None else None
-            return default if item is None else item.get(qn("m:val"), default)
-        start, end = character("begChr", "("), character("endChr", ")")
-        if (start, end) == ("(", ")"):
-            continue
-        replacement = [literal(start)] if start else []
-        for i, expr in enumerate(fence.findall(qn("m:e"))):
-            if i:
-                replacement.append(literal(character("sepChr", "|")))
-            replacement.extend(list(expr))
-        if end:
-            replacement.append(literal(end))
-        parent = fence.getparent()
-        index = parent.index(fence)
-        parent.remove(fence)
-        for i, node in enumerate(replacement):
-            parent.insert(index + i, node)
 
     # Keep equation numbers outside the native math runs so they right-align.
     displays = doc.element.xpath(".//m:oMathPara")
@@ -249,9 +363,9 @@ def build(source, *, tex_only=False, docx_only=False, pdf_only=False):
             front = credits + "\n\n# Abstract {.unnumbered}\n\n" + abstract + "\n\n**Keywords** " + keywords
             subprocess.run(common + ["--fail-if-warnings", "-t", "docx", "-o", str(docx)], cwd=folder, check=True,
                            text=True, input=portable_markdown(front + "\n\n" + body, True))
-            labels = [re.search(r"\\tag\{([^{}]+)\}", match[1])
+            labels = [equation_label(match[1])
                       for match in MATH.finditer(front + "\n\n" + body) if match[1] is not None]
-            style_word(docx, data, [label[1] if label else None for label in labels])
+            style_word(docx, data, labels)
             outputs.append(docx)
         if not tex_only and not docx_only:
             command = [os.environ.get("XELATEX", "xelatex"), "-interaction=nonstopmode",

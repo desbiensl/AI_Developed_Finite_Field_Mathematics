@@ -5,6 +5,10 @@ exact integer modular arithmetic. The finite Fourier covariance check uses
 complex floating point, with its tolerance and maximum error reported.
 """
 from __future__ import annotations
+
+if not __debug__:
+    raise RuntimeError("Run without -O or -OO: this verification program requires assertions.")
+
 from functools import lru_cache
 from pathlib import Path
 import json

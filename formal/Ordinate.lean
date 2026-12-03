@@ -161,6 +161,53 @@ theorem auxiliary_energy {F : Type*} [Field F] [Fintype F] [DecidableEq F]
   simp [q]
   ring
 
+/-- Root-count correction to the auxiliary trace energy.  Unlike
+`auxiliary_energy`, this applies when the ordinate cubic has rational roots.
+The sum is over every parameter u, including the singular quartic parameters;
+restriction to smooth parameters requires their separate contribution. -/
+theorem auxiliary_energy_with_zeros {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+    (hp : ringChar F ≠ 2) (g : F → F) :
+    let B := fun u => ∑ x, quadraticChar F (g x) * quadraticChar F (x-u)
+    let q : ℤ := Fintype.card F
+    let r : ℤ := (Finset.univ.filter fun x : F => g x = 0).card
+    (∑ u, (-1-B u)^2) = q*(q-r) + q - (∑ x, quadraticChar F (g x))^2 := by
+  classical
+  dsimp only
+  let h := fun x => quadraticChar F (g x)
+  let B := fun u => ∑ x, h x * quadraticChar F (x-u)
+  let q : ℤ := Fintype.card F
+  let r : ℤ := (Finset.univ.filter fun x : F => g x = 0).card
+  have hGram (x y : F) : (∑ u, quadraticChar F (x-u)*quadraticChar F (y-u)) =
+      (if x = y then q else 0) - 1 := by
+    by_cases hxy : x = y
+    · subst y
+      simpa [q] using quadratic_gram_diag x
+    · simpa [hxy] using quadratic_gram_off hp hxy
+  have hE := gram_energy q h (fun x u => quadraticChar F (x-u)) hGram
+  have hh (x : F) : (h x)^2 = 1 - if g x = 0 then 1 else 0 := by
+    by_cases hx : g x = 0
+    · simp [h, hx]
+    · rw [if_neg hx, sub_zero]
+      exact quadraticChar_sq_one hx
+  have hcount : (∑ x, (h x)^2) = q-r := by
+    simp_rw [hh]
+    simp [Finset.sum_sub_distrib, q, r]
+  have hE' : (∑ u, (B u)^2) = q*(q-r) - (∑ x, h x)^2 := by
+    simpa only [B, hcount] using hE
+  have hB : (∑ u, B u) = 0 := by
+    dsimp [B]
+    rw [Finset.sum_comm]
+    apply Finset.sum_eq_zero
+    intro x _
+    rw [← Finset.mul_sum]
+    change h x * (∑ u, quadraticChar F ((Equiv.subLeft x) u)) = 0
+    rw [Equiv.sum_comp, quadraticChar_sum_zero hp, mul_zero]
+  change (∑ u, (-1-B u)^2) = q*(q-r)+q-(∑ x, h x)^2
+  simp_rw [show ∀ u, (-1-B u)^2 = 1 + 2*B u + (B u)^2 from fun u => by ring]
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, hB, hE']
+  simp [q]
+  ring
+
 /-- An abstract fourth-moment assembly, for odd rational group order.
 The two off-origin weights (one for each twist) add to two pointwise. -/
 theorem twist_pair {F : Type*} [Fintype F] (q t : ℤ) (A h : F → ℤ)

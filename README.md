@@ -23,6 +23,14 @@ Entries 01–05 are the principal manuscripts, 06–07 are their companions, and
 | 10 | Individual moments and a proposed semicircle theorem | [PDF](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.pdf) | [LaTeX](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.tex) | [Word](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.docx) | [Markdown](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md) |
 | 11 | Quadratic and cubic ordinate characters on elliptic curves | [PDF](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.pdf) | [LaTeX](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.tex) | [Word](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.docx) | [Markdown](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md) |
 
+## 2 December review: rendering, exact congruences and formal coverage
+
+The [review report](reproducibility/AUDIT_2026-12-02.md) documents the repair of GitHub's forbidden-operator error and vertically stacked numbered equations. It also records corrected cross-references, native Word equation repairs, the print review, and the full verification rerun. The previous Markdown preview check preserved TeX but did not test GitHub's subsequent native MathML conversion; the new checks cover both stages.
+
+The revised supplement 10 adds [Proposed Proposition 7](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-7): an elementary proof of exact moment congruences modulo two, four and eight in every even degree, together with the reduced matrix's characteristic polynomial modulo two. The new exact checker covers 2,326 sign matrices and 352 elliptic models through degree 40. These deductions do not require the later geometric limiting-law argument.
+
+All **16 finite-check programs** passed at their full default scopes, and all 16 reject Python's assertion-disabling optimization mode. The [Lean audit](reproducibility/audit-2026-12-02/formal/REPORT.json) checks **24 declarations**, including the new root-count form of the auxiliary energy identity. The [finite-run report](reproducibility/audit-2026-12-02/finite/REPORT.json) preserves commands, source hashes, outputs and comparisons with the historical records. The finite tests check their documented inputs, and the Lean kernel checks the stated formal declarations. The advanced geometric arguments still require independent specialist review.
+
 ## Current research: quadratic and cubic ordinate characters
 
 The **1 December supplement** gives an explicit discrepancy bound for the allowed quadratic spectrum and proves a product-monodromy criterion for the traces along successive isogeny iterates. For a cubic ordinate character it computes the determinant from a single field sum, giving the rotation for a proposed $`SU(3)`$ trace law. A separate rank-three argument identifies the positive triangle term in the quadratic sixth moment.
@@ -51,6 +59,7 @@ The note covers **both signs of $`\chi(-1)`$ and all three values of $`d`$**.
 | Individual fourth moment | Each curve's allowed spectrum, at exact unit variance, has fourth moment $`2+O(q^{-1/2})`$; the proof is independent of the later convolution-group argument |
 | All fixed moments | For $`X=\gamma S_E/\sqrt{dq}`$ on the allowed set, the even moments tend to the Catalan numbers and the odd moments tend to zero, with explicit uniform errors |
 | Pointwise support and limiting law | $`\lvert S_E(\psi)\rvert\le2\sqrt{dq}`$; the individual allowed measures converge to the radius-two semicircle law as $`q\to\infty`$ |
+| Exact all-degree congruences (2 December addition) | For the integral compressed moment, parity always holds; the stronger modulo-four and modulo-eight formulas have the explicit size and sign hypotheses in Proposition 7 |
 
 Here $`\gamma=1`$ when $`\chi(-1)=1`$ and $`\gamma=-i`$ otherwise, so $`X`$ is real.
 The allowed set includes any additional zero coefficient inside it. Full
@@ -118,12 +127,14 @@ Install a TeX distribution with LuaLaTeX, latexmk, Latin Modern, unicode-math an
 make all
 ```
 
+XeLaTeX is also supported: `make all LATEX_ENGINE=xelatex`. Both engines require the source's fonts and packages.
+
 Generated PDFs appear in `build/` and may be compared with the `PDF/` snapshots. The
 `build/` directory contains temporary compilation outputs and is ignored by Git.
 **Publish the `LaTeX/` sources with the PDFs:** they are the canonical editable
 versions for reproducibility, correction and pull requests. The supplied
 `Word/` and `Markdown/` companions are optional for GitHub but included in
-this small release archive. The `PDF/` files are versioned reading copies. To change one manuscript, edit the corresponding `LaTeX/*.tex` file and rebuild. Markdown and Word are convenience editions and are not automatically synchronized by the Makefile.
+this small release archive. The `PDF/` files are versioned reading copies. To change one manuscript, edit the corresponding `LaTeX/*.tex` file and rebuild. Markdown and Word are convenience editions and are not automatically synchronized by the Makefile. After synchronizing the numbered Markdown mirrors of04/06/07 with their LaTeX sources, rebuild those Word files with `python reproducibility/build_word_editions.py 04 06 07`.
 
 ### Research supplements 08–11
 
@@ -137,21 +148,30 @@ The command writes the standalone LaTeX, typeset PDF and editable Word edition b
 
 ## Reproducing finite checks
 
-See [computational-checks/README.md](computational-checks/README.md). Use Python with NumPy and SymPy dependencies in `computational-checks/requirements.txt`; assertions must remain enabled. The suite contains seven original scripts, three scripts linked to revised Article IV and companions 06--07, and four November research checkers. For example:
+See [computational-checks/README.md](computational-checks/README.md) for the scope of all 16 programs. From the repository root:
 
 ```sh
-cd computational-checks
-python -m pip install -r requirements.txt
-python verify_prime_certificate.py
-python verify_cm_eds.py
-python verify_osculation.py --output validation_results.json
-python verify_mumford.py
-python check_finite_algebra.py
-python verify_small_fourier.py
-python verify_revision_identities.py
+python -m pip install -r computational-checks/requirements.txt
+python computational-checks/run_all_checks.py --jobs 2
 ```
 
-Running the tests overwrites some archived JSON results; work on a copy if preservation matters. Success means specified assertions passed, not that the manuscript proofs were certified. Recorded output and provenance appear in `reproducibility/`.
+The runner copies the inputs into `build/finite-checks/` and keeps its new reports there, preserving the committed historical results. For another run, choose a fresh `--output` directory. Individual legacy scripts may overwrite their default result paths; use the runner or an explicit `--output` where supported. Success means the specified assertions passed, not that every manuscript proof was certified.
+
+### Presentation and formal checks
+
+With Node.js and Python 3 installed, run:
+
+```sh
+npm ci --prefix reproducibility
+python -m pip install -r reproducibility/requirements.txt
+python reproducibility/check_markdown_math.py --render
+python -m unittest discover -s reproducibility -p 'test_math_presentation.py'
+python reproducibility/check_repository.py --checksums
+```
+
+The optional `--github` flag additionally compares TeX extraction with GitHub's live Markdown API; it needs network access. The local renderer is pinned to MathJax 4.1.3 and rejects malformed native MathML rows. For the separate Lean installation and dependency-cache instructions, see [formal/README.md](formal/README.md); `python formal/check_axioms.py` then builds and audits the maintained declarations.
+
+The [verification workflow](.github/workflows/verify.yml) runs the local presentation, finite and Lean gates on pushes and pull requests. It has been prepared and its constituent commands tested locally; a hosted GitHub Actions run will occur after the update is pushed. To refresh the release checksums after intentional edits, review `git status` and run `python reproducibility/update_checksums.py` before committing. PDF and Word visual inspection remains a separate release step.
 
 ## Independent mathematical review
 
@@ -161,7 +181,7 @@ Specific verification questions, underlying hypotheses and unverified steps are 
 
 The eleven mathematical works and repository
 prose documentation are made available under **CC BY 4.0**, to the extent that
-relevant rights are held. The Python verification programs and root Makefile
+relevant rights are held. The verification programs, Lean sources and build tools
 are distributed under the **MIT License**. The full CC BY legal code is in
 [`LICENSE`](LICENSE); the MIT text is in
 [`computational-checks/LICENSE`](computational-checks/LICENSE). See
@@ -175,7 +195,7 @@ mathematics nor removes ordinary responsibility for an accurate release.
 - **Companion 06**: technical evidence dossier with the detailed geometric maps, exact tests, and the explicit proof obligations that remain.
 - **Companion 07**: stand-alone, elementary derivation of the autocorrelation identity, its cubic model, spectral-energy formula and trace mean.
 
-The labels 'Proposed Theorem' and 'Proposed Proposition' mark **candidate new deductions**, not independent proof certification. The full convolution-group and semicircle claims remain independently unverified. The extensive exact computations do not turn them into theorems reviewed by specialists. Original manuscripts 01, 02, 03 and 05 retain their 31 October 2026 edition unchanged.
+The labels 'Proposed Theorem' and 'Proposed Proposition' mark **candidate new deductions**, not independent proof certification. The full convolution-group and semicircle claims remain independently unverified. The extensive exact computations do not turn them into theorems reviewed by specialists. Original manuscripts 01, 02, 03 and 05 retain their 31 October 2026 mathematical text and print edition. Their convenience formats have received the documented rendering repairs.
 
 To run the additional tests (from the root directory, with assertions enabled):
 

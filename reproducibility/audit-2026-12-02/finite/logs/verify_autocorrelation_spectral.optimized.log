@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_autocorrelation_spectral.py", line 103, in <module>
+    result=run(o.max_prime)
+           ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/source/verify_autocorrelation_spectral.py", line 40, in run
+    if not __debug__:raise RuntimeError('Assertions must be enabled')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Assertions must be enabled

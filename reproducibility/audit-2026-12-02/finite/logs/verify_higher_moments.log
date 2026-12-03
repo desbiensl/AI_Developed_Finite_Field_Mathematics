@@ -1,0 +1,47 @@
+F_5: 12 models; exact moments 1..8,10,12; PASS
+F_7: 20 models; exact moments 1..8,10,12; PASS
+F_11: 24 models; exact moments 1..8,10,12; PASS
+F_13: 32 models; exact moments 1..8,10,12; PASS
+F_17: 36 models; exact moments 1..8,10,12; PASS
+F_19: 44 models; exact moments 1..8,10,12; PASS
+F_23: 48 models; exact moments 1..8,10,12; PASS
+F_29: 60 models; exact moments 1..8,10,12; PASS
+F_31: 68 models; exact moments 1..8,10,12; PASS
+F_37: 80 models; exact moments 1..8,10,12; PASS
+F_41: 84 models; exact moments 1..8,10,12; PASS
+F_43: 92 models; exact moments 1..8,10,12; PASS
+F_59: 120 models; exact moments 1..8,10,12; PASS
+F_83: 168 models; exact moments 1..8,10,12; PASS
+F_101: 204 models; exact moments 1..8,10,12; PASS
+F_127: 260 models; exact moments 1..8,10,12; PASS
+F_163: 106 models; exact moments 1..8,10,12; PASS
+F_197: 102 models; exact moments 1..8,10,12; PASS
+F_239: 102 models; exact moments 1..8,10,12; PASS
+F_293: 102 models; exact moments 1..8,10,12; PASS
+F_389: 102 models; exact moments 1..8,10,12; PASS
+F_499: 106 models; exact moments 1..8,10,12; PASS
+F_509: 102 models; exact moments 1..8,10,12; PASS
+F_1009: 106 models; exact moments 1..8,10,12; PASS
+F_25: 56 models; exact moments 1..8,10,12; PASS
+F_49: 104 models; exact moments 1..8,10,12; PASS
+F_125: 252 models; exact moments 1..8,10,12; PASS
+F_625: 10 models; exact moments 1..8,10,12; PASS
+{
+  "all_passed": true,
+  "totals": {
+    "integer_convolutions": 7806,
+    "largest_intermediate_bound": 9929170944000,
+    "matrix_checks": 656,
+    "models": 2602,
+    "d_1": 860,
+    "largest_raw_moment_bits": 78,
+    "twist_pairs": 1301,
+    "d_2": 1284,
+    "zero_variance_models": 3,
+    "d_4": 458,
+    "odd_symmetry_models": 1158
+  },
+  "elapsed_seconds": 15.778,
+  "output": "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/results/verify_higher_moments.json",
+  "csv": "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/results/verify_higher_moments.csv"
+}

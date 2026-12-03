@@ -1,0 +1,36 @@
+F_5: 20 models, d=1/2/4: 8/10/2; PASS
+F_7: 42 models, d=1/2/4: 16/21/5; PASS
+F_11: 110 models, d=1/2/4: 40/55/15; PASS
+F_13: 156 models, d=1/2/4: 56/78/22; PASS
+F_17: 272 models, d=1/2/4: 96/136/40; PASS
+F_19: 342 models, d=1/2/4: 120/171/51; PASS
+F_23: 506 models, d=1/2/4: 176/253/77; PASS
+F_29: 812 models, d=1/2/4: 280/406/126; PASS
+F_31: 930 models, d=1/2/4: 320/465/145; PASS
+F_37: 1332 models, d=1/2/4: 456/666/210; PASS
+F_41: 1640 models, d=1/2/4: 560/820/260; PASS
+F_43: 1806 models, d=1/2/4: 616/903/287; PASS
+F_25: 600 models, d=1/2/4: 208/300/92; PASS
+F_49: 2352 models, d=1/2/4: 800/1176/376; PASS
+F_125: 128 models, d=1/2/4: 44/56/28; PASS
+{
+  "totals": {
+    "quartic_cubic_trace_checks": 408476,
+    "torsion_trace_transformations": 388640,
+    "gram_pair_checks": 53636,
+    "non_torsion_correlations": 408476,
+    "compression_models": 11048,
+    "additional_zero_models": 3157,
+    "numerical_spectrum_checks": 1051,
+    "models": 11048,
+    "d_2": 5516,
+    "zero_function_models": 3,
+    "d_4": 1736,
+    "d_1": 3796,
+    "twist_comparisons": 11048,
+    "order_four_zero_checks": 3480
+  },
+  "all_passed": true,
+  "seconds": 28.691,
+  "output": "/workspace/scratch/c6e7fece5b6f/audit_work/verification/release_suite/results/verify_twist_torsion.json"
+}

@@ -1,9 +1,9 @@
----
-title: "Symmetry constraints on elliptic-curve scalar observables"
-subtitle: "Parity, normalized division polynomials, collision quotients, and Fourier null models"
-author: ""
-date: "Public mathematical research artifact | 31 October 2026"
----
+# Symmetry constraints on elliptic-curve scalar observables
+
+*Parity, normalized division polynomials, collision quotients, and Fourier null models*
+
+**Edition:** 31 October 2026\
+**Status:** Public mathematical research artifact
 
 **Human initiator and curator:** Louis Desbiens\
 **AI mathematical research contributor:** OpenAI's ChatGPT\

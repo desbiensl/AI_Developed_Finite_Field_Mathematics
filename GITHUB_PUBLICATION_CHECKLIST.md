@@ -1,33 +1,23 @@
-# GitHub publication checklist
+# Release verification checklist
 
-For the 2 December 2026 update, follow the [current copy-over instructions](GITHUB_UPDATE_INSTRUCTIONS.md). The checklist below records the original publication and the 2 November edition.
+## 2 December 2026 repository review
 
-The files in this folder are intended as **public AI-developed research artifacts, not established mathematical preprints**.
+The current update is based on public commit `d5646a4bb3599291106c2847745d5e42af37a806`. Follow the [copy-over instructions](GITHUB_UPDATE_INSTRUCTIONS.md). The [audit report](reproducibility/AUDIT_2026-12-02.md) gives the evidence and its scope.
 
-Before making the repository public (manuscript edition date: **31 October 2026**):
+- [x] Preserve the eleven manuscript edition sets and the stated curator/contributor roles.
+- [x] Repair GitHub math conversion and verify extracted TeX and native MathML separately.
+- [x] Compile the maintained TeX sources and inspect every manuscript PDF page.
+- [x] Repair the native Word equations, equation numbering, references and clipped table content; inspect the final Word editions.
+- [x] Run all 16 Python checkers at their default scopes, with all optimization guards enabled and tested.
+- [x] Build the pinned Lean project and audit all 24 maintained declarations and their axioms.
+- [x] Add the new supplement10 Proposition7 to the verification register and state the formal/computational boundaries.
+- [x] Keep historical computational outputs and preserve new evidence in a separate dated archive.
+- [x] Verify local links, edition completeness and the SHA-256 inventory.
+- [ ] After copying the overlay, review local changes, commit and push.
+- [ ] Inspect the first hosted GitHub Actions run and the published06/07 pages after the push.
 
-- [x] Include all five LaTeX sources as the canonical editable mathematical editions alongside the PDFs.
-- [x] Set the manuscript edition date to 31 October 2026, consistently in LaTeX, Word and Markdown.
-- [ ] Upload the **extracted directories and files**, not merely the ZIP archive. Preserve the relative paths so README links work.
-- [ ] Create a GitHub release or tag after upload, if desired. Do not confuse the 31 October manuscript edition date with the actual date the repository becomes public.
+The last two steps belong to the local publishing workflow. Preparing the archive does not perform either action. The repository continues to present proposed mathematical results with scoped finite and formal evidence; independent specialist review of the advanced geometric proofs remains pending.
 
+## Historical editions
 
-- [ ] Confirm that the public use of the curator's real name is intentional; it appears in the PDF and Word metadata, first-page attribution and repository documentation.
-- [x] Apply CC BY 4.0 to the five manuscript editions and documentation, and MIT to the verification code; see `LICENSE`, `computational-checks/LICENSE` and `LICENSING.md`.
-- [ ] Review the stated absence of institutional affiliations, institutional resources, external funding and competing interests for continued accuracy.
-- [ ] Review `README.md`, `PROVENANCE.md` and `VERIFICATION.md` for a good-faith account of the human-AI process and pending mathematical proof audit.
-- [ ] Inspect the PDF and LaTeX sources, including bibliographies and formula rendering; these were machine-typeset and may require reader-side final edits.
-- [ ] Check whether a publicly visible Git commit name/email or GitHub profile reveals information you do not wish to disclose.
-- [ ] If an independent mathematician later evaluates any result, add a dated review entry to `VERIFICATION.md` with the claim's scope and remaining assumptions.
-
-There is no requirement to wait for a specialist before sharing *accurately labeled unverified artifacts* on a general-purpose public code hosting repository, but a disclaimer does not remove the responsibilities associated with distributing research materials. The existing code checks are not a substitute for independent proof review.
-
-Do **not** upload chat histories, unreleased handoff notes, editor backups,
-TeX `.aux`/`.log` intermediates or private files. Check `git status`, the
-staged changes and Git commit author email before pushing. The source
-package contains no personal correspondence email in the manuscript title
-blocks, but the curator's name is intentionally public.
-
-## Updating from the 31 October collection to the 2 November edition
-
-Extract the small update overlay and copy its files into the **same paths** in the GitHub repository. In particular, replace `LaTeX/04_Quaternionic_Elliptic_Fourier.tex`, `PDF/04_Quaternionic_Elliptic_Fourier.pdf`, `Word/04_Quaternionic_Elliptic_Fourier.docx`, and `Markdown/04_Quaternionic_Elliptic_Fourier.md`. Add the matching 06/07 files, three additional `computational-checks/` programs, their archived results, and the updated root documentation. Do not upload intermediate TeX compilation files or private chat transcripts. Alternatively, use the complete seven-manuscript ZIP to initialize a fresh repository. No GitHub repository was modified by preparing this ZIP.
+The principal manuscripts retain their 31 October 2026 mathematical edition dates. Article04 and companions06/07 retain their 2 November dates, with the documented reference and convenience-format corrections in this review. Supplements08–11 keep their individual edition dates; supplement10 also records its 2 December mathematical revision. Earlier release details remain in [RELEASE_NOTES.md](RELEASE_NOTES.md) and Git history.

@@ -1,0 +1,175 @@
+{
+  "all_passed": true,
+  "checked_utc": "2026-12-03T04:28:40.174247+00:00",
+  "expected_lean_version": "4.19.0",
+  "version_matches": true,
+  "expected_mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "actual_mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "theorem_count": 24,
+  "axiom_whitelist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms": {
+    "Ordinate.chord_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.chord_character": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.chord_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.quartic_trace": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ordinate.quartic_fiber_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.quadratic_gram_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.quadratic_gram_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.gram_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.auxiliary_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.auxiliary_energy_with_zeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.twist_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.paired_parameter_fourth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.torsion_correlation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.coset_entry": [
+      "propext"
+    ],
+    "Ordinate.signed_factor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ordinate.contract_lift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ordinate.killed_by_block": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ordinate.split_vector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.even_minor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.even_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.corank_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Ordinate.Seven.odd_autocorrelation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ordinate.Seven.torsion_autocorrelation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Ordinate.Seven.twist_pair_fourth": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "missing_declarations": [],
+  "disallowed_axioms": {},
+  "source_sha256": {
+    "Ordinate.lean": "2d27849c88a7240a1b120381d8cfb6109fdd0700c02c133fa13385ddcab330bb",
+    "Ordinate/Examples.lean": "70329a5488903f9fa7d16fe94ae8b09998668f0c6d4aaef324f951d265c6c8b3",
+    "Audit.lean": "04ff37fc1564e009c588b94c8aadf632ff6284a9e5cb785b617839104cd25607",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lake-manifest.json": "b3ae5258aef3a4001b95839d0d829d3947443bf7d106a7aaf17d0bb1c48aad07",
+    "lakefile.toml": "c9664f636742fd803f7d8c9352c2e30d89512630896617dc83396a84baebc854"
+  },
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.643,
+      "log": "version.log",
+      "log_sha256": "5362a246ce2545424db10a77de8fd4694f4cf8b0170dfd43fa727acf7f7f259b"
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.079,
+      "log": "build.log",
+      "log_sha256": "a30d6eefe7ccec7803482bd446c3d48f7cc46ed86ba99cb839fca134dd7a5a3d"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.201,
+      "log": "axioms.log",
+      "log_sha256": "064b087ebfbb6972925de55d11cd09c64e7726ace4bf3ed2d76a0967015a70cc"
+    }
+  ],
+  "elapsed_seconds": 14.928,
+  "scope": "Kernel checks of the stated declarations and explicit hypotheses, not the unformalized geometry."
+}

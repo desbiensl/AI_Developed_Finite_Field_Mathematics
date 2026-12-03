@@ -10,6 +10,7 @@ import Ordinate
 #print axioms Ordinate.quadratic_gram_diag
 #print axioms Ordinate.gram_energy
 #print axioms Ordinate.auxiliary_energy
+#print axioms Ordinate.auxiliary_energy_with_zeros
 #print axioms Ordinate.twist_pair
 #print axioms Ordinate.paired_parameter_fourth
 #print axioms Ordinate.torsion_correlation
