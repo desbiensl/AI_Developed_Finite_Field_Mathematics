@@ -29,18 +29,8 @@
   \usepackage[]{microtype}
   \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
 \usepackage{xcolor}
-\usepackage[margin=24mm]{geometry}
+\usepackage[top=25mm,bottom=24mm,left=27mm,right=27mm]{geometry}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -119,25 +109,24 @@
 % get rid of language-specific shorthands (see #6817):
 \let\LanguageShortHands\languageshorthands
 \def\languageshorthands#1{}
-\usepackage{fancyhdr,needspace,etoolbox}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize Finite-field mathematics: research revision}
-\fancyhead[R]{\footnotesize 27 November 2026}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
+% Shared print layout for supplements 08–11; embedded in the standalone TeX.
+\usepackage{setspace,amsthm,etoolbox,needspace}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setstretch{1.12}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt plus 1pt}
 \setlength{\emergencystretch}{3em}
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginEnvironment{longtable}{\small}
-\hypersetup{
-  pdfauthor={Louis Desbiens (human initiator and curator); OpenAI's ChatGPT (AI research contributor)},
-  pdfsubject={Research supplement with proposed derivations and reproducible finite checks},
-  colorlinks=true,
-  linkcolor=black,
-  urlcolor=blue,
-  citecolor=black
-}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{11pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{11pt plus 3pt minus 2pt}%
+  \hypersetup{hidelinks,pdfauthor={}}}
+\AtBeginEnvironment{longtable}{\small\setstretch{1.03}}
+\providecommand{\tightlist}{}
+\widowpenalty=5000
+\clubpenalty=5000
+% PDF catalogue description for this supplement.
+\AtBeginDocument{\hypersetup{pdfsubject={Finite-field mathematics: research revision and new exact identities. Curated by Louis Desbiens. Proposed results pending independent review.}}}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -161,33 +150,43 @@ identities}
 \subtitle{Hessian dynamics, twist-paired moments, and rational
 two-torsion}
 \author{}
-\date{27 November 2026}
+\date{Research supplement 08 · 27 November 2026}
 
 \begin{document}
 \maketitle
 
-\textbf{Human initiator and curator:} Louis Desbiens\\
-\textbf{AI mathematical research contributor:} OpenAI's ChatGPT\\
-\textbf{Source reviewed:}
-desbiensl/AI\_Developed\_Finite\_Field\_Mathematics, commit
-286d1c598fc63652b94f44b3cdfa9d4ab99bf1b8, dated 2 November 2026.\\
-\textbf{Status:} Research supplement with proposed derivations, source
-comparisons, and reproducible finite checks. No claim of historical
-priority, independent human certification, or formal proof-assistant
-verification.
+\textbf{Curator} Louis Desbiens\\
+\textbf{Mathematical development} OpenAI's ChatGPT\\
+\textbf{Status} Proposed results awaiting independent specialist
+review\\
+\textbf{Source edition}
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/tree/286d1c598fc63652b94f44b3cdfa9d4ab99bf1b8}{\texttt{286d1c5}}
+· CC BY 4.0
 
-\section{Findings and revised
-assessment}\label{findings-and-revised-assessment}
+\begin{abstract}
 
-The repository has a mathematically useful core. The strongest immediate
-route forward is to build on Article VII's exact autocorrelation
-identity and to place Articles II and III explicitly within the
-Hessian/Lattès literature. This revision develops three substantial
-finite identities and one Fourier-complexity consequence, while leaving
-the advanced convolution-group and semicircle arguments at their
-existing verification status.
+An explicit change of variable identifies the norm-three
+complex-multiplication quotient with the Hessian map. For an elliptic
+curve of odd rational order, the sum of the fourth Fourier moments of
+the curve and its quadratic twist is \(4q^2+2q\). For arbitrary rational
+two-torsion, an autocorrelation is expressed as a sum of elliptic
+traces. The complete auxiliary family also gives a Fourier energy bound
+and a geometric obstruction to an isogeny between two related families.
 
-The main additions are:
+\end{abstract}
+
+\textbf{Keywords} Hessian map, Lattès dynamics, elliptic curves,
+quadratic twists, Fourier moments.
+
+\section{Overview and relation to the earlier
+manuscripts}\label{overview-and-relation-to-the-earlier-manuscripts}
+
+Article VII's autocorrelation identity gives access to twist-paired
+moments and to Fourier coefficients of the auxiliary family. The
+norm-three map of Articles II and III also admits a direct comparison
+with Hessian dynamics.
+
+Four consequences are developed below.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -223,9 +222,9 @@ research, not a claim that these papers appeared after the repository.
 manuscripts}\label{status-of-the-seven-original-manuscripts}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4100}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Manuscript
@@ -291,6 +290,8 @@ Mula, Pintore and Taufer study the Hessian transformation
 as a rigid Lattès map {[}1, equations (5)--(6), Theorem 3.19 and
 Corollary 3.20{]}. Their latest reviewed version is dated 31 July 2026
 and is accepted/in press in \emph{Mathematics of Computation}.
+
+\phantomsection\label{result-1}{}
 
 \textbf{Proposed Proposition 1.} In characteristic different from \(2\)
 and \(3\), the linear map
@@ -409,8 +410,9 @@ E:y^2=g(x)=x^3+ax+b,\qquad
 \Delta_0=-4a^3-27b^2\ne0.
 \]
 
-Assume \(N=\#E(k)\) is odd, equivalently that \(g\) has no root in
-\(k\). Extend the quadratic character by \(\chi(0)=0\), and write
+Assume \(N=\lvert E(k)\rvert\) is odd, equivalently that \(g\) has no
+root in \(k\). Extend the quadratic character by \(\chi(0)=0\), and
+write
 
 \[
 t=a_E=q+1-N,\qquad h(x)=\chi(g(x)).
@@ -432,6 +434,8 @@ A(u)=-1-\sum_{x\in k}h(x)\chi(x-u).
 \]
 
 The constant \(-1\) is required by the two points at infinity.
+
+\phantomsection\label{result-2}{}
 
 \textbf{Proposed Proposition 2.} The complete parameter family has the
 exact moments
@@ -508,7 +512,7 @@ Article VII's elementary identity, with \(\varepsilon=\chi(-1)\), reads
 \[
 C_F(T):=\sum_Pf_F(P)f_F(P+T)
 =\begin{cases}
-\#F(k)-1,&T=O,\\
+\#F(k)-1,&T=O,\\[0pt]
 -\varepsilon a(H_T),&T\ne O.
 \end{cases}
 \]
@@ -523,6 +527,8 @@ Doubling is bijective on an odd-order group. The midpoint \(P=Q\)
 contributes \(1\); the two zero-product inputs contribute zero. Thus
 \((f*f)(T)=1+\sum_x\chi((x-u)g(x))=-a(H_u)\), giving the stated
 correlation formula.
+
+\phantomsection\label{result-3}{}
 
 \textbf{Proposed Theorem 3.} Let
 
@@ -578,12 +584,12 @@ weights to the curves. For example, its second moment would be
 \(1+t^2/[q(q+1)]\), not exactly \(1\).
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2600}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0800}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1400}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1900}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1700}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Field and curve
@@ -609,7 +615,7 @@ Sum
 
 \begin{figure}
 \centering
-\includegraphics[width=1\textwidth,height=\textheight]{twist_fourth_moment.pdf}
+\includegraphics[width=0.98\textwidth,height=\textheight]{twist_fourth_moment.pdf}
 \caption{Exact twist-paired fourth moments. The left panel shows that
 individual curve moments can differ substantially; the right shows the
 common equal-mixture value at each tested prime. The dashed line marks
@@ -638,6 +644,8 @@ Let
 B_\xi=\sum_x\chi(g(x))\psi_0(-\xi x),\qquad
 \tau=\sum_z\chi(z)\psi_0(z).
 \]
+
+\phantomsection\label{result-4}{}
 
 \textbf{Proposed Proposition 4.} One has
 
@@ -671,6 +679,8 @@ squarefree cubic having three geometric zeros, gives
 
 All norms use counting measure. The lower bound uses Hasse's
 \(t^2\le4q\).
+
+\phantomsection\label{result-5}{}
 
 \textbf{Proposed Corollary 5.} The Fourier ratio and energy-capture
 bound are
@@ -718,6 +728,8 @@ K_{e,u}:z^2=(x-u)\frac{g(x)}{x-e}.
 These are nonsingular elliptic curves: the cubic is squarefree because
 \(u\) is distinct from every root of \(g\).
 
+\phantomsection\label{result-6}{}
+
 \textbf{Proposed Theorem 6.} For every \(T=(u,v)\notin D\),
 
 \[
@@ -750,8 +762,8 @@ The classical two-isogeny descent character is
 \[
 \eta_e(P)=
 \begin{cases}
-1,&P=O,\\
-\chi(g'(e)),&P=(e,0),\\
+1,&P=O,\\[0pt]
+\chi(g'(e)),&P=(e,0),\\[0pt]
 \chi(x(P)-e),&\text{otherwise}.
 \end{cases}
 \]
@@ -813,12 +825,12 @@ correlation formula.
 \subsection{Fourier support and a concrete boundary
 example}\label{fourier-support-and-a-concrete-boundary-example}
 
-The translation multipliers form a character \(\kappa:D\to\{\pm1\}\).
-When \(f\) is nonzero this follows by composing translations. It also
-holds when \(f\equiv0\): for \(d=2\) it is automatic, and for \(d=4\)
-the product of the three nonidentity values is
-\(\chi(-\prod_e g'(e))=1\), since the discriminant of a split cubic is a
-square. Consequently
+The translation multipliers form a character
+\(\kappa:D\to\lbrace\pm1\rbrace\). When \(f\) is nonzero this follows by
+composing translations. It also holds when \(f\equiv0\): for \(d=2\) it
+is automatic, and for \(d=4\) the product of the three nonidentity
+values is \(\chi(-\prod_e g'(e))=1\), since the discriminant of a split
+cubic is a square. Consequently
 
 \[
 \boxed{S_E(\psi)=0\quad\text{unless}\quad\psi|_D=\kappa.}
@@ -846,10 +858,10 @@ problem}\label{geometric-interpretation-and-the-distribution-problem}
 curve}\label{the-auxiliary-family-is-two-congruent-to-the-original-curve}
 
 Let \(r_1,r_2,r_3\) be the roots of \(g\). The branch sets of the two
-double covers are \(\{r_1,r_2,r_3,\infty\}\) for \(E\) and
-\(\{r_1,r_2,r_3,u\}\) for \(H_u\). Taking \((u,0)\) as the origin on
-\(H_u\) identifies its nonzero two-torsion with the three roots.
-Therefore
+double covers are \(\lbrace r_1,r_2,r_3,\infty\rbrace\) for \(E\) and
+\(\lbrace r_1,r_2,r_3,u\rbrace\) for \(H_u\). Taking \((u,0)\) as the
+origin on \(H_u\) identifies its nonzero two-torsion with the three
+roots. Therefore
 
 \[
 H_u[2]\simeq E[2]
@@ -886,6 +898,8 @@ There is a concrete further step toward the paired-family problem. Let
 \(\Psi:E\to E\) be the separable degree-three endomorphism from the CM
 setting, and consider the two families \(H_T\) and \(H_{\Psi T}\) over
 the function field \(\bar k(E)\).
+
+\phantomsection\label{result-7}{}
 
 \textbf{Proposed Proposition 7.} These two elliptic curves over the
 function field are not geometrically isogenous. Their rank-two
@@ -1042,11 +1056,11 @@ as interchangeable.
 \section{Reproducibility and observed
 results}\label{reproducibility-and-observed-results}
 
-The independent finite-arithmetic implementation is in
-\textbf{computational-checks/verify\_research\_extensions.py}. It
-imports no elliptic group-law helpers from the earlier checkers. Its
-numerical spectral cross-check uses the full regular convolution matrix,
-so it includes noncyclic groups.
+The
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/computational-checks/verify_research_extensions.py}{finite-arithmetic
+checker} implements the elliptic group law independently of the earlier
+checkers. Its numerical spectral cross-check uses the full regular
+convolution matrix, so it includes noncyclic groups.
 
 Run from the repository root:
 
@@ -1062,8 +1076,8 @@ Python assertions must remain enabled. The recorded environment is
 Python 3.12.14, NumPy 2.3.5, and SymPy 1.14.0.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7200}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2800}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Verification scope
@@ -1105,8 +1119,7 @@ recursive Lucas prime certificates and all 35 programmed CM/EDS cases
 passed. These verify the named arithmetic inputs and implemented
 inequalities, not the entire geometric argument.
 
-\section{Recommended next research
-steps}\label{recommended-next-research-steps}
+\section{Open questions}\label{open-questions}
 
 \textbf{First, consolidate the elementary contribution.} The natural
 short mathematical paper consists of the original autocorrelation proof,
@@ -1140,7 +1153,10 @@ The deliverable is an additive, reviewable research supplement. The
 seven historical manuscripts retain their source editions; their public
 verification status is not silently upgraded.
 
-\section{References}\label{references}
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\small
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -1203,7 +1219,10 @@ verification status is not silently upgraded.
   \url{https://doi.org/10.4153/S000843952610191X}.
 \end{enumerate}
 
-\section{Provenance and reuse}\label{provenance-and-reuse}
+\normalsize
+
+\section*{Provenance and reuse}\label{provenance-and-reuse}
+\addcontentsline{toc}{section}{Provenance and reuse}
 
 This supplement continues the repository's human-directed, substantially
 AI-developed research process. The proofs and computations were checked

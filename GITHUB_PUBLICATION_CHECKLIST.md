@@ -1,5 +1,7 @@
 # GitHub publication checklist
 
+For the 2 December 2026 update, follow the [current copy-over instructions](GITHUB_UPDATE_INSTRUCTIONS.md). The checklist below records the original publication and the 2 November edition.
+
 The files in this folder are intended as **public AI-developed research artifacts, not established mathematical preprints**.
 
 Before making the repository public (manuscript edition date: **31 October 2026**):

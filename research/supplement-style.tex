@@ -1,0 +1,16 @@
+% Shared print layout for supplements 08–11; embedded in the standalone TeX.
+\usepackage{setspace,amsthm,etoolbox,needspace}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setstretch{1.12}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{11pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{11pt plus 3pt minus 2pt}%
+  \hypersetup{hidelinks,pdfauthor={}}}
+\AtBeginEnvironment{longtable}{\small\setstretch{1.03}}
+\providecommand{\tightlist}{}
+\widowpenalty=5000
+\clubpenalty=5000

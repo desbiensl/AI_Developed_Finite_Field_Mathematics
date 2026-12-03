@@ -2,13 +2,13 @@
 
 ## Origins and roles
 
-The five documents record a mathematical investigation initiated and directed by **Louis Desbiens**, who supplied the research questions and goals, guided the project conceptually, selected the material to make publicly available and curated its release.
+The manuscripts and supplements record a mathematical investigation initiated and directed by **Louis Desbiens**, who supplied the research questions and goals, guided the project conceptually, selected the material to make publicly available and curated its release.
 
 **OpenAI's ChatGPT** contributed extensively to the mathematical material, including exploring approaches, algebraic derivations, candidate theorems and arguments, computational checks, attempts to identify exceptions or logical gaps, literature organization, and drafting and revision of the manuscripts. These are mathematical and research contributions, not merely copyediting.
 
-Louis Desbiens is the **human initiator and curator**, not the guarantor that every advanced result is correct. ChatGPT is the **AI mathematical research contributor**, not a conventional scholarly coauthor. No independent mathematical verifier is identified or implied.
+Louis Desbiens is credited as curator. OpenAI’s ChatGPT contributed the mathematical development and writing. Independent specialist review remains pending.
 
-Gemini suggested five directions for the December supplement. ChatGPT developed the mathematical arguments, wrote the verification code and prepared the update under the curator's direction.
+The December supplement develops five research directions through written arguments, computational checks and scoped Lean proofs.
 
 ## Evidence and confidence
 

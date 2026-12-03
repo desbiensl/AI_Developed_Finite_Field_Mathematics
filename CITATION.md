@@ -1,29 +1,18 @@
-# How to cite or acknowledge the collection
+# Citing the collection
 
-The five manuscripts in this repository are **unverified mathematical
-research artifacts**, not peer-reviewed papers or independently certified
-theorems. Please cite the specific manuscript and version used.
+Cite the title, numbered entry, date and Git commit or release used. Credit **Louis Desbiens as curator**. The mathematical development and drafting are attributed to OpenAI’s ChatGPT in the collection’s provenance. Independent specialist review is pending.
 
-Suggested collection citation:
+## Collection citation
 
-> *Explorations in finite-field mathematics: AI-developed research artifacts
-> pending independent verification*, edition of 31 October 2026. Human
-> initiator and curator: Louis Desbiens; AI mathematical research contributor:
-> OpenAI's ChatGPT. Public GitHub collection (repository URL to be supplied
-> after publication). CC BY 4.0.
+*Explorations in finite-field mathematics*. Curated by Louis Desbiens. AI-developed mathematical research collection, first released 31 October 2026, with supplements through 1 December 2026. [Public repository](https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics).
 
-If referencing a result, identify the article, claim number and the statement's
-verification status. A successful finite test is not a proof of a general
-claim. Attribution does not imply Louis Desbiens or OpenAI endorses a changed
-version. Use [VERIFICATION.md](VERIFICATION.md) for limitations and review
-priorities and [LICENSING.md](LICENSING.md) for reuse conditions.
+## Research supplements
 
-## 2 November 2026 update and companion citations
+| Entry | Title and edition |
+| --- | --- |
+| 08 | [*Finite-field mathematics: research revision and new exact identities*](research/2026-11-review/RESEARCH_REVISION.md), 27 November 2026 |
+| 09 | [*Twist-paired fourth moments and rational two-torsion*](research/2026-11-28-twist-torsion/TWIST_TORSION.md), 28 November 2026 |
+| 10 | [*Individual moments and a proposed semicircle theorem*](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md), 29 November 2026 |
+| 11 | [*Quadratic and cubic ordinate characters on elliptic curves*](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md), 1 December 2026 |
 
-**Revised Article IV:** *Quaternionic symmetry and semicircle laws for elliptic Fourier transforms* (revised 2 November 2026). Human initiator and curator: Louis Desbiens; AI mathematical research contributor: OpenAI's ChatGPT. Public research artifact; independent specialist verification pending.
-
-**Technical evidence (06):** *Technical evidence for the quaternionic elliptic Fourier model: Arithmetic normalization, geometric projector, and reproducibility dossier* (2 November 2026). Same contributor roles and verification status.
-
-**Standalone identity (07):** *Exact elliptic Frobenius traces for ordinate-character autocorrelation: A finite-field identity, cubic models, and spectral consequences* (2 November 2026). Same contributor roles and verification status.
-
-Cite the specific manuscript and edition. Do not interpret the contributor roles as independent human proof certification, nor describe these outputs as peer-reviewed preprints. Insert the repository URL once it actually exists.
+For example, cite *Quadratic and cubic ordinate characters on elliptic curves*, supplement 11, proposed Theorem 3, 1 December 2026, curated by Louis Desbiens, followed by the commit or release consulted. The [catalogue](README.md) gives all eleven titles. The [verification register](VERIFICATION.md) records the status of individual claims. [Reuse and attribution terms](LICENSING.md).

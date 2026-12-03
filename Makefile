@@ -36,3 +36,8 @@ article-07:
 
 clean:
 	rm -rf build
+
+PYTHON ?= python3
+.PHONY: supplements
+supplements:
+	$(PYTHON) research/build_supplement.py research/20*/*.md

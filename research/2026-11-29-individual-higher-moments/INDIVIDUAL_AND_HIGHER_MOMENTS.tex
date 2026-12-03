@@ -29,18 +29,8 @@
   \usepackage[]{microtype}
   \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
 \usepackage{xcolor}
-\usepackage[margin=24mm]{geometry}
+\usepackage[top=25mm,bottom=24mm,left=27mm,right=27mm]{geometry}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -119,25 +109,24 @@
 % get rid of language-specific shorthands (see #6817):
 \let\LanguageShortHands\languageshorthands
 \def\languageshorthands#1{}
-\usepackage{fancyhdr,needspace,etoolbox}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize Twist-paired moments and rational two-torsion}
-\fancyhead[R]{\footnotesize 28 November 2026}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
+% Shared print layout for supplements 08–11; embedded in the standalone TeX.
+\usepackage{setspace,amsthm,etoolbox,needspace}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setstretch{1.12}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt plus 1pt}
 \setlength{\emergencystretch}{3em}
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginEnvironment{longtable}{\small}
-\hypersetup{
-  pdfauthor={Louis Desbiens (human initiator and curator); OpenAI's ChatGPT (AI research contributor)},
-  pdfsubject={Research supplement with proposed derivations and reproducible finite checks},
-  colorlinks=true,
-  linkcolor=black,
-  urlcolor=blue,
-  citecolor=black
-}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{11pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{11pt plus 3pt minus 2pt}%
+  \hypersetup{hidelinks,pdfauthor={}}}
+\AtBeginEnvironment{longtable}{\small\setstretch{1.03}}
+\providecommand{\tightlist}{}
+\widowpenalty=5000
+\clubpenalty=5000
+% PDF catalogue description for this supplement.
+\AtBeginDocument{\hypersetup{pdfsubject={Individual moments and a proposed semicircle theorem. Curated by Louis Desbiens. Proposed results pending independent review.}}}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -160,32 +149,42 @@
 \subtitle{Exact twist asymmetry, rational two-torsion, and all fixed
 higher moments}
 \author{}
-\date{29 November 2026}
+\date{Research supplement 10 · 29 November 2026}
 
 \begin{document}
 \maketitle
 
-\textbf{Human initiator and curator:} Louis Desbiens.
+\textbf{Curator} Louis Desbiens\\
+\textbf{Mathematical development} OpenAI's ChatGPT\\
+\textbf{Status} Proposed results awaiting independent specialist
+review\\
+\textbf{Source edition}
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/tree/4393387}{\texttt{4393387}}
+· CC BY 4.0
 
-\textbf{AI mathematical research contributor:} OpenAI's ChatGPT.
+\begin{abstract}
 
-\textbf{Source reviewed:}
-desbiensl/AI\_Developed\_Finite\_Field\_Mathematics, public commit
-4393387, dated 29 November 2026.
+A weighted trace identity gives the difference between the fourth
+Fourier moments of a curve and its quadratic twist. Local monodromy
+bounds the correction and yields an individual fourth-moment limit for
+the allowed characters. A separate convolution argument gives Catalan
+limits for all fixed even moments, vanishing limits for the odd moments,
+and uniform compact support. Together these yield a proposed semicircle
+law for each allowed spectrum, for both signs of the quadratic character
+at \(-1\) and every rational two-torsion order in characteristic greater
+than three.
 
-\textbf{Status:} Proposed mathematical deductions with written proofs
-and reproducible finite checks. Separate AI derivations and adversarial
-AI reviews were used. These do not constitute independent human
-specialist review, peer review, or formal proof-assistant verification.
-Historical priority is not established.
+\end{abstract}
 
-\section{Results and the change in
-scope}\label{results-and-the-change-in-scope}
+\textbf{Keywords} elliptic Fourier transform, quadratic characters,
+torsion, Catalan moments, semicircle law.
 
-The 28 November note established a paired fourth-moment limit. Two
-questions remained: how the individual fourth moments differ, and what
-additional structure is required for higher moments. This note addresses
-both.
+\section{Individual fourth moments and higher
+moments}\label{individual-fourth-moments-and-higher-moments}
+
+The 28 November note established a paired fourth-moment limit. The
+individual twist difference and the higher moments require two further
+arguments.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -210,11 +209,9 @@ both.
 \end{enumerate}
 
 The historical Article IV already proposed a Catalan-moment argument for
-odd group order with \(q\equiv3\pmod4\). The contribution here is a
-self-contained audit and extension to both signs of \(\chi(-1)\) and all
-\(d=1,2,4\), with the arithmetic sector issue treated explicitly. It
-would be inaccurate to describe Catalan moments as a new topic first
-introduced by this note.
+odd group order with \(q\equiv3\pmod4\). The present argument extends
+this treatment to both signs of \(\chi(-1)\) and all \(d=1,2,4\), with
+the arithmetic sector issue treated explicitly.
 
 The weighted-correlation proof of the individual fourth-moment limit is
 logically independent of the later convolution-group argument. This
@@ -347,6 +344,8 @@ Since \(\sum_Uh=-t\), one has \(W_O=-qt+J_0\). Every \(W_S\), \(J_0\),
 and \(\mathcal J\) changes sign under quadratic twisting, with
 parameters and root labels transported by multiplication by \(\delta\).
 
+\phantomsection\label{result-1}{}
+
 \textbf{Proposed Theorem 1.} For every curve in the stated setting,
 
 \[
@@ -394,6 +393,8 @@ This proves (5); substituting \(W_O=-qt+J_0\) proves (6).
 
 \section{Bounding the weighted
 corrections}\label{bounding-the-weighted-corrections}
+
+\phantomsection\label{result-2}{}
 
 \textbf{Proposed Theorem 2.} The following estimates are uniform in the
 curve and finite field:
@@ -455,9 +456,9 @@ infinity with \(e\) and exchanges the other two roots. The local signs
 are therefore:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4300}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Puncture
@@ -537,6 +538,8 @@ particularly simple:
 \tag{10}
 \]
 
+\phantomsection\label{result-3}{}
+
 \textbf{Proposed Corollary 3.} Suppose \(n=N-d>0\). On the individual
 allowed spectrum at exact unit variance,
 
@@ -604,6 +607,8 @@ d^{2r-1}\mid M_{2r}(E)\qquad(r\ge1).
 
 This exact divisibility holds in every degree, independently of the
 asymptotic argument.
+
+\phantomsection\label{result-4}{}
 
 \textbf{Proposed Proposition 4.} If \(T_3=\operatorname{tr}(R^3)/m\),
 then
@@ -823,9 +828,9 @@ The following elementary coset table checks the arithmetic dependence on
 rational two-torsion:
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.0900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Frobenius permutation of nonzero two-torsion
@@ -942,6 +947,8 @@ support}\label{all-fixed-moments-and-compact-support}
 Let \(C_r=\binom{2r}{r}/(r+1)\) be the Catalan number and let
 \(\nu_j(E)=\mathbb E_{\mathscr A_\kappa}X_E^j\).
 
+\phantomsection\label{result-5}{}
+
 \textbf{Proposed Theorem 5.} For every nonsingular curve in the setting
 above and every character \(\psi\),
 
@@ -1036,9 +1043,18 @@ that case.
 The constants are deliberately conservative. For the first few even
 moments, (23) gives:
 
-\begin{longtable}[]{@{}lll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5800}}@{}}
 \toprule\noalign{}
-Moment & Limit & Explicit error at scale \(\sqrt{dq}\) \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Moment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explicit error at scale \(\sqrt{dq}\)
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -1074,6 +1090,8 @@ more arithmetic fourth-moment estimate.
 
 \subsection{The proposed limiting
 laws}\label{the-proposed-limiting-laws}
+
+\phantomsection\label{result-6}{}
 
 \textbf{Proposed Corollary 6.} Along every sequence of nonsingular
 curves over finite fields of characteristic greater than three with
@@ -1171,13 +1189,13 @@ elliptic group law. They are new checks of the identities, not an
 independent reimplementation of the underlying arithmetic. Exact integer
 calculations are distinguished from numerical spectral comparisons.
 
-\textbf{Individual fourth moment.} The checker
-\texttt{computational-checks/verify\_individual\_fourth.py} covers 1,670
-models: all 942 nonsingular short models at primes 5 through 19, all 600
-over \(\mathbf F_{25}\), and 64 sampled models each over
-\(\mathbf F_{49}\) and \(\mathbf F_{125}\). Each selected model is also
-checked against its twist. The counts include isomorphic and repeated
-twist partners.
+\textbf{Individual fourth moment.} The
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/computational-checks/verify_individual_fourth.py}{individual
+fourth-moment checker} covers 1,670 models: all 942 nonsingular short
+models at primes 5 through 19, all 600 over \(\mathbf F_{25}\), and 64
+sampled models each over \(\mathbf F_{49}\) and \(\mathbf F_{125}\).
+Each selected model is also checked against its twist. The counts
+include isomorphic and repeated twist partners.
 
 All recorded assertions passed: 73,546 weighted torsion/parameter
 checks, 7,826 weighted Gram identities, the exact individual and
@@ -1186,12 +1204,13 @@ constants eight and six. Twelve numerical compressed-spectrum
 comparisons verify the individual mean, variance, and fourth-moment
 normalization. Three zero-function cases are included.
 
-\textbf{Higher moments.} The checker
-\texttt{computational-checks/verify\_higher\_moments.py} covers 2,602
-models in 1,301 twist pairs. The sample has 860 models with \(d=1\),
-1,284 with \(d=2\), and 458 with \(d=4\). It uses 24 prime fields from 5
-to 1,009, together with \(\mathbf F_{25}\), \(\mathbf F_{49}\),
-\(\mathbf F_{125}\), and targeted models over \(\mathbf F_{625}\).
+\textbf{Higher moments.} The
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/computational-checks/verify_higher_moments.py}{higher-moment
+checker} covers 2,602 models in 1,301 twist pairs. The sample has 860
+models with \(d=1\), 1,284 with \(d=2\), and 458 with \(d=4\). It uses
+24 prime fields from 5 to 1,009, together with \(\mathbf F_{25}\),
+\(\mathbf F_{49}\), \(\mathbf F_{125}\), and targeted models over
+\(\mathbf F_{625}\).
 
 For the selected fields of size at most 127, the sampler includes every
 \(j\)-value other than 0 and 1728, with both quadratic-twist classes.
@@ -1241,7 +1260,7 @@ checked in all 1,158 such models.
 
 \begin{figure}
 \centering
-\includegraphics{individual_higher_moments.png}
+\includegraphics[width=0.98\textwidth,height=\textheight]{individual_higher_moments.pdf}
 \caption{Individual sixth and eighth moments at exact unit variance. The
 full observed ranges are shown on logarithmic axes; colors distinguish
 rational two-torsion order and diamonds mark the targeted models over
@@ -1283,7 +1302,10 @@ The standalone weighted fourth-moment proof remains useful even if a
 future review changes a step in the more demanding convolution argument.
 It should be evaluated on its own stated inputs.
 
-\section{References and provenance}\label{references-and-provenance}
+\section*{References and provenance}\label{references-and-provenance}
+\addcontentsline{toc}{section}{References and provenance}
+
+\small
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}

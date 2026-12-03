@@ -1,21 +1,2 @@
-\usepackage{fancyhdr,needspace,etoolbox,float}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Quadratic and cubic ordinate characters}
-\fancyhead[R]{\small 1 December 2026}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
-\setlength{\emergencystretch}{2em}
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginEnvironment{longtable}{\small}
-\floatplacement{figure}{H}
-\AtBeginDocument{\hypersetup{pdftitle={Quadratic and cubic ordinate characters on elliptic curves},
- pdfauthor={Louis Desbiens (curator), OpenAI's ChatGPT (AI mathematical contributor)},
- colorlinks=true,linkcolor=black,urlcolor=[RGB]{18,77,108}}}
-\makeatletter
-\renewcommand{\maketitle}{%
-  \thispagestyle{plain}%
-  \begin{center}{\LARGE\@title\par}\vspace{4pt}{\normalsize\@date\par}\end{center}%
-  \vspace{3pt}}
-\makeatother
+% PDF catalogue description for this supplement.
+\AtBeginDocument{\hypersetup{pdfsubject={Quadratic and cubic ordinate characters on elliptic curves. Curated by Louis Desbiens. Proposed results pending independent review.}}}

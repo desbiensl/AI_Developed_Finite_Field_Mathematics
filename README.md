@@ -1,21 +1,31 @@
 # Explorations in finite-field mathematics
 
-### Public AI-developed research manuscripts awaiting independent verification
+**Curator** Louis Desbiens\
+**Mathematical development** OpenAI’s ChatGPT
 
-**Publication classification:** public mathematical research artifacts, **not** independently validated scholarly preprints.  
-**Human initiator and curator:** Louis Desbiens.  
-**AI mathematical research contributor:** OpenAI's ChatGPT.  
-**Affiliation:** none claimed; no institutional endorsement.  
-**Original five-manuscript edition:** 31 October 2026. **Article IV revision and two companion artifacts:** 2 November 2026. **Research supplements:** 27 November to 1 December 2026.\
-**Reuse licenses:** CC BY 4.0 for manuscripts and documentation; MIT for the Python verification scripts.
+This collection presents proposed mathematical results, their proofs and reproducible finite checks. Independent specialist review is pending. The [verification register](VERIFICATION.md) identifies the evidence for each claim. The [provenance statement](PROVENANCE.md) and [citation guide](CITATION.md) record the contributor roles.
 
-> **Verification notice.** The documents contain candidate mathematical contributions and proposed proofs generated in a human-directed, substantially AI-developed investigation. No independent specialist audit, complete proof-assistant verification, or exhaustive novelty review has been performed. Finite computational checks cover selected identities and models only. The results could be correct, partly correct, incomplete, or incorrect. Public availability is an invitation to examine, correct and develop the material, **not** a certification of the mathematics.
+## Manuscripts and research supplements
 
-The human curator organized and released the investigation but does not claim the expertise to independently certify the advanced proofs. The AI is identified as a mathematical contributor, not an accountable scholarly coauthor. See [PROVENANCE.md](PROVENANCE.md) for the development process, [VERIFICATION.md](VERIFICATION.md) for a claim-level coverage map, and [CITATION.md](CITATION.md) for attribution guidance. No private notes, chat transcripts or unpublished handoffs are needed as references for the manuscripts.
+Entries 01–05 are the principal manuscripts, 06–07 are their companions, and 08–11 are the subsequent research supplements. Each PDF has an editable LaTeX source and companion Word and Markdown editions.
+
+| No. | Mathematical topic | Read | Sources | Word | Editable Markdown |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Polynomial and rational osculation | [PDF](PDF/01_Osculation_and_Divisor_Reduction.pdf) | [LaTeX](LaTeX/01_Osculation_and_Divisor_Reduction.tex) | [Word](Word/01_Osculation_and_Divisor_Reduction.docx) | [Markdown](Markdown/01_Osculation_and_Divisor_Reduction.md) |
+| 02 | Primitive norm-three CM dynamics | [PDF](PDF/02_Primitive_CM_Dynamics_and_Rigidity.pdf) | [LaTeX](LaTeX/02_Primitive_CM_Dynamics_and_Rigidity.tex) | [Word](Word/02_Primitive_CM_Dynamics_and_Rigidity.docx) | [Markdown](Markdown/02_Primitive_CM_Dynamics_and_Rigidity.md) |
+| 03 | Division-polynomial covariance and Kummer sequences | [PDF](PDF/03_EDS_Kummer_and_Cyclic_Sequences.pdf) | [LaTeX](LaTeX/03_EDS_Kummer_and_Cyclic_Sequences.tex) | [Word](Word/03_EDS_Kummer_and_Cyclic_Sequences.docx) | [Markdown](Markdown/03_EDS_Kummer_and_Cyclic_Sequences.md) |
+| 04 | Quaternionic Fourier transforms and semicircle laws | [PDF](PDF/04_Quaternionic_Elliptic_Fourier.pdf) | [LaTeX](LaTeX/04_Quaternionic_Elliptic_Fourier.tex) | [Word](Word/04_Quaternionic_Elliptic_Fourier.docx) | [Markdown](Markdown/04_Quaternionic_Elliptic_Fourier.md) |
+| 05 | Symmetry constraints on scalar observables | [PDF](PDF/05_Symmetry_Constraints_on_Scalar_Observables.pdf) | [LaTeX](LaTeX/05_Symmetry_Constraints_on_Scalar_Observables.tex) | [Word](Word/05_Symmetry_Constraints_on_Scalar_Observables.docx) | [Markdown](Markdown/05_Symmetry_Constraints_on_Scalar_Observables.md) |
+| 06 | **Technical companion** -- Frobenius normalization, rank-two geometry, and verification evidence | [PDF](PDF/06_Quaternionic_Fourier_Technical_Evidence.pdf) | [LaTeX](LaTeX/06_Quaternionic_Fourier_Technical_Evidence.tex) | [Word](Word/06_Quaternionic_Fourier_Technical_Evidence.docx) | [Markdown](Markdown/06_Quaternionic_Fourier_Technical_Evidence.md) |
+| 07 | **Standalone companion** -- Exact elliptic Frobenius traces for ordinate-character autocorrelation | [PDF](PDF/07_Exact_Elliptic_Autocorrelation_Trace_Identity.pdf) | [LaTeX](LaTeX/07_Exact_Elliptic_Autocorrelation_Trace_Identity.tex) | [Word](Word/07_Exact_Elliptic_Autocorrelation_Trace_Identity.docx) | [Markdown](Markdown/07_Exact_Elliptic_Autocorrelation_Trace_Identity.md) |
+| 08 | Finite-field mathematics: research revision and new exact identities | [PDF](research/2026-11-review/RESEARCH_REVISION.pdf) | [LaTeX](research/2026-11-review/RESEARCH_REVISION.tex) | [Word](research/2026-11-review/RESEARCH_REVISION.docx) | [Markdown](research/2026-11-review/RESEARCH_REVISION.md) |
+| 09 | Twist-paired fourth moments and rational two-torsion | [PDF](research/2026-11-28-twist-torsion/TWIST_TORSION.pdf) | [LaTeX](research/2026-11-28-twist-torsion/TWIST_TORSION.tex) | [Word](research/2026-11-28-twist-torsion/TWIST_TORSION.docx) | [Markdown](research/2026-11-28-twist-torsion/TWIST_TORSION.md) |
+| 10 | Individual moments and a proposed semicircle theorem | [PDF](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.pdf) | [LaTeX](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.tex) | [Word](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.docx) | [Markdown](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md) |
+| 11 | Quadratic and cubic ordinate characters on elliptic curves | [PDF](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.pdf) | [LaTeX](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.tex) | [Word](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.docx) | [Markdown](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md) |
 
 ## Current research: quadratic and cubic ordinate characters
 
-The **1 December supplement** gives an explicit discrepancy bound for the allowed quadratic spectrum and proves a product-monodromy criterion for the traces along successive isogeny iterates. For a cubic ordinate character it computes the determinant from a single field sum, giving the rotation for a proposed $SU(3)$ trace law. A separate rank-three argument identifies the positive triangle term in the quadratic sixth moment.
+The **1 December supplement** gives an explicit discrepancy bound for the allowed quadratic spectrum and proves a product-monodromy criterion for the traces along successive isogeny iterates. For a cubic ordinate character it computes the determinant from a single field sum, giving the rotation for a proposed $`SU(3)`$ trace law. A separate rank-three argument identifies the positive triangle term in the quadratic sixth moment.
 
 Read the [mathematical supplement](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md) or its [PDF](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.pdf). The [finite checks](research/2026-12-01-ordinate-laws/finite_checks.json) include exact cubic extension counts over fields of sizes 49 and 343. The [Lean project and proof coverage](formal/README.md) document the machine-checked elementary results. The geometric proofs await independent specialist review.
 
@@ -28,29 +38,29 @@ Read the [report](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_H
 [Word edition](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.docx),
 or [LaTeX source](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.tex).
 
-For a nonsingular elliptic curve over $\mathbf F_q$ of characteristic greater
-than three, put $d=\lvert E[2](\mathbf F_q)\rvert\in\lbrace1,2,4\rbrace$.
-The observable is $f(P)=\chi(y(P))$, with $f(O)=0$. Its allowed characters satisfy
-$\psi(S)=\kappa(S)$ for rational two-torsion $S$, where
-$\kappa((e,0))=\chi(-g'(e))$ and $\kappa(O)=1$.
-The note covers **both signs of $\chi(-1)$ and all three values of $d$**.
+For a nonsingular elliptic curve over $`\mathbf F_q`$ of characteristic greater
+than three, put $`d=\lvert E[2](\mathbf F_q)\rvert\in\lbrace1,2,4\rbrace`$.
+The observable is $`f(P)=\chi(y(P))`$, with $`f(O)=0`$. Its allowed characters satisfy
+$`\psi(S)=\kappa(S)`$ for rational two-torsion $`S`$, where
+$`\kappa((e,0))=\chi(-g'(e))`$ and $`\kappa(O)=1`$.
+The note covers **both signs of $`\chi(-1)`$ and all three values of $`d`$**.
 
 | Proposed result | Precise scope |
 | --- | --- |
-| Exact twist difference | An explicit weighted auxiliary-trace formula for $M_4(E)-M_4(E^{(\delta)})$, with a uniform $O(q^{3/2})$ bound |
-| Individual fourth moment | Each curve's allowed spectrum, at exact unit variance, has fourth moment $2+O(q^{-1/2})$; the proof is independent of the later convolution-group argument |
-| All fixed moments | For $X=\gamma S_E/\sqrt{dq}$ on the allowed set, the even moments tend to the Catalan numbers and the odd moments tend to zero, with explicit uniform errors |
-| Pointwise support and limiting law | $\lvert S_E(\psi)\rvert\le2\sqrt{dq}$; the individual allowed measures converge to the radius-two semicircle law as $q\to\infty$ |
+| Exact twist difference | An explicit weighted auxiliary-trace formula for $`M_4(E)-M_4(E^{(\delta)})`$, with a uniform $`O(q^{3/2})`$ bound |
+| Individual fourth moment | Each curve's allowed spectrum, at exact unit variance, has fourth moment $`2+O(q^{-1/2})`$; the proof is independent of the later convolution-group argument |
+| All fixed moments | For $`X=\gamma S_E/\sqrt{dq}`$ on the allowed set, the even moments tend to the Catalan numbers and the odd moments tend to zero, with explicit uniform errors |
+| Pointwise support and limiting law | $`\lvert S_E(\psi)\rvert\le2\sqrt{dq}`$; the individual allowed measures converge to the radius-two semicircle law as $`q\to\infty`$ |
 
-Here $\gamma=1$ when $\chi(-1)=1$ and $\gamma=-i$ otherwise, so $X$ is real.
+Here $`\gamma=1`$ when $`\chi(-1)=1`$ and $`\gamma=-i`$ otherwise, so $`X`$ is real.
 The allowed set includes any additional zero coefficient inside it. Full
-spectra with $d>1$ retain a forced zero atom; the unit-variance scale is defined
-when $N>d$. These are **proposed AI-developed proofs awaiting independent
+spectra with $`d\gt 1`$ retain a forced zero atom; the unit-variance scale is defined
+when $`N\gt d`$. These are **proposed AI-developed proofs awaiting independent
 specialist review**, extending the historical Article IV proposal.
 
 The new finite checks passed on **1,670 fourth-moment models** and **2,602
-higher-moment models in 1,301 twist pairs**, with degrees $1$ through $8$, $10$,
-and $12$ computed. Both checkers reuse the preceding finite-field core; these
+higher-moment models in 1,301 twist pairs**, with degrees $`1`$ through $`8`$, $`10`$,
+and $`12`$ computed. Both checkers reuse the preceding finite-field core; these
 are not independent arithmetic implementations or proofs of a limiting law.
 See [VERIFICATION.md](VERIFICATION.md) for the coverage and
 [computational-checks/README.md](computational-checks/README.md) for the outputs.
@@ -65,27 +75,13 @@ python computational-checks/verify_higher_moments.py
 
 The [28 November note](research/2026-11-28-twist-torsion/TWIST_TORSION.md)
 ([PDF](research/2026-11-28-twist-torsion/TWIST_TORSION.pdf)) gives the unified
-twist-pair fourth-moment identity, its auxiliary-trace correction for $d=2,4$,
+twist-pair fourth-moment identity, its auxiliary-trace correction for $`d=2,4`$,
 exact spectral compression, and the refinement that at most one extra Fourier
 zero can occur inside the allowed set. Its recorded checker covers 11,048 models.
 The scope of that argument is a **paired fourth-moment limit**; the individual
 and all-moment conclusions above use the additional 29 November arguments.
 Its [results](research/2026-11-28-twist-torsion/twist_torsion_results.json)
 remain reproducible with `python computational-checks/verify_twist_torsion.py`.
-
-## Five principal manuscripts and two companion research artifacts
-
-| No. | Mathematical topic | Read | Sources | Word | Editable Markdown |
-| --- | --- | --- | --- | --- | --- |
-| 01 | Polynomial and rational osculation | [PDF](PDF/01_Osculation_and_Divisor_Reduction.pdf) | [LaTeX](LaTeX/01_Osculation_and_Divisor_Reduction.tex) | [Word](Word/01_Osculation_and_Divisor_Reduction.docx) | [Markdown](Markdown/01_Osculation_and_Divisor_Reduction.md) |
-| 02 | Primitive norm-three CM dynamics | [PDF](PDF/02_Primitive_CM_Dynamics_and_Rigidity.pdf) | [LaTeX](LaTeX/02_Primitive_CM_Dynamics_and_Rigidity.tex) | [Word](Word/02_Primitive_CM_Dynamics_and_Rigidity.docx) | [Markdown](Markdown/02_Primitive_CM_Dynamics_and_Rigidity.md) |
-| 03 | Division-polynomial covariance and Kummer sequences | [PDF](PDF/03_EDS_Kummer_and_Cyclic_Sequences.pdf) | [LaTeX](LaTeX/03_EDS_Kummer_and_Cyclic_Sequences.tex) | [Word](Word/03_EDS_Kummer_and_Cyclic_Sequences.docx) | [Markdown](Markdown/03_EDS_Kummer_and_Cyclic_Sequences.md) |
-| 04 | Quaternionic Fourier transforms and semicircle laws | [PDF](PDF/04_Quaternionic_Elliptic_Fourier.pdf) | [LaTeX](LaTeX/04_Quaternionic_Elliptic_Fourier.tex) | [Word](Word/04_Quaternionic_Elliptic_Fourier.docx) | [Markdown](Markdown/04_Quaternionic_Elliptic_Fourier.md) |
-| 05 | Symmetry constraints on scalar observables | [PDF](PDF/05_Symmetry_Constraints_on_Scalar_Observables.pdf) | [LaTeX](LaTeX/05_Symmetry_Constraints_on_Scalar_Observables.tex) | [Word](Word/05_Symmetry_Constraints_on_Scalar_Observables.docx) | [Markdown](Markdown/05_Symmetry_Constraints_on_Scalar_Observables.md) |
-| 06 | **Technical companion** -- Frobenius normalization, rank-two geometry, and verification evidence | [PDF](PDF/06_Quaternionic_Fourier_Technical_Evidence.pdf) | [LaTeX](LaTeX/06_Quaternionic_Fourier_Technical_Evidence.tex) | [Word](Word/06_Quaternionic_Fourier_Technical_Evidence.docx) | [Markdown](Markdown/06_Quaternionic_Fourier_Technical_Evidence.md) |
-| 07 | **Standalone companion** -- Exact elliptic Frobenius traces for ordinate-character autocorrelation | [PDF](PDF/07_Exact_Elliptic_Autocorrelation_Trace_Identity.pdf) | [LaTeX](LaTeX/07_Exact_Elliptic_Autocorrelation_Trace_Identity.tex) | [Word](Word/07_Exact_Elliptic_Autocorrelation_Trace_Identity.docx) | [Markdown](Markdown/07_Exact_Elliptic_Autocorrelation_Trace_Identity.md) |
-
-The text and equation detail have been retained while the publication framing, attribution and claim labels have been revised. The print editions use black-and-white A4 LaTeX with Latin Modern Roman and Latin Modern Math. Word copies are supplementary editable formats; the LaTeX source is the canonical typesetting source for each public PDF.
 
 ## Scope, status and limitations
 
@@ -101,7 +97,7 @@ See the [PDF](research/2026-11-review/RESEARCH_REVISION.pdf) and
 
 These additions include proposed derivations and exact checks on 7,968 prime-field
 curve models. They do not certify the original full convolution-group or
-semicircle claims. The seven historical manuscript editions above are unchanged.
+semicircle claims. The dated print editions of manuscripts 01–07 provide the reference texts for those claims.
 To reproduce the new tests, run
 `python computational-checks/verify_research_extensions.py` from the repository root.
 
@@ -129,21 +125,15 @@ versions for reproducibility, correction and pull requests. The supplied
 `Word/` and `Markdown/` companions are optional for GitHub but included in
 this small release archive. The `PDF/` files are versioned reading copies. To change one manuscript, edit the corresponding `LaTeX/*.tex` file and rebuild. Markdown and Word are convenience editions and are not automatically synchronized by the Makefile.
 
-### November research supplements
+### Research supplements 08–11
 
-The research supplements have their own build commands, separate from the root
-Makefile. They require Pandoc, python-docx, and LibreOffice:
+The four supplements share the A4 layout, Latin Modern text and mathematical fonts of the original manuscripts. Their maintained sources are the linked Markdown files. With Python 3, Pandoc 3, python-docx and a TeX installation providing XeLaTeX and Latin Modern, run the following from the repository root.
 
-~~~sh
-python research/2026-11-review/build_report.py
-python research/2026-11-28-twist-torsion/build_report.py
-python research/2026-11-29-individual-higher-moments/build_report.py
-~~~
+```sh
+make supplements
+```
 
-Each command emits an editable DOCX, standalone LaTeX source, and a PDF beside
-its Markdown source. For these supplements the Markdown is the maintained
-source, and the supplied PDF is rendered from the generated DOCX. Rebuilding
-the emitted LaTeX with a complete TeX installation is also possible.
+The command writes the standalone LaTeX, typeset PDF and editable Word edition beside each Markdown source. To rebuild one supplement, run `python research/build_supplement.py` followed by the path to its Markdown file. The committed TeX also compiles directly with XeLaTeX from its own directory. Any local figure files must be alongside it.
 
 ## Reproducing finite checks
 
@@ -169,7 +159,7 @@ Specific verification questions, underlying hypotheses and unverified steps are 
 
 ## Reuse permissions and release responsibility
 
-The seven mathematical artifacts (`LaTeX/`, `PDF/`, `Markdown/`, `Word/`) and repository
+The eleven mathematical works and repository
 prose documentation are made available under **CC BY 4.0**, to the extent that
 relevant rights are held. The Python verification programs and root Makefile
 are distributed under the **MIT License**. The full CC BY legal code is in

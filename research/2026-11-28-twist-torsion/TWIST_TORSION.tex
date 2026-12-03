@@ -29,18 +29,8 @@
   \usepackage[]{microtype}
   \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
 \usepackage{xcolor}
-\usepackage[margin=24mm]{geometry}
+\usepackage[top=25mm,bottom=24mm,left=27mm,right=27mm]{geometry}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -106,25 +96,24 @@
 % get rid of language-specific shorthands (see #6817):
 \let\LanguageShortHands\languageshorthands
 \def\languageshorthands#1{}
-\usepackage{fancyhdr,needspace,etoolbox}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize Twist-paired moments and rational two-torsion}
-\fancyhead[R]{\footnotesize 28 November 2026}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
+% Shared print layout for supplements 08–11; embedded in the standalone TeX.
+\usepackage{setspace,amsthm,etoolbox,needspace}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setstretch{1.12}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt plus 1pt}
 \setlength{\emergencystretch}{3em}
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginEnvironment{longtable}{\small}
-\hypersetup{
-  pdfauthor={Louis Desbiens (human initiator and curator); OpenAI's ChatGPT (AI research contributor)},
-  pdfsubject={Research supplement with proposed derivations and reproducible finite checks},
-  colorlinks=true,
-  linkcolor=black,
-  urlcolor=blue,
-  citecolor=black
-}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{11pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{11pt plus 3pt minus 2pt}%
+  \hypersetup{hidelinks,pdfauthor={}}}
+\AtBeginEnvironment{longtable}{\small\setstretch{1.03}}
+\providecommand{\tightlist}{}
+\widowpenalty=5000
+\clubpenalty=5000
+% PDF catalogue description for this supplement.
+\AtBeginDocument{\hypersetup{pdfsubject={Twist-paired fourth moments and rational two-torsion. Curated by Louis Desbiens. Proposed results pending independent review.}}}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -147,31 +136,42 @@
 \subtitle{An exact general formula, spectral compression, and a uniform
 fourth-moment limit}
 \author{}
-\date{28 November 2026}
+\date{Research supplement 09 · 28 November 2026}
 
 \begin{document}
 \maketitle
 
-\textbf{Human initiator and curator:} Louis Desbiens.
+\textbf{Curator} Louis Desbiens\\
+\textbf{Mathematical development} OpenAI's ChatGPT\\
+\textbf{Status} Proposed results awaiting independent specialist
+review\\
+\textbf{Source edition}
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/tree/8b4e0a9}{\texttt{8b4e0a9}}
+· CC BY 4.0
 
-\textbf{AI mathematical research contributor:} OpenAI's ChatGPT.
+\begin{abstract}
 
-\textbf{Source reviewed:}
-desbiensl/AI\_Developed\_Finite\_Field\_Mathematics, public commit
-8b4e0a9, dated 28 November 2026.
+For a nonsingular elliptic curve in characteristic greater than three,
+rational two-torsion determines both the support of the quadratic
+ordinate spectrum and a correction to its twist-paired fourth moment.
+Translation by two-torsion permutes a single family of auxiliary
+elliptic traces. A uniform estimate for the resulting correlations gives
+a paired fourth-moment limit of two on the allowed characters. A signed
+quotient matrix gives the exact nonzero spectrum and leaves at most one
+additional zero among those characters.
 
-\textbf{Status:} Proposed mathematical deductions with complete
-arguments and reproducible finite checks. The arguments were checked
-through separate AI derivations. They have not received independent
-human specialist certification or formal proof-assistant verification.
-Historical priority is not established.
+\end{abstract}
 
-\section{What this follow-up adds}\label{what-this-follow-up-adds}
+\textbf{Keywords} elliptic curves, rational two-torsion, quadratic
+twists, fourth moments, spectral compression.
+
+\section{Fourth moments and Fourier
+support}\label{fourth-moments-and-fourier-support}
 
 The 27 November supplement proved an exact fourth-moment identity for a
 quadratic-twist pair with odd group order and an autocorrelation formula
-allowing rational two-torsion. This note combines those results and goes
-further.
+allowing rational two-torsion. The same trace family governs the fourth
+moment for all rational two-torsion orders.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -329,6 +329,8 @@ These are the \(x\)-coordinate transformations induced by translation by
 rational two-torsion. They act on \(U\) and satisfy
 \(\tau_S\tau_T=\tau_{S+T}\).
 
+\phantomsection\label{result-1}{}
+
 \textbf{Proposed Lemma 1.} Put \(B_O=A\), and write \(B_S=B_e\) for
 \(S=(e,0)\). Then
 
@@ -376,6 +378,8 @@ There is no correction when \(d=1\), one when \(d=2\), and three when
 \(d=4\).
 
 \subsection{The exact diagonal norm}\label{the-exact-diagonal-norm}
+
+\phantomsection\label{result-2}{}
 
 \textbf{Proposed Lemma 2.} With \(V=(q+1)s-t^2\),
 
@@ -461,6 +465,8 @@ E^{(\delta)}:y^2=x^3+\delta^2ax+\delta^3b.
 It has order \(N_\delta=q+1+t\) and the same rational two-torsion order
 \(d\).
 
+\phantomsection\label{result-3}{}
+
 \textbf{Proposed Theorem 3.} For every nonsingular \(E/k\) in the stated
 characteristic,
 
@@ -528,9 +534,27 @@ Over \(\mathbf F_{11}\), choose the nonsquare \(\delta=2\). Both curves
 below have \(N=12\), \(t=0\), \(d=2\), cyclic rational group, and
 nontrivial torsion character \(\kappa(S)=-1\).
 
-\begin{longtable}[]{@{}llrrrr@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1600}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1800}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1300}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1300}}@{}}
 \toprule\noalign{}
-Curve & Twist & \(M_4(E)\) & \(M_4(E^{(2)})\) & Pair & \(\mathcal Z\) \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Curve
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Twist
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(M_4(E)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(M_4(E^{(2)})\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pair
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\mathcal Z\)
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -554,6 +578,8 @@ This section uses standard results on étale cohomology: the Grothendieck
 trace formula, the tame Euler-characteristic formula, and Deligne's
 theorem on weights {[}4,5{]}. It is logically separate from the
 elementary finite identities above.
+
+\phantomsection\label{result-4}{}
 
 \textbf{Proposed Theorem 4.} For each rational root \(e\),
 
@@ -674,6 +700,8 @@ supported on
 Call this the allowed character set. It has size \(m=N/d\) and may
 contain one further zero, characterized below.
 
+\phantomsection\label{result-5}{}
+
 \textbf{Proposed Theorem 5.} Choose one representative \(r_A\) of each
 coset \(A\in G/D\) and form
 
@@ -709,6 +737,8 @@ requires no explicit enumeration of group characters.
 
 \subsection{There is at most one additional
 zero}\label{there-is-at-most-one-additional-zero}
+
+\phantomsection\label{result-6}{}
 
 \textbf{Proposed Theorem 6.} If \(m\) is even, exactly \(N-m\) Fourier
 coefficients vanish. If \(m\) is odd, at most one further coefficient
@@ -815,6 +845,8 @@ Y_E(\psi)=\frac{\gamma_\varepsilon S_E(\psi)}{\sqrt{ds}}.
 These variables are real. Give the allowed spectrum of \(E\) and that of
 its quadratic twist mass one-half each. The common denominator remains
 valid even if \(G=D\) for one curve.
+
+\phantomsection\label{result-7}{}
 
 \textbf{Proposed Corollary 7.} This equal mixture has mean zero and
 
@@ -938,8 +970,8 @@ products and separate numerical eigenvalue checks. The default output
 and run log are in this note's directory.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7700}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2300}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Scope
@@ -999,7 +1031,10 @@ identities and the numerical inequality in their stated range; they do
 not prove the cohomological weight theorem or substitute for the general
 argument of Theorem 4.
 
-\section{References and provenance}\label{references-and-provenance}
+\section*{References and provenance}\label{references-and-provenance}
+\addcontentsline{toc}{section}{References and provenance}
+
+\small
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}

@@ -1,4 +1,12 @@
-# Release notes -- 2 November 2026
+# Release notes
+
+## 2 December 2026 · Reading editions and catalogue
+
+The [catalogue](README.md) lists all eleven works in PDF, LaTeX, Word and Markdown. Supplements 08–11 now share the A4 article layout and Latin Modern fonts of the original print editions. The [verification register](VERIFICATION.md) links each numbered result in those supplements to its statement and argument. The GitHub editions preserve TeX delimiters, cardinalities, matrix rows and cross-references through Markdown rendering.
+
+The [Markdown check](reproducibility/check_markdown_math.py) scans the tracked documents. Run `python reproducibility/check_markdown_math.py --github` to compare the source TeX with GitHub’s Markdown preview.
+
+## 2 November 2026
 
 This package updates manuscript 04 from the 31 October collection and adds two mathematically connected but separately readable companion research artifacts.
 

@@ -1,16 +1,18 @@
 # SPDX-License-Identifier: MIT
-# The committed Markdown is the editable source. The generated TeX is standalone
-# alongside the figure. Use "make" with Pandoc and a standard XeLaTeX installation.
-PANDOC ?= pandoc
-LATEXMK ?= latexmk
+PYTHON ?= python3
 NAME := ORDINATE_LAWS
+BUILDER := ../build_supplement.py
+SOURCES := $(NAME).md $(BUILDER) ../supplement-style.tex ../supplement-layout.lua print-header.tex
 
-$(NAME).pdf: $(NAME).tex trace_distributions.png
-	$(LATEXMK) -xelatex -interaction=nonstopmode -halt-on-error $(NAME).tex
+.PHONY: all
+all:
+	$(PYTHON) $(BUILDER) $(NAME).md
 
-$(NAME).tex: $(NAME).md print-header.tex
-	$(PANDOC) --standalone --from=markdown+tex_math_dollars --to=latex \
-		--include-in-header=print-header.tex -V papersize=a4 \
-		-V geometry:margin=23mm -V fontsize=11pt \
-		-V mainfont="Latin Modern Roman" -V mathfont="Latin Modern Math" \
-		-o $(NAME).tex $(NAME).md
+$(NAME).pdf: $(SOURCES) trace_distributions.png
+	$(PYTHON) $(BUILDER) --pdf-only $(NAME).md
+
+$(NAME).tex: $(SOURCES)
+	$(PYTHON) $(BUILDER) --tex-only $(NAME).md
+
+$(NAME).docx: $(SOURCES) trace_distributions.png
+	$(PYTHON) $(BUILDER) --docx-only $(NAME).md

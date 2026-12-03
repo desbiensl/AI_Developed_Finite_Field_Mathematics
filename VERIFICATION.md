@@ -1,5 +1,38 @@
 # Verification register: historical manuscripts and research supplements
 
+## Index of numbered results in supplements 08–11
+
+Each row links to the statement and its argument. The evidence tables below give the computational coverage and the scope of formal verification.
+
+| Supplement | Statement | Mathematical result |
+| --- | --- | --- |
+| 08 | [Proposition 1](research/2026-11-review/RESEARCH_REVISION.md#result-1) | Hessian conjugacy for the norm-three quotient |
+| 08 | [Proposition 2](research/2026-11-review/RESEARCH_REVISION.md#result-2) | First and second trace sums of the complete parameter family |
+| 08 | [Theorem 3](research/2026-11-review/RESEARCH_REVISION.md#result-3) | Exact twist-paired fourth moment for odd rational order |
+| 08 | [Proposition 4](research/2026-11-review/RESEARCH_REVISION.md#result-4) | Additive Fourier transform of the auxiliary trace family |
+| 08 | [Corollary 5](research/2026-11-review/RESEARCH_REVISION.md#result-5) | Fourier ratio and energy captured by a frequency set |
+| 08 | [Theorem 6](research/2026-11-review/RESEARCH_REVISION.md#result-6) | Autocorrelation in the presence of rational two-torsion |
+| 08 | [Proposition 7](research/2026-11-review/RESEARCH_REVISION.md#result-7) | Generic nonisogeny and the obstruction to a rank-one twist |
+| 09 | [Lemma 1](research/2026-11-28-twist-torsion/TWIST_TORSION.md#result-1) | Torsion translations of the auxiliary trace family |
+| 09 | [Lemma 2](research/2026-11-28-twist-torsion/TWIST_TORSION.md#result-2) | Exact diagonal norm of the trace array |
+| 09 | [Theorem 3](research/2026-11-28-twist-torsion/TWIST_TORSION.md#result-3) | Twist-paired fourth moment with the torsion correction |
+| 09 | [Theorem 4](research/2026-11-28-twist-torsion/TWIST_TORSION.md#result-4) | Uniform bound for the auxiliary trace correlations |
+| 09 | [Theorem 5](research/2026-11-28-twist-torsion/TWIST_TORSION.md#result-5) | Compression to the allowed character spectrum |
+| 09 | [Theorem 6](research/2026-11-28-twist-torsion/TWIST_TORSION.md#result-6) | Parity and the possible additional Fourier zero |
+| 09 | [Corollary 7](research/2026-11-28-twist-torsion/TWIST_TORSION.md#result-7) | Fourth moment of the normalized twist mixture |
+| 10 | [Theorem 1](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-1) | Exact difference of the two fourth moments |
+| 10 | [Theorem 2](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-2) | Uniform estimates for the weighted trace corrections |
+| 10 | [Corollary 3](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-3) | Individual fourth moment at exact unit variance |
+| 10 | [Proposition 4](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-4) | Finite decomposition of the sixth moment |
+| 10 | [Theorem 5](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-5) | Pointwise spectral support and all fixed moments |
+| 10 | [Corollary 6](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-6) | Individual and full-spectrum limiting measures |
+| 11 | [Theorem 1](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-1) | Interval discrepancy of the individual allowed quadratic spectrum |
+| 11 | [Theorem 2](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-2) | Product monodromy and mixed moments along isogeny iterates |
+| 11 | [Theorem 3](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-3) | Arithmetic phase of the cubic determinant |
+| 11 | [Theorem 4](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-4) | Fixed mixed moments of the rotated cubic trace |
+| 11 | [Proposition 5](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-5) | Completed quadratic trace identity and triangle decomposition |
+| 11 | [Theorem 6](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md#result-6) | Rank-three convolution group and even-moment estimates |
+
 ## December 1, 2026 ordinate-character laws
 
 The [supplement](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md) records the hypotheses, arithmetic normalization and proof dependencies for each result.
@@ -9,7 +42,7 @@ The [supplement](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md) records the
 | Individual quadratic discrepancy | Explicit deduction from the prior support and Chebyshev estimates and the published interval approximation. |
 | Joint auxiliary trace laws | Product-monodromy proof on the elliptic base, local conductors and a finite mixed-moment inequality. The checker evaluates 54 CM models. |
 | Cubic determinant and trace law | Two arguments for determinant constancy and an explicit arithmetic phase. Exact group-ring Newton checks cover all 42 short nonsingular models over the field of seven elements and all 336 characters counted across those models. The limiting law additionally uses convolution and weights. |
-| Quadratic sixth moment | The exact triangle identity was checked on 383 models. A separate written $SO_3$ argument gives the invariant line, its arithmetic sign and the all-even moment errors. |
+| Quadratic sixth moment | The exact triangle identity was checked on 383 models. A separate written $`SO_3`$ argument gives the invariant line, its arithmetic sign and the all-even moment errors. |
 | Lean 4 | Universal finite-field and matrix results, and three kernel-reduced examples. See the [declarations and boundaries](formal/README.md) and the [axiom audit](formal/Audit.lean). |
 
 ## November 29, 2026 individual and higher moments
@@ -18,25 +51,25 @@ The [new note](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGH
 ([PDF](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.pdf))
 supplies proposed proofs of the individual fourth-moment difference and all
 fixed moments of the allowed spectrum. The hypotheses are nonsingularity and
-characteristic greater than three; both signs of $\chi(-1)$ and all rational
-two-torsion orders $d=1,2,4$ are included. Independent specialist review remains
+characteristic greater than three; both signs of $`\chi(-1)`$ and all rational
+two-torsion orders $`d=1,2,4`$ are included. Independent specialist review remains
 pending. Separate AI derivations and adversarial AI reviews are additional
 error checking, not human certification or formal verification.
 
 The higher-moment measure is uniform on the characters satisfying
-$\psi(S)=\kappa(S)$ for every rational two-torsion point, including any extra
+$`\psi(S)=\kappa(S)`$ for every rational two-torsion point, including any extra
 zero coefficient inside this set. Its real variable is
-$X=\gamma S_E/\sqrt{dq}$, where $\gamma=1$ or $-i$ according to the sign of
-$\chi(-1)$. Replacing $q$ by $N-d$ gives exact unit variance when $N>d$.
+$`X=\gamma S_E/\sqrt{dq}`$, where $`\gamma=1`$ or $`-i`$ according to the sign of
+$`\chi(-1)`$. Replacing $`q`$ by $`N-d`$ gives exact unit variance when $`N\gt d`$.
 
 | Claim | Written proof and inputs | Computational evidence | Boundary of verification |
 | --- | --- | --- | --- |
 | Exact fourth-moment twist difference | Weighted Gram identity, torsion Möbius action, Parseval | 1,670 models; 73,546 weighted parameter checks and 7,826 weighted Gram identities | Finite identities are checked; the general derivation remains proposed |
 | Uniform weighted-correlation bounds and individual fourth-moment limit | Explicit local monodromy, trace formula, tame Euler characteristic, Deligne weights | Exact finite values satisfy the stated squared bounds; 12 numerical spectral normalization comparisons | The cohomological proof is independent of the later convolution-group argument and is not verified by these computations |
 | Geometric group and arithmetic square sector | CDRS property-P category, torsion self-twists, quaternionic lifts, orthogonal Frobenius factorization, explicit sector scalars | Finite quaternionic calculations and higher-moment consistency checks | No program verifies the Tannakian group or the arithmetic sheaf decomposition |
-| Support $\lvert S_E(\psi)\rvert\le2\sqrt{dq}$ | Pure weight-zero square sector, Lang twists, exact Fourier trace identity | The finite moment data provide consistency evidence | The uniform support theorem depends on the stated sheaf and purity argument |
+| Support $`\lvert S_E(\psi)\rvert\le2\sqrt{dq}`$ | Pure weight-zero square sector, Lang twists, exact Fourier trace identity | The finite moment data provide consistency evidence | The uniform support theorem depends on the stated sheaf and purity argument |
 | All fixed Catalan even moments and vanishing limiting odd moments | Punctual invariant tensors, arithmetic normalization, rank formula, stalk weights | 2,602 models in 1,301 twist pairs; exact raw moments in degrees 1–8, 10 and 12 | Tested degrees and fields do not establish the assertion for every fixed degree or its uniform asymptotic bound |
-| Individual allowed-spectrum semicircle law | All fixed moments plus common compact support | No limiting theorem is mechanically verified | No curve or twist averaging is needed in the proposed theorem; full spectra with $d>1$ keep their forced zero atom |
+| Individual allowed-spectrum semicircle law | All fixed moments plus common compact support | No limiting theorem is mechanically verified | No curve or twist averaging is needed in the proposed theorem; full spectra with $`d\gt 1`$ keep their forced zero atom |
 
 The fourth-moment checker, `computational-checks/verify_individual_fourth.py`,
 covers all 942 nonsingular short models at primes 5 through 19, all 600 models
@@ -69,9 +102,9 @@ specialist review.
 
 | Claim | Written proof and inputs | Computational evidence | Scope |
 | --- | --- | --- | --- |
-| Unified twist-pair fourth moment | Torsion Möbius action, character orthogonality, Parseval, exact Gram identity | 11,048 model-by-model twist comparisons | The odd-order polynomial acquires a necessary correlation correction for $d=2,4$ |
-| Bound $\lvert Z_e\rvert\le8q^{3/2}$ | Explicit $I_2$ fibers, scalar quadratic inertia at infinity, trace formula, tame Euler characteristic, Deligne weights | Local algebra and finite values are consistent; computations do not prove the cohomology | Uniform in nonsingular curves over finite fields of characteristic greater than three |
-| Paired allowed-spectrum fourth moment $2+O(q^{-1/2})$ | Exact identity plus the correction bound, with explicitly defined measure and variance scale | Exact finite moments and normalization | Scope of the 28 November argument: a paired fourth-moment limit. The 29 November note supplies additional individual and higher-moment arguments |
+| Unified twist-pair fourth moment | Torsion Möbius action, character orthogonality, Parseval, exact Gram identity | 11,048 model-by-model twist comparisons | The odd-order polynomial acquires a necessary correlation correction for $`d=2,4`$ |
+| Bound $`\lvert Z_e\rvert\le8q^{3/2}`$ | Explicit $`I_2`$ fibers, scalar quadratic inertia at infinity, trace formula, tame Euler characteristic, Deligne weights | Local algebra and finite values are consistent; computations do not prove the cohomology | Uniform in nonsingular curves over finite fields of characteristic greater than three |
+| Paired allowed-spectrum fourth moment $`2+O(q^{-1/2})`$ | Exact identity plus the correction bound, with explicitly defined measure and variance scale | Exact finite moments and normalization | Scope of the 28 November argument: a paired fourth-moment limit. The 29 November note supplies additional individual and higher-moment arguments |
 | Reduced matrix and exact Fourier zero count | Torsion translation identity and integer rank modulo two | Full block factorization on 11,048 models; 1,051 numerical spectrum comparisons | At most one additional zero beyond the forced support restriction |
 | Correlation and fourth-moment divisibility | Gram matrix and torsion cosets | 408,476 non-torsion correlations; 3,480 order-four zero checks | Exact finite statements, including groups equal to their two-torsion subgroup |
 
@@ -116,6 +149,12 @@ certified by a human specialist or a proof assistant.
 | 03 | Kummer covariance, branch-layer independence, 78-position recurrence and 39-word bounds, quotient/isogeny geometry | Character and integer threshold calculations; `verify_revision_identities.py` | **Unreviewed candidate geometric proofs** | Kummer character-sum inputs; conductor and geometric independence; descent |
 | 04 | Uniform elliptic Fourier envelope, full quaternionic convolution group, moment estimate, semicircle limit, autocorrelation | Historical quaternion/Fourier checks plus the 29 November extended proof and exact moment data | **Proposed geometric and asymptotic proofs; independent specialist review pending** | Convolution duality, arithmetic sector scalars, purity and moment bounds |
 | 05 | Negation-invariant parity obstruction, normalized division-polynomial identity, symmetry-aware surrogate covariance and limit | Finite normalization, covariance and Fourier tests | **Elementary arguments supplied; no independent expert verification** | Normalization conventions; probabilistic assumptions and interpretation |
+| 06 | Frobenius normalization and the rank-two geometric model | Exact extension recurrences, quaternion matrices and quotient calculations | Proposed cohomological argument | Arithmetic descent and the singular fibres |
+| 07 | Exact autocorrelation trace identity for odd rational order | Finite point counts, quartic and cubic models, and group-ring tests | Proposed elementary argument | Exceptional midpoint and the points at infinity |
+| 08 | Hessian conjugacy, twist-paired moments and torsion autocorrelation | Written deductions and exact checks on 7,968 models | Proposed results | Trace-family normalization and nonisogeny |
+| 09 | Torsion correction, signed spectral compression and the paired fourth-moment limit | Exact checks on 11,048 models | Proposed results | Local monodromy and the possible extra zero |
+| 10 | Individual fourth moments and a semicircle law for the allowed spectrum | Exact checks on 1,670 fourth-moment and 2,602 higher-moment models | Proposed geometric and asymptotic arguments | Weight estimates and arithmetic square sectors |
+| 11 | Effective quadratic discrepancy, joint traces, cubic determinant and even moments | Finite model checks and scoped elementary Lean proofs | Geometric and limiting claims await independent review | Cubic determinant phase and arithmetic orientation in rank three |
 
 ## How evidence is classified
 
@@ -123,7 +162,7 @@ certified by a human specialist or a proof assistant.
 | --- | --- | --- |
 | Public classical source | A theorem or definition in cited external mathematics literature | Yes; manuscript bibliographies |
 | Human-independent specialist proof review | A qualified mathematician independently checks a new argument and its hypotheses | **No** |
-| Machine-checked proof | Kernel-verified derivation without unproved candidate-claim axioms | **No** |
+| Machine-checked proof | Lean kernel verification of a stated result and its dependencies | **Scoped** to the [elementary declarations and finite examples](formal/README.md) in supplement 11. Independent specialist review of the geometric arguments is pending. |
 | Exact finite computation | Reproducible checks of specific integers and finite-field instances | Yes, within documented bounds |
 | Symbolic algebra check | Symbolic identity on programmed expressions | Yes, within documented hypotheses |
 | Floating-point Fourier evaluation | Numerically tests sampled transform values with tolerances | Yes, within sampled models only |
@@ -132,8 +171,6 @@ certified by a human specialist or a proof assistant.
 ## Detailed program-to-claim coverage
 
 The comprehensive table below updates the earlier validation coverage, using each paper's section or claim number (the word *Proposed* was added to new theorem/corollary labels). A passing check does not validate the assumptions of a geometric proof.
-
-
 
 This coverage map references the **numbered statements and headings in the manuscripts**, not PDF page numbers (which may change on re-typesetting). A check being listed next to a result does **not** mean that the result, in its full generality, has been proved by code.
 
@@ -207,7 +244,7 @@ The five machine-readable results in `computational-checks/` are the **archived 
 
 The table below records the coverage of the historical Article IV edition.
 The 29 November supplement adds an explicit proposed proof covering both
-signs of $\chi(-1)$ and $d=1,2,4$; its separate coverage is recorded above.
+signs of $`\chi(-1)`$ and $`d=1,2,4`$; its separate coverage is recorded above.
 The historical checks alone do not establish those extensions.
 
 | Manuscript claim | Executed check | Boundary of verification |
@@ -221,7 +258,6 @@ The historical checks alone do not establish those extensions.
 | Proposed Theorem D, autocorrelation envelope | `verify_small_fourier.py` tests 3,110 nonzero shifts by **exact integer correlation** on selected small curves | Does not verify the full genus-five cover argument or the universal theorem |
 | Section 10, extension-field phases | `check_finite_algebra.py` checks finite-factor traces for extension degrees 1--6 | Does not prove the complete extension-field distribution or geometric arguments |
 | Sections 11--12, scalar-information consequences | Some simple consequences can be checked arithmetically given an envelope | No cryptanalytic speedup, security proof, or deterministic distribution law follows from these tests |
-
 
 ### November 2 addendum to Article IV and companion manuscripts 06--07
 

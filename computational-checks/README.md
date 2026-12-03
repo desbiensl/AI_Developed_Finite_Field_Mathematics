@@ -17,8 +17,8 @@ Two new checkers accompany the
 Its proposed proofs cover the exact fourth-moment twist difference, the
 individual fourth-moment limit, all fixed Catalan even moments and vanishing
 limiting odd moments, and the support bound
-$\lvert S_E(\psi)\rvert\le2\sqrt{dq}$. The scope includes both signs of
-$\chi(-1)$ and all $d=1,2,4$. Independent specialist review remains pending.
+$`\lvert S_E(\psi)\rvert\le2\sqrt{dq}`$. The scope includes both signs of
+$`\chi(-1)`$ and all $`d=1,2,4`$. Independent specialist review remains pending.
 
 Run from the repository root with assertions enabled:
 
@@ -47,9 +47,9 @@ The checker also checks divisibility, odd symmetry, and normalization.
 
 The higher-moment sample uses a specified list of primes through 1009, plus
 F25, F49, F125, and five specified models and their twists over F625. At the
-tested fields of size at most 127 it uses every $j$-value other than $0$ and
-$1728$; in larger tested prime fields it samples 48 distinct such values.
-The specified exceptional $j$ classes are also included. This does not mean
+tested fields of size at most 127 it uses every $`j`$-value other than $`0`$ and
+$`1728`$; in larger tested prime fields it samples 48 distinct such values.
+The specified exceptional $`j`$ classes are also included. This does not mean
 every prime or every curve model up to 1009 was tested. Isomorphic repetitions
 can occur, and no statistical independence is claimed.
 

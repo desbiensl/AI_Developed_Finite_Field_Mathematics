@@ -1,0 +1,47 @@
+{
+  "reading_edition": "2026-12-02",
+  "base_commit": "b3bbcf0f3eb56f768499bdeb34a9483e5313ec3a",
+  "scope": "Editorial rendering, navigation and document builds. Mathematical proof status is recorded in VERIFICATION.md.",
+  "markdown": {
+    "tracked_files": 22,
+    "inline_expressions": 3651,
+    "display_expressions": 533,
+    "renderer": "GitHub Markdown preview API, gfm mode",
+    "tex_preservation": "All returned TeX expressions matched their sources.",
+    "typesetting": "MathJax 3.2.2 with TeX and SVG, including AMS environments, with error masking disabled.",
+    "typesetting_errors": 0,
+    "catalogue_entries": 11,
+    "numbered_supplement_result_links": 26
+  },
+  "supplements": [
+    {
+      "entry": "08",
+      "source": "research/2026-11-review/RESEARCH_REVISION.md",
+      "pdf_pages": 15,
+      "numbered_results": 7,
+      "word_native_equations": 275
+    },
+    {
+      "entry": "09",
+      "source": "research/2026-11-28-twist-torsion/TWIST_TORSION.md",
+      "pdf_pages": 12,
+      "numbered_results": 7,
+      "word_native_equations": 342
+    },
+    {
+      "entry": "10",
+      "source": "research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md",
+      "pdf_pages": 16,
+      "numbered_results": 6,
+      "word_native_equations": 438
+    },
+    {
+      "entry": "11",
+      "source": "research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md",
+      "pdf_pages": 12,
+      "numbered_results": 6,
+      "word_native_equations": 484
+    }
+  ],
+  "print": "Standalone LaTeX compiled with XeLaTeX. A4 pages, Latin Modern Roman text and Latin Modern Math. The four final compilation logs had no missing glyphs or overfull boxes."
+}

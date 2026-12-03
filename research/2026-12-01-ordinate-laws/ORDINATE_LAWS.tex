@@ -29,18 +29,8 @@
   \usepackage[]{microtype}
   \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
 \usepackage{xcolor}
-\usepackage[margin=23mm]{geometry}
+\usepackage[top=25mm,bottom=24mm,left=27mm,right=27mm]{geometry}
 \usepackage{color}
 \usepackage{fancyvrb}
 \newcommand{\VerbBar}{|}
@@ -105,7 +95,7 @@
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\setcounter{secnumdepth}{5}
 \ifLuaTeX
 \usepackage[bidi=basic]{babel}
 \else
@@ -119,27 +109,24 @@
 % get rid of language-specific shorthands (see #6817):
 \let\LanguageShortHands\languageshorthands
 \def\languageshorthands#1{}
-\usepackage{fancyhdr,needspace,etoolbox,float}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Quadratic and cubic ordinate characters}
-\fancyhead[R]{\small 1 December 2026}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
-\setlength{\emergencystretch}{2em}
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginEnvironment{longtable}{\small}
-\floatplacement{figure}{H}
-\AtBeginDocument{\hypersetup{pdftitle={Quadratic and cubic ordinate characters on elliptic curves},
- pdfauthor={Louis Desbiens (curator), OpenAI's ChatGPT (AI mathematical contributor)},
- colorlinks=true,linkcolor=black,urlcolor=[RGB]{18,77,108}}}
-\makeatletter
-\renewcommand{\maketitle}{%
-  \thispagestyle{plain}%
-  \begin{center}{\LARGE\@title\par}\vspace{4pt}{\normalsize\@date\par}\end{center}%
-  \vspace{3pt}}
-\makeatother
+% Shared print layout for supplements 08–11; embedded in the standalone TeX.
+\usepackage{setspace,amsthm,etoolbox,needspace}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\setstretch{1.12}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{11pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{11pt plus 3pt minus 2pt}%
+  \hypersetup{hidelinks,pdfauthor={}}}
+\AtBeginEnvironment{longtable}{\small\setstretch{1.03}}
+\providecommand{\tightlist}{}
+\widowpenalty=5000
+\clubpenalty=5000
+% PDF catalogue description for this supplement.
+\AtBeginDocument{\hypersetup{pdfsubject={Quadratic and cubic ordinate characters on elliptic curves. Curated by Louis Desbiens. Proposed results pending independent review.}}}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -162,87 +149,69 @@
 \subtitle{Effective distribution, independent auxiliary traces, and an
 explicit cubic determinant}
 \author{}
-\date{1 December 2026}
+\date{Research supplement 11 · 1 December 2026}
 
 \begin{document}
 \maketitle
 
-Louis Desbiens initiated and curates this investigation. Gemini proposed
-the five research questions. OpenAI's ChatGPT developed the arguments
-and computational checks below. The base revision is
-\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/tree/30d05e17c31213fa0318eabe0eda0f606bfcd3e7}{30d05e1}.
-The theorems are proposed research results submitted for independent
-mathematical review. The precise scope of the Lean proofs appears in the
-last section.
+\textbf{Curator} Louis Desbiens\\
+\textbf{Mathematical development} OpenAI's ChatGPT\\
+\textbf{Status} Proposed results awaiting independent specialist
+review\\
+\textbf{Source edition}
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/tree/30d05e17c31213fa0318eabe0eda0f606bfcd3e7}{\texttt{30d05e1}}
+· CC BY 4.0
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3378}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6622}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Question
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Result in this supplement
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-How quickly does an individual quadratic spectrum approach the
-semicircle? & An explicit interval inequality and the uniform bound
-\(5(d/q)^{1/8}\) on the allowed characters. The signed result uses the
-November Chebyshev bounds. \\
-Are the traces at \(T\) and \(\Psi T\) independent? & Product geometric
-monodromy and a finite mixed-moment bound. The proof also covers any
-fixed number of distinct iterates of an odd-degree separable
-endomorphism of degree greater than one. \\
-Which complex law describes the cubic Fourier spectrum? & A degree-three
-\(L\)-polynomial with an explicit determinant. Its phase gives the
-rotation for a proposed \(SU(3)\) trace law with uniform fixed-moment
-errors. \\
-What gives the positive triangle term in the sixth moment? & An exact
-finite triangle sum and a rank-three auxiliary convolution proof. An
-invariant alternating tensor supplies the main term. A fixed divisor in
-the open triangle surface contributes too little. \\
-Which elementary arguments can be machine-checked? & A pinned Lean 4
-project, including finite-field character identities, signed-block
-factorization and the determinant argument for the Fourier zero
-count. \\
-\end{longtable}
+\begin{abstract}
 
-\begin{figure}
-\centering
-\includegraphics{trace_distributions.png}
-\caption{Two different averages over the field of 1,009 elements. Left,
-a point of the CM curve runs through the common smooth locus. Right, a
-character runs through the full group dual of a different curve. The red
-boundary is the trace image boundary of SU(3) after the explicit phase
-correction. Details are given in the verification section.}
-\end{figure}
+For quadratic ordinate characters, the November Chebyshev estimates give
+an explicit discrepancy bound of \(5(d/q)^{1/8}\) for the allowed
+spectrum. Auxiliary elliptic traces along fixed iterates of a separable
+odd-degree endomorphism of degree greater than one have product
+geometric monodromy. For cubic characters, a field sum determines the
+determinant and the rotation of a proposed \(SU(3)\) trace law. A
+separate rank-three argument identifies the positive leading
+contribution of the triangle term in the quadratic sixth moment. Exact
+computations and Lean declarations verify specified finite identities
+and elementary steps.
 
-\section{Conventions}\label{conventions}
+\end{abstract}
+
+\textbf{Keywords} ordinate characters, elliptic Fourier transform,
+discrepancy, monodromy, cubic determinant, sixth moment.
+
+\section*{Conventions}\label{conventions}
+\addcontentsline{toc}{section}{Conventions}
 
 Let \(k=\mathbf F_q\) with characteristic \(p>3\), and let
 \(E:y^2=g(x)=x^3+ax+b\) be nonsingular. Put \(G=E(k)\), \(N=|G|\),
 \(t=q+1-N\), \(D=E[2](k)\), \(d=|D|\in\{1,2,4\}\) and \(n=N-d\). Write
 \(B=E[2](\bar k)\setminus\{O\}\) for the \textbf{three geometric} finite
 branch points. A sum over \(D\) uses rational points. For a group
-function \(u\) put \[
+function \(u\) put
+
+\[
 \widehat u(\psi)=\sum_{P\in G}u(P)\psi(P),\qquad
 (u*v)(T)=\sum_{P\in G}u(P)v(T-P).
-\] The quadratic character \(\chi\) and the order-three character
-\(\xi\), when it exists, take value zero at zero. Set \(f(O)=0\),
+\]
+
+The quadratic character \(\chi\) and the order-three character \(\xi\),
+when it exists, take value zero at zero. Set \(f(O)=0\),
 \(f(P)=\chi(y(P))\) elsewhere, and \(\varepsilon=\chi(-1)\). On \(D\)
 put \(\kappa(O)=1\) and \(\kappa((e,0))=\chi(-g'(e))\). The November
 translation formula gives \(f(P+S)=\kappa(S)f(P)\) and the character
 \(\kappa\) on \(D\). Write \(\mathscr A=\{\psi:\psi|_D=\kappa\}\), and
 give each of its \(N/d\) characters equal weight, including any zero
 coefficient. With \(\gamma=1\) for \(\varepsilon=1\) and \(\gamma=-i\)
-otherwise, define \[
+otherwise, define
+
+\[
 X(\psi)=\gamma\widehat f(\psi)/\sqrt{dq},\qquad
 v=\mathbb E_{\mathscr A}X^2=n/q,\qquad
 M_{2r}=N^{-1}\sum_\psi |\widehat f(\psi)|^{2r}.
-\] The radius-two semicircle law \(\sigma\) has density
+\]
+
+The radius-two semicircle law \(\sigma\) has density
 \((2\pi)^{-1}\sqrt{4-x^2}\) on \([-2,2]\). Its angle parametrization
 \(x=2\cos\theta\) has density \(2\sin^2\theta/\pi\). Write
 \(U_j(\cos\theta)=\sin((j+1)\theta)/\sin\theta\), with continuous
@@ -250,24 +219,34 @@ endpoint values. Parameter averages in Section 2 are over rational
 points of a base curve. The quadratic and cubic Fourier laws are
 averages over group characters.
 
-\section{1. A finite discrepancy bound for each allowed
+\section{A finite discrepancy bound for each allowed
 spectrum}\label{a-finite-discrepancy-bound-for-each-allowed-spectrum}
 
 For probability measures on \(\mathbf R\), let
-\(D_{\rm K}(\mu,\nu)=\sup_x|\mu(({-}\infty,x])-\nu(({-}\infty,x])|\) and
-\(D_{\rm int}\) be the supremum over closed intervals. Write \(\mu\) for
-the law of \(X\) on \(\mathscr A\), and
+\(D_{\mathrm{K}}(\mu,\nu)=\sup_x|\mu(({-}\infty,x])-\nu(({-}\infty,x])|\)
+and \(D_{\mathrm{int}}\) be the supremum over closed intervals. Write
+\(\mu\) for the law of \(X\) on \(\mathscr A\), and
 \(b_j=|\mathbb E_{\mathscr A}U_j(X/2)|\).
 
-\textbf{Theorem 1 (from the November Chebyshev estimates).} For each
-integer \(M\ge1\), \[
-D_{\rm K}(\mu,\sigma)\le D_{\rm int}(\mu,\sigma)
+\phantomsection\label{result-1}{}
+
+\textbf{Proposed Theorem 1 (from the November Chebyshev estimates).} For
+each integer \(M\ge1\),
+
+\[
+D_{\mathrm{K}}(\mu,\sigma)\le D_{\mathrm{int}}(\mu,\sigma)
 \le \frac{4}{M+1}+4\sum_{j=1}^M
 \left(\frac1{M+1}+\frac1{\pi j}\right)b_j.
-\] In particular, \[
-D_{\rm int}(\mu,\sigma)\le \min\{1,\ 5(d/q)^{1/8}\}.
-\] For a field-specific evaluation one may set \(b_1=0\),
-\(b_2=|n/q-1|\), and all odd \(b_j=0\) when \(\varepsilon=-1\).
+\]
+
+In particular,
+
+\[
+D_{\mathrm{int}}(\mu,\sigma)\le \min\{1,\ 5(d/q)^{1/8}\}.
+\]
+
+For a field-specific evaluation one may set \(b_1=0\), \(b_2=|n/q-1|\),
+and all odd \(b_j=0\) when \(\varepsilon=-1\).
 
 \textbf{Proof.} The pointwise bound in the November 29 note puts \(X\)
 in \([-2,2]\). Apply the two angle polynomials of
@@ -283,10 +262,14 @@ The November estimates (30)--(31) give
 and \(c_j=\sqrt d/6\) for odd \(j\). Since \(d\le4\), both are at most
 \(\sqrt d/6\). Put \(h=(d/q)^{1/8}\). For \(h\ge1/5\) the bound by one
 suffices. Otherwise take \(M=\lfloor h^{-1}\rfloor\ge5\). Use
-\(1/(M+1)\le1/j\) and \[
+\(1/(M+1)\le1/j\) and
+
+\[
 \sum_{j=1}^{M}(j+1)(j+2)
 =\big((M+1)(M+2)(M+3)-6\big)/3\le M^3\quad(M\ge5).
-\] The sum in the inequality, including its factor four, is at most
+\]
+
+The sum in the inequality, including its factor four, is at most
 \(\frac23(1+1/\pi) h^4 M^3\le h\). The constant term is at most \(4h\).
 This proves the claim. The elementary finite inequality remains
 available when the simplified constant exceeds one.
@@ -296,14 +279,18 @@ scale equals \((1-1/d)\delta_0+\mu/d\), so its distance from
 \((1-1/d)\delta_0+\sigma/d\) is exactly \(1/d\) times the allowed
 distance. If \(n>0\), the unit-variance variable is \(Y=\sqrt{q/n}\,X\).
 Scaling the two laws first and using the semicircle density bound
-\(1/\pi\) gives \[
-D_{\rm K}(\mathcal L(Y),\sigma)
-\le D_{\rm K}(\mu,\sigma)+\frac2\pi\left|\sqrt{q/n}-1\right|.
-\] Indeed, coupling \(Z\sim\sigma\) with \(\sqrt{q/n}\,Z\) moves every
+\(1/\pi\) gives
+
+\[
+D_{\mathrm{K}}(\mathcal L(Y),\sigma)
+\le D_{\mathrm{K}}(\mu,\sigma)+\frac2\pi\left|\sqrt{q/n}-1\right|.
+\]
+
+Indeed, coupling \(Z\sim\sigma\) with \(\sqrt{q/n}\,Z\) moves every
 point by at most \(2|\sqrt{q/n}-1|\). Hasse gives a uniform
 \(O(q^{-1/2})\) scaling correction as \(q\) grows.
 
-\section{2. Independent traces along a separable
+\section{Independent traces along a separable
 endomorphism}\label{independent-traces-along-a-separable-endomorphism}
 
 For \(T=(u,v_T)\) with \(v_T\ne0\), let \(A(T)=q+1-\#H_u(k)\) for the
@@ -319,28 +306,38 @@ discriminant \(16g(u)^2\Delta_0\) and \(c_4=16(g'(u)^2-9ug(u))\), where
 has ramification index two. The pulled-back model has type \(I_4\), with
 unit \(c_4\) and nontrivial tame unipotent inertia. At \(O\) use
 \(z=-x(T)/y(T)\) and \(s=1/u\); then \(s/z^2\) is a unit with residue
-one. The model \[
+one. The model
+
+\[
 (sw/z)^2=-(s/z^2)(1-sx)g(x)
-\] has good reduction with special fibre \(Y^2=-g(x)\). The fourth
-branch section specializes to infinity, distinct from the three simple
-roots, so its smooth double-cover model extends across this place. In
+\]
+
+has good reduction with special fibre \(Y^2=-g(x)\). The fourth branch
+section specializes to infinity, distinct from the three simple roots,
+so its smooth double-cover model extends across this place. In
 particular \(A(O)=\varepsilon t\). At a rational puncture \(S=(e,0)\)
 the inertia-invariant line has trace \(\chi(g'(e))\). The tangent cone
 of the reduced cubic is \(Y^2=g'(e)X^2\), giving precisely the
 split/nonsplit sign. We use this last value only for middle-extension
 trace formulas.
 
-\textbf{Theorem 2.} Let \(\phi:E\to E\) be a \(k\)-defined separable
-endomorphism of odd degree \(h>1\). Fix \(r\ge0\), put
+\phantomsection\label{result-2}{}
+
+\textbf{Proposed Theorem 2.} Let \(\phi:E\to E\) be a \(k\)-defined
+separable endomorphism of odd degree \(h>1\). Fix \(r\ge0\), put
 \(B_i=\phi^{-i}B\), and take the common smooth curve
 \(U=E\setminus B_r\). The geometric monodromy of
 \(\bigoplus_{i=0}^r(\phi^i)^*\mathcal V\) on \(U\) is \(SL_2^{\,r+1}\).
 For \(K=\mathbf F_Q\supset k\) let \(A_K\) be defined using \(Q\)
 throughout. If nonnegative integers \(j_0,\ldots,j_r\) are not all zero
-and \(R=\prod_i(j_i+1)\), then \[
+and \(R=\prod_i(j_i+1)\), then
+
+\[
 \left|\sum_{T\in U(K)}\prod_{i=0}^r U_{j_i}\!\left(\frac{A_K(\phi^iT)}{2\sqrt Q}\right)\right|
 \le 3h^r R\sqrt Q.
-\] Divide by \(\#U(K)\) when it is positive. For fixed \(h,r\), as
+\]
+
+Divide by \(\#U(K)\) when it is positive. For fixed \(h,r\), as
 \(Q\to\infty\) the vector of traces divided by \(\sqrt Q\) has limiting
 measure \(\sigma^{\otimes(r+1)}\), also uniformly among admissible
 curves and endomorphisms. For the repository's \(j=0\) CM curve,
@@ -389,43 +386,60 @@ their inertia invariant dimensions are \(\min(j,k)+1\) and \(j+1\),
 respectively. At a shared puncture the two nonzero tame logarithms give,
 up to conjugation, the diagonal unipotent action, so Clebsch--Gordan
 gives the first dimension. The total Swan conductor is zero and the
-total Artin conductor is \[
+total Artin conductor is
+
+\[
 3\big(R-\min(j,k)-1\big)+6\big(R-j-1\big),\qquad R=(j+1)(k+1).
-\] The above \(H_c^1\) bound uses the common open, hence the different
+\]
+
+The above \(H_c^1\) bound uses the common open, hence the different
 factor \(9R\). If only literal affine quartic parameters are desired,
 also omit \(\ker(\phi^r)\), at most \(h^r\) geometric points. The same
 limiting measure follows. This proves independence under uniform
 averaging over the parameter \(T\); a selected orbit or a single
 finite-field fibre is a different sample.
 
-\section{3. A cubic character and its
+\section{A cubic character and its
 determinant}\label{a-cubic-character-and-its-determinant}
 
 Assume \(q\equiv1\pmod3\), fix a character \(\xi:k^\times\to\mu_3\) of
 exact order three, and use its norm lift over extensions. Let \(f_3\)
 have the original convention \(f_3(O)=0\), \(f_3(P)=\xi(y(P))\) at
-affine points. The natural middle-extension trace is instead \[
-b_3=f_3+\delta_O,\qquad S(\psi)=\widehat b_3(\psi)=1+\widehat f_3(\psi).
-\] Indeed \(\operatorname{div}(y)=\sum_{R\in B}(R)-3(O)\) and the
-leading unit of \(y\) in \(z=-x/y\) at \(O\) is \(-1\), a cube. At the
-three simple zeros the inertia character has order three.
-Riemann--Hurwitz gives genus four for the smooth completion of
-\(z_1^3=y\). The tame Euler characteristic gives dimension three for
-either nontrivial character eigenspace. Also \(\xi(-1)=1\), so
-\(S(\psi)=S(\psi^{-1})\). Repeated complex values are compatible with
-the limiting trace law.
+affine points. The natural middle-extension trace is instead
 
-\textbf{Theorem 3 (the finite arithmetic phase).} Put \[
+\[
+b_3=f_3+\delta_O,\qquad S(\psi)=\widehat b_3(\psi)=1+\widehat f_3(\psi).
+\]
+
+Indeed \(\operatorname{div}(y)=\sum_{R\in B}(R)-3(O)\) and the leading
+unit of \(y\) in \(z=-x/y\) at \(O\) is \(-1\), a cube. At the three
+simple zeros the inertia character has order three. Riemann--Hurwitz
+gives genus four for the smooth completion of \(z_1^3=y\). The tame
+Euler characteristic gives dimension three for either nontrivial
+character eigenspace. Also \(\xi(-1)=1\), so \(S(\psi)=S(\psi^{-1})\).
+Repeated complex values are compatible with the limiting trace law.
+
+\phantomsection\label{result-3}{}
+
+\textbf{Proposed Theorem 3 (the finite arithmetic phase).} Put
+
+\[
 D_\xi=1+\sum_{x\in k}\xi(g(x)),\qquad |D_\xi|=\sqrt q.
-\] For a character \(\psi\) of \(G\), form \(S_j(\psi)\) over
+\]
+
+For a character \(\psi\) of \(G\), form \(S_j(\psi)\) over
 \(k_j=\mathbf F_{q^j}\) using \(\xi\circ N_{k_j/k}\) and
 \(\psi(N_E P)\), where \(N_E P=P+FP+\cdots+F^{j-1}P\) uses the field
-automorphism on points. Use \(b_3(O)=1\) in each extension. Then \[
+automorphism on points. Use \(b_3(O)=1\) in each extension. Then
+
+\[
 \begin{aligned}
-L_\psi(T)&=\exp\!\left(\sum_{j\ge1}S_j(\psi)T^j/j\right)\\
+L_\psi(T)&=\exp\!\left(\sum_{j\ge1}S_j(\psi)T^j/j\right)\\[0pt]
  &=1+S(\psi)T+D_\xi\overline{S(\psi)}T^2+qD_\xi T^3 .
 \end{aligned}
-\] In particular \(|S(\psi)|\le3\sqrt q\) for every character, and
+\]
+
+In particular \(|S(\psi)|\le3\sqrt q\) for every character, and
 \(|\widehat f_3(\psi)|\le3\sqrt q+1\).
 
 \textbf{Proof of degree and common determinant.} Let \(\mathcal L\) be
@@ -442,10 +456,14 @@ an ordinary middle extension \(L\) on \(E\) with \(H^0=H^2=0\) after
 each unramified twist, take a regular nowhere-vanishing invariant
 differential. The product formula and its unramified-twist rule {[}4,
 Appendix C, (C.1), (C.3), (C.4), (C.7){]} say that twisting by a Lang
-character multiplies the global epsilon factor by \[
+character multiplies the global epsilon factor by
+
+\[
 \prod_{v\in |E|}\psi(N_E v)^{a_v},
 \qquad a_v=\operatorname{drop}_v(L)+\operatorname{Swan}_v(L).
-\] Here \(N_E v\) denotes the sum of the geometric points in the
+\]
+
+Here \(N_E v\) denotes the sum of the geometric points in the
 closed-point orbit, and the Lang character has trace \(\psi\) on
 \(E(k)\). This global epsilon factor is \(\det(-F\mid H^1)\). For
 \(\mathcal L\), \(a_v=1\) at each branch orbit and zero elsewhere. The
@@ -490,10 +508,14 @@ sum of length \(q\).
 a proof without local epsilon factors. Group the coefficient of \(T^3\)
 by its rational degree-three divisor class \(L\). The sections of \(L\)
 form a three-dimensional \(k\)-space. If \(L\) differs from
-\(\mathcal O(B)=\mathcal O(3O)\), the evaluation map \[
+\(\mathcal O(B)=\mathcal O(3O)\), the evaluation map
+
+\[
 H^0(E,L)\longrightarrow H^0(B,L|_B)
-\] is an isomorphism: its kernel is \(H^0(E,L(-B))=0\) by degree zero
-and nontriviality, and the target has dimension three. Choose a rational
+\]
+
+is an isomorphism: its kernel is \(H^0(E,L(-B))=0\) by degree zero and
+nontriviality, and the target has dimension three. Choose a rational
 section \(s_0\) nonvanishing at \(B\) and \(O\). Such sections exist
 since at most four proper subspaces over \(k\) are excluded and
 \(q\ge7\); degree-three line bundles are basepoint free. For another
@@ -520,14 +542,20 @@ determinant-one matrix: its eigenvalues are \(-\alpha_i/(u\sqrt q)\).
 With the zero-at-infinity convention, subtract \(1/(u\sqrt q)\) from
 \(Z\).
 
-\textbf{Theorem 4 (fixed mixed moments).} The geometric convolution
-group of the cubic middle extension is \(SL_3\). For \(a_0,b_0\ge0\),
-\(j=a_0+b_0\ge1\), write \(V\) for its three-dimensional standard
-representation. Then \[
+\phantomsection\label{result-4}{}
+
+\textbf{Proposed Theorem 4 (fixed mixed moments).} The geometric
+convolution group of the cubic middle extension is \(SL_3\). For
+\(a_0,b_0\ge0\), \(j=a_0+b_0\ge1\), write \(V\) for its
+three-dimensional standard representation. Then
+
+\[
 \left|\mathbb E_\psi Z^{a_0}\overline Z^{b_0}-
 \dim\left(V^{\otimes a_0}\otimes(V^\vee)^{\otimes b_0}\right)^{SL_3}\right|
 \le \frac{j3^{j-1}}{\sqrt q}.
-\] The expectation is over \textbf{all} \(N\) characters. The normalized
+\]
+
+The expectation is over \textbf{all} \(N\) characters. The normalized
 measures converge to the trace of Haar \(SU(3)\) as \(q\) grows through
 the admissible fields. For example the limiting values of
 \(\mathbb E Z^3\), \(\mathbb E|Z|^4\) and \(\mathbb E|Z|^6\) are
@@ -537,14 +565,14 @@ lies in the closed three-cusped region with boundary
 
 \textbf{Proof.} Use the property-P category on the elliptic curve {[}5,
 §1.2{]}, with fibre functor \(H^0\) and convolution dual
-\([-1]^*D_{\rm Verdier}\). Property P means cohomology is concentrated
-in degree zero after every smooth rank-one twist; for \(\mathcal L[1]\)
-this follows from the ramification argument above. The singular set
-\(B\) has trivial translation stabilizer: a translation preserving \(B\)
-is a difference of two of its elements, hence in \(E[2]\), and must fix
-the missing point \(O\) in \(E[2]\). By {[}5, Lemma 1.2.6{]} the
-connected geometric group acts irreducibly on the three-dimensional
-fibre.
+\([-1]^*D_{\mathrm{Verdier}}\). Property P means cohomology is
+concentrated in degree zero after every smooth rank-one twist; for
+\(\mathcal L[1]\) this follows from the ramification argument above. The
+singular set \(B\) has trivial translation stabilizer: a translation
+preserving \(B\) is a difference of two of its elements, hence in
+\(E[2]\), and must fix the missing point \(O\) in \(E[2]\). By {[}5,
+Lemma 1.2.6{]} the connected geometric group acts irreducibly on the
+three-dimensional fibre.
 
 Every invertible convolution object here is a skyscraper \(\delta_T\)
 geometrically. Indeed, the generic-rank formula {[}5, Lemma 1.2.4{]}
@@ -585,10 +613,14 @@ can occur. For the tensor in the theorem its multiplicity is the
 displayed invariant dimension. A nonpunctual simple pure weight-zero
 perverse sheaf on a curve is a shifted middle extension. Its trace at
 \(O\) has absolute value at most its generic rank divided by
-\(\sqrt q\). The rank formula for convolution is \[
+\(\sqrt q\). The rank formula for convolution is
+
+\[
 \operatorname{rk}(M*N)=\operatorname{rk}(M)\chi(N)+\chi(M)\operatorname{rk}(N).
-\] Each factor \(\mathcal M\) or \(\mathcal M^\vee\) has rank one and
-Euler characteristic three, giving total generic rank \(j3^{j-1}\). Pure
+\]
+
+Each factor \(\mathcal M\) or \(\mathcal M^\vee\) has rank one and Euler
+characteristic three, giving total generic rank \(j3^{j-1}\). Pure
 proper convolution, property P, and geometric semisimplicity justify the
 decomposition; equivalently one may sum traces on Frobenius-stable
 isotypic parts. Fourier inversion at \(O\) proves the estimate.
@@ -603,7 +635,7 @@ computation. The cubic case is distinguished by the unramified pole and
 dimension three. Determining the other convolution groups requires a
 separate argument.
 
-\section{4. A second route to the sixth and all even
+\section{A second route to the sixth and all even
 moments}\label{a-second-route-to-the-sixth-and-all-even-moments}
 
 Let \(C(T)=\sum_P f(P)f(P+T)\), let
@@ -615,7 +647,12 @@ November \textbf{elementary} all-torsion autocorrelation formula and the
 published elliptic convolution machinery. It gives an independent route
 around the proposed four-dimensional quaternionic group calculation.
 
-\textbf{Proposition 5 (completed trace identity).} On all of \(G\), \[
+\phantomsection\label{result-5}{}
+
+\textbf{Proposed Proposition 5 (completed trace identity).} On all of
+\(G\),
+
+\[
 C=q e_\kappa-\varepsilon\,e_\kappa*A,\qquad
 X(\psi)^2=1+\widehat P(\psi)\quad(\psi\in\mathscr A),\qquad
 P(T)=-\varepsilon A(T)/q.
@@ -631,13 +668,17 @@ multiplies both sides by \(\kappa\). Taking Fourier transforms and using
 all-torsion projection is essential when \(d>1\).
 
 \textbf{The exact triangle sum.} Define \(C_*=C-ne_\kappa\), which
-vanishes on \(D\). Then \[
+vanishes on \(D\). Then
+
+\[
 \begin{aligned}
-\mathcal T&=\sum_{T,U\in G} C_*(T) C_*(U) C_*(-T-U),\\
-M_6&=3nd M_4-2d^2 n^3+\mathcal T,\\
+\mathcal T&=\sum_{T,U\in G} C_*(T) C_*(U) C_*(-T-U),\\[0pt]
+M_6&=3nd M_4-2d^2 n^3+\mathcal T,\\[0pt]
 \theta_3&=\mathbb E_{\mathscr A}(X^2-v)^3=\mathcal T/(d^2q^3).
 \end{aligned}
-\] Indeed \(M_{2r}=C^{*r}(O)\), \(e_\kappa^{*2}=de_\kappa\),
+\]
+
+Indeed \(M_{2r}=C^{*r}(O)\), \(e_\kappa^{*2}=de_\kappa\),
 \(e_\kappa*C_*=dC_*\), and \(C_*(O)=0\). Expanding the cube and
 eliminating \((C_*^{*2})(O)\) by the square yields the formula. Fourier
 inversion gives the last identity and identifies this \(\theta_3\) with
@@ -654,14 +695,22 @@ a fixed codimension-one locus. Boundary strata can still enter a
 cohomological calculation. The invariant responsible for the main term
 can be found on the elliptic curve itself as follows.
 
-\textbf{Theorem 6 (auxiliary rank-three convolution).} The geometric
-convolution group of the weight-zero perverse sheaf with trace \(P\) is
-\(SO_3\) in its standard representation, and normalized Frobenius has
-determinant \(+1\). For every \(r\ge1\), \[
+\phantomsection\label{result-6}{}
+
+\textbf{Proposed Theorem 6 (auxiliary rank-three convolution).} The
+geometric convolution group of the weight-zero perverse sheaf with trace
+\(P\) is \(SO_3\) in its standard representation, and normalized
+Frobenius has determinant \(+1\). For every \(r\ge1\),
+
+\[
 \left|\mathbb E_{\mathscr A} X^{2r}-\frac1{r+1}\binom{2r}{r}\right|
 \le \frac{2rd\,4^{r-1}}{\sqrt q}.
-\] In particular \(|\mathbb E X^6-5|\le96d/\sqrt q\). The normalized
-triangle residual has an explicit estimate. For \(a_1=v-1\), \[
+\]
+
+In particular \(|\mathbb E X^6-5|\le96d/\sqrt q\). The normalized
+triangle residual has an explicit estimate. For \(a_1=v-1\),
+
+\[
 |\theta_3-1|\le \frac{54d}{\sqrt q}
        +3|a_1|\left(1+\frac{12d}{\sqrt q}\right)+2|a_1|^3 .
 \]
@@ -746,14 +795,26 @@ still use the November argument. A proof of the triangle limit using
 only point counting and ordinary cohomology, without a convolution
 category, remains open here.
 
-\section{5. Reproducible checks and formal proof
+\section{Reproducible checks and formal proof
 coverage}\label{reproducible-checks-and-formal-proof-coverage}
 
-The \href{../../computational-checks/verify_ordinate_laws.py}{finite
+\begin{figure}
+\centering
+\includegraphics[width=0.98\textwidth,height=\textheight]{trace_distributions.png}
+\caption{Two different averages over the field of 1,009 elements. Left,
+a point of the CM curve runs through the common smooth locus. Right, a
+character runs through the full group dual of a different curve. The red
+boundary is the trace image boundary of SU(3) after the explicit phase
+correction. Details are given in the verification section.}
+\end{figure}
+
+The
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/computational-checks/verify_ordinate_laws.py}{finite
 checker} reuses the November 28 field arithmetic and elliptic group law.
-Its \href{finite_checks.json}{record} contains the curve coefficients,
-signed integers, field labels, and finite examples. From the repository
-root run
+Its
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/research/2026-12-01-ordinate-laws/finite_checks.json}{record}
+contains the curve coefficients, signed integers, field labels, and
+finite examples. From the repository root run
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -762,8 +823,8 @@ root run
 \end{Shaded}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3378}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6622}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6800}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Calculation
@@ -805,10 +866,14 @@ The cubic checker works in \(\mathbf Z[\omega][E(\mathbf F_7)]\). For
 extension degree \(j\), let \(F_j\) be the sum of the cubically weighted
 points of \(E(\mathbf F_{7^j})\) pushed to the base by the elliptic
 norm. If \(F_1^\dagger(P)=\overline{F_1(-P)}\), it verifies coefficient
-by coefficient that \[
+by coefficient that
+
+\[
 F_1^{*2}+F_2=2D_\xi F_1^\dagger,\qquad
 F_1^{*3}+3F_1*F_2+2F_3=6qD_\xi\,\delta_O .
-\] These are the Newton coefficient formulas for the Euler product. They
+\]
+
+These are the Newton coefficient formulas for the Euler product. They
 verify every character simultaneously using independent extension
 counts, including nonsplit Frobenius orbits. Sample sizes count models,
 including isomorphic curves. The finite numerical tests of the
@@ -823,10 +888,11 @@ residual permits negative finite triangle sums. For a cubic example,
 \(\#E(k)=9\). Its leading \(L\)-coefficient is \(21+14\omega\) for all
 nine characters.
 
-\textbf{Lean 4.} The \href{../../formal/README.md}{formal project} uses
-Lean 4.19.0 and a pinned Mathlib commit. It checks the chord slope
-calculation, quartic affine fibre counts, finite reindexing, the
-quadratic-character Gram matrix and exact auxiliary energy, the
+\textbf{Lean 4.} The
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/formal/README.md}{formal
+project} uses Lean 4.19.0 and a pinned Mathlib commit. It checks the
+chord slope calculation, quartic affine fibre counts, finite reindexing,
+the quadratic-character Gram matrix and exact auxiliary energy, the
 odd-order twist-pair parameter expression \(4q^2+2q\), signed
 translations and block compression, and both the even-size rank and
 general corank bound over the rationals. Three kernel-reduced examples
@@ -839,15 +905,18 @@ cases, and Fourier Parseval to the twist-pair parameter expression is
 still required for end-to-end certification of the original curves. The
 sheaf-theoretic results above are written mathematical arguments.
 
-\textbf{Questions for review.} In the cubic proof, the determinant has
-both a local-conductor argument and a calculation in the plane linear
-system. In the auxiliary \(SO_3\) proof the fragile step is arithmetic
-orientation; it can be checked separately by tracing normalization
-through odd extensions. Sharpening the quantitative interval constant,
-and giving an ordinary-cohomological proof of the triangle asymptotic
-with no convolution-category input, remain substantive questions.
+\textbf{Open questions.} In the cubic proof, the determinant has both a
+local-conductor argument and a calculation in the plane linear system.
+In the auxiliary \(SO_3\) proof arithmetic orientation can be checked
+separately by tracing the normalization through odd extensions.
+Sharpening the quantitative interval constant, and giving an
+ordinary-cohomological proof of the triangle asymptotic with no
+convolution-category input, remain substantive questions.
 
-\section{References}\label{references}
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\small
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -896,11 +965,11 @@ with no convolution-category input, remain substantive questions.
 \end{enumerate}
 
 \textbf{Repository sources.}
-\href{../2026-11-review/RESEARCH_REVISION.md}{November 27, local models
-and the six new poles},
-\href{../2026-11-28-twist-torsion/TWIST_TORSION.md}{November 28,
-all-torsion autocorrelation and compression},
-\href{../2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md}{November
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/research/2026-11-review/RESEARCH_REVISION.md}{November
+27, local models and the six new poles},
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/research/2026-11-28-twist-torsion/TWIST_TORSION.md}{November
+28, all-torsion autocorrelation and compression},
+\href{https://github.com/desbiensl/AI_Developed_Finite_Field_Mathematics/blob/main/research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md}{November
 29, Chebyshev estimates and the centered sixth moment}. Manuscript and
 figure under the repository's CC BY 4.0 terms. Code under its MIT terms.
 
