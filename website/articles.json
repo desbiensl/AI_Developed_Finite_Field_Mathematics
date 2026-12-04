@@ -1,0 +1,13 @@
+[
+  {"number":"01","source":"Markdown/01_Osculation_and_Divisor_Reduction.md","title":"Polynomial and rational osculation","description":"Higher-order contact on elliptic curves, residual divisors, coordinate traces and genus-one reduction."},
+  {"number":"02","source":"Markdown/02_Primitive_CM_Dynamics_and_Rigidity.md","title":"Primitive norm-three CM dynamics","description":"Complex multiplication, quotient dynamics and arithmetic rigidity over finite fields."},
+  {"number":"03","source":"Markdown/03_EDS_Kummer_and_Cyclic_Sequences.md","title":"Division-polynomial covariance and Kummer sequences","description":"Division polynomials, elliptic divisibility sequences and cyclic structures."},
+  {"number":"04","source":"Markdown/04_Quaternionic_Elliptic_Fourier.md","title":"Quaternionic Fourier transforms and semicircle laws","description":"Elliptic Fourier transforms, quaternionic symmetry and proposed spectral limiting laws."},
+  {"number":"05","source":"Markdown/05_Symmetry_Constraints_on_Scalar_Observables.md","title":"Symmetry constraints on scalar observables","description":"Restrictions imposed by symmetry on scalar observables in finite-field mathematics."},
+  {"number":"06","source":"Markdown/06_Quaternionic_Fourier_Technical_Evidence.md","title":"Frobenius normalization, rank-two geometry and verification evidence","description":"Technical companion to the elliptic Fourier model, with proof obligations and reproducible evidence."},
+  {"number":"07","source":"Markdown/07_Exact_Elliptic_Autocorrelation_Trace_Identity.md","title":"Exact elliptic Frobenius traces for ordinate-character autocorrelation","description":"Autocorrelation identities, auxiliary elliptic curves and spectral energy."},
+  {"number":"08","source":"research/2026-11-review/RESEARCH_REVISION.md","title":"Finite-field mathematics: research revision and new exact identities","description":"Hessian dynamics, twist-paired moments and rational two-torsion."},
+  {"number":"09","source":"research/2026-11-28-twist-torsion/TWIST_TORSION.md","title":"Twist-paired fourth moments and rational two-torsion","description":"Fourth-moment identities, torsion corrections and spectral compression."},
+  {"number":"10","source":"research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md","title":"Individual moments and a proposed semicircle theorem","description":"Twist asymmetry, individual moments, exact congruences and proposed semicircle limits."},
+  {"number":"11","source":"research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md","title":"Quadratic and cubic ordinate characters on elliptic curves","description":"Quadratic spectral discrepancy, cubic character determinants and proposed trace distributions."}
+]

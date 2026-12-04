@@ -1,0 +1,78 @@
+name: Publish research website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: website/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: reproducibility/package-lock.json
+      - name: Install website and existing MathJax dependencies
+        run: |
+          python -m pip install -r website/requirements.txt
+          npm ci --prefix reproducibility
+      - name: Test website conversion
+        run: python -m unittest discover -s website -p 'test_*.py' -v
+      - name: Build and validate complete website
+        run: python website/build_site.py
+      - name: Report editorial review candidates
+        run: python website/editorial_review.py > build/editorial-review.txt
+      - name: Upload validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-validation
+          path: |
+            build/website-report.json
+            build/editorial-review.txt
+      - name: Upload website preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-preview
+          path: build/site/
+          include-hidden-files: true
+      - name: Upload validated Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy validated website
+        id: deployment
+        uses: actions/deploy-pages@v4

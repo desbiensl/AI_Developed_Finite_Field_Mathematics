@@ -5,6 +5,8 @@
 
 This collection presents proposed mathematical results, their proofs and reproducible finite checks. Independent specialist review is pending. The [verification register](VERIFICATION.md) identifies the evidence for each claim. The [provenance statement](PROVENANCE.md) and [citation guide](CITATION.md) record the contributor roles.
 
+Read the [research website](https://desbiensl.github.io/AI_Developed_Finite_Field_Mathematics/) for the complete HTML manuscripts and mathematical notation.
+
 ## Manuscripts and research supplements
 
 Entries 01–05 are the principal manuscripts, 06–07 are their companions, and 08–11 are the subsequent research supplements. Each PDF has an editable LaTeX source and companion Word and Markdown editions.
@@ -23,9 +25,8 @@ Entries 01–05 are the principal manuscripts, 06–07 are their companions, and
 | 10 | Individual moments and a proposed semicircle theorem | [PDF](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.pdf) | [LaTeX](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.tex) | [Word](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.docx) | [Markdown](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md) |
 | 11 | Quadratic and cubic ordinate characters on elliptic curves | [PDF](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.pdf) | [LaTeX](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.tex) | [Word](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.docx) | [Markdown](research/2026-12-01-ordinate-laws/ORDINATE_LAWS.md) |
 
-## 2 December review: rendering, exact congruences and formal coverage
+## 2 December research update: exact congruences and formal coverage
 
-The [review report](reproducibility/AUDIT_2026-12-02.md) documents the repair of GitHub's forbidden-operator error and vertically stacked numbered equations. It also records corrected cross-references, native Word equation repairs, the print review, and the full verification rerun. The previous Markdown preview check preserved TeX but did not test GitHub's subsequent native MathML conversion; the new checks cover both stages.
 
 The revised supplement 10 adds [Proposed Proposition 7](research/2026-11-29-individual-higher-moments/INDIVIDUAL_AND_HIGHER_MOMENTS.md#result-7): an elementary proof of exact moment congruences modulo two, four and eight in every even degree, together with the reduced matrix's characteristic polynomial modulo two. The new exact checker covers 2,326 sign matrices and 352 elliptic models through degree 40. These deductions do not require the later geometric limiting-law argument.
 
@@ -171,7 +172,7 @@ python reproducibility/check_repository.py --checksums
 
 The optional `--github` flag additionally compares TeX extraction with GitHub's live Markdown API; it needs network access. The local renderer is pinned to MathJax 4.1.3 and rejects malformed native MathML rows. For the separate Lean installation and dependency-cache instructions, see [formal/README.md](formal/README.md); `python formal/check_axioms.py` then builds and audits the maintained declarations.
 
-The [verification workflow](.github/workflows/verify.yml) runs the local presentation, finite and Lean gates on pushes and pull requests. It has been prepared and its constituent commands tested locally; a hosted GitHub Actions run will occur after the update is pushed. To refresh the release checksums after intentional edits, review `git status` and run `python reproducibility/update_checksums.py` before committing. PDF and Word visual inspection remains a separate release step.
+The [verification workflow](.github/workflows/verify.yml) runs the local presentation, finite and Lean gates on pushes and pull requests. To refresh the release checksums after intentional edits, review `git status` and run `python reproducibility/update_checksums.py` before committing. PDF and Word visual inspection remains a separate release step.
 
 ## Independent mathematical review
 
@@ -195,7 +196,7 @@ mathematics nor removes ordinary responsibility for an accurate release.
 - **Companion 06**: technical evidence dossier with the detailed geometric maps, exact tests, and the explicit proof obligations that remain.
 - **Companion 07**: stand-alone, elementary derivation of the autocorrelation identity, its cubic model, spectral-energy formula and trace mean.
 
-The labels 'Proposed Theorem' and 'Proposed Proposition' mark **candidate new deductions**, not independent proof certification. The full convolution-group and semicircle claims remain independently unverified. The extensive exact computations do not turn them into theorems reviewed by specialists. Original manuscripts 01, 02, 03 and 05 retain their 31 October 2026 mathematical text and print edition. Their convenience formats have received the documented rendering repairs.
+The labels 'Proposed Theorem' and 'Proposed Proposition' mark **candidate new deductions**, not independent proof certification. The full convolution-group and semicircle claims remain independently unverified. The extensive exact computations do not turn them into theorems reviewed by specialists. Original manuscripts 01, 02, 03 and 05 retain their 31 October 2026 mathematical text and print edition.
 
 To run the additional tests (from the root directory, with assertions enabled):
 
